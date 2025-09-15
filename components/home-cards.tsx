@@ -13,12 +13,12 @@ export default function HomeCardsSection() {
         offset: ["start end", "end start"]
     });
 
-    // Create parallax transforms for different cards
-    const y1 = useTransform(scrollYProgress, [0, 1], [70, -150]);
-    const y2 = useTransform(scrollYProgress, [0, 1], [100, -150]);
-    const y3 = useTransform(scrollYProgress, [0, 1], [130, -150]);
-    const y4 = useTransform(scrollYProgress, [0, 1], [100, -150]);
-    const y5 = useTransform(scrollYProgress, [0, 1], [70, -150]);
+    // Create parallax transforms for different cards - moving upward on scroll
+    const y1 = useTransform(scrollYProgress, [0, 1], [100, -200]);
+    const y2 = useTransform(scrollYProgress, [0, 1], [150, -250]);
+    const y3 = useTransform(scrollYProgress, [0, 1], [200, -300]);
+    const y4 = useTransform(scrollYProgress, [0, 1], [150, -250]);
+    const y5 = useTransform(scrollYProgress, [0, 1], [100, -200]);
 
     // Scale and opacity transforms
     const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.3, 1, 1, 0.7]);

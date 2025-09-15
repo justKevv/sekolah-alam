@@ -32,15 +32,15 @@ export default function Home() {
     const heroScale = useTransform(smoothScrollY, [0, 300], [1, 0.85]);
     const heroBlur = useTransform(smoothScrollY, [0, 300], ["blur(0px)", "blur(4px)"]);
 
-    // Second section parallax transforms
-    const secondSectionY = useTransform(smoothScrollY, [0, 800], [100, -200]);
-    const secondSectionOpacity = useTransform(smoothScrollY, [200, 600], [0, 1]);
-    const secondSectionScale = useTransform(smoothScrollY, [300, 800], [0.8, 1]);
+    // Second section parallax transforms - moved up for better transition
+    const secondSectionY = useTransform(smoothScrollY, [200, 500], [50, -100]);
+    const secondSectionOpacity = useTransform(smoothScrollY, [500, 800], [0, 1]);
+    const secondSectionScale = useTransform(smoothScrollY, [500, 900], [0.95, 1]);
 
     return (
         <div className="min-h-screen overflow-x-hidden relative">
             {/* Background video behind navbar */}
-            <div className="absolute inset-0 w-full h-screen">
+            <div className="absolute inset-0 w-full h-screen" data-section="hero">
                 <video
                     src="https://ik.imagekit.io/1qy6epne0l/sekolah-alam/landing-page/video.mp4?updatedAt=1757884995678"
                     autoPlay
@@ -56,7 +56,7 @@ export default function Home() {
                 {/* Mute/Unmute Button */}
                 <button
                     onClick={() => setIsMuted(!isMuted)}
-                    className="absolute bottom-48 right-8 z-30 backdrop-filter backdrop-blur-xs bg-custom-gray  bg-opacity-60 border-white/13  hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
+                    className="absolute bottom-48 right-8 z-30 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
                     style={{
                         clipPath: 'none' // Ensure button is not clipped
                     }}
@@ -149,16 +149,18 @@ export default function Home() {
             </div>
 
             {/* Home Cards Section with Parallax - positioned below the hero section */}
-            <div className="relative z-10 pt-94">
+            <div className="relative z-10 pt-94" data-section="cards">
                 <HomeCardsSection />
             </div>
 
-            {/* Second Parallax Section */}
+
+            {/* Second Parallax Section - positioned to transition smoothly */}
             <motion.div 
-                className="relative z-5 min-h-screen bg-white"
+                className="relative z-5 min-h-screen bg-blue-400 -mt-48"
+                data-section="second"
                 style={{
+                    y: secondSectionY,
                     opacity: secondSectionOpacity,
-                    scale: secondSectionScale
                 }}
             >
                 <div className="container mx-auto px-4 py-20">
