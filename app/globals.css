@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* Formata font setup */
+@font-face {
+  font-family: 'Formata';
+  src: url('/fonts/formata/Formata-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Formata';
+  src: url('/fonts/formata/Formata-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Formata';
+  src: url('/fonts/formata/Formata-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* Custom CSS classes for the font */
+.font-formata {
+  font-family: 'Formata', sans-serif;
+}
+
+.font-formata-medium {
+  font-family: 'Formata', 'Montserrat', sans-serif;
+  font-weight: 500;
+}
+
+.font-formata-light {
+  font-family: 'Formata', sans-serif;
+  font-weight: 300;
+}
+
+/* Triplex font setup */
+@font-face {
+  font-family: 'Triplex';
+  src: url('/fonts/triplex/TriplexBoldLining_Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Triplex';
+  src: url('/fonts/triplex/Triplex Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Triplex font utility classes */
+.font-triplex {
+  font-family: 'Triplex', 'Arial', sans-serif;
+}
+
+.font-triplex-bold {
+  font-family: 'Triplex', 'Arial', sans-serif;
+  font-weight: 700;
+}
+
+.font-triplex-light {
+  font-family: 'Triplex', 'Arial', sans-serif;
+  font-weight: 300;
+}
+
+/* Custom font size for 143px */
+.text-143 {
+  font-size: 143px;
+  line-height: 1.1;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme {
+  --color-custom-gray: #373737;
+
+  --color-custom-hijau-SAI-400: #7BD04B;
+
+  --color-custom-jingga-SAI-400: #FA863D;
+  --color-custom-jingga-SAI-500: #F76418;
+
+  --font-formata: 'Formata', sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
