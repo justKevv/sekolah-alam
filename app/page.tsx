@@ -92,16 +92,19 @@ export default function Home() {
                 style={{
                     scale: branchScale,
                     filter: branchBlur,
-                    rotateZ: branchRotate
+                    rotate: branchRotate,
+                    willChange: 'transform, filter'
                 }}
             >
                 <Image
-                    src="/branch.png" // Add your branch image to public folder
+                    src="/branch.png" 
                     alt="Decorative branch"
-                    width={1060 / 4}
-                    height={695 / 4}
+                    width={265}
+                    height={174}
                     className="w-auto h-auto"
                     draggable={false}
+                    priority={false}
+                    loading="lazy"
                 />
             </motion.div>
 
@@ -111,16 +114,19 @@ export default function Home() {
                 style={{
                     scale: leafScale,
                     filter: leafBlur,
-                    rotateZ: leafRotate
+                    rotate: leafRotate,
+                    willChange: 'transform, filter'
                 }}
             >
                 <Image
                     src="/leaf.png"
                     alt="Decorative leaf"
-                    width={863 / 4}
-                    height={1077 / 4}
+                    width={216}
+                    height={269}
                     className="w-auto h-auto"
                     draggable={false}
+                    priority={false}
+                    loading="lazy"
                 />
             </motion.div>
 
