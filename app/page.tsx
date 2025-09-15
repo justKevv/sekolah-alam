@@ -3,11 +3,12 @@
 import Navbar from "@/components/navbar";
 import HomeCardsSection from "@/components/home-cards";
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Image from "next/image";
 
 export default function Home() {
     const { scrollY } = useScroll();
+    const [isMuted, setIsMuted] = useState(true);
 
     const branchScale = useTransform(scrollY, [0, 500], [1, 2]);
     const branchBlur = useTransform(scrollY, [0, 500], ["blur(0px)", "blur(8px)"]);
@@ -28,13 +29,35 @@ export default function Home() {
                     src="https://ik.imagekit.io/1qy6epne0l/sekolah-alam/landing-page/video.mp4?updatedAt=1757884995678"
                     autoPlay
                     loop
-                    muted
+                    muted={isMuted}
                     playsInline
                     className="w-full h-full object-cover"
                     style={{
                         clipPath: 'ellipse(100% 90% at 50% 0%)'
                     }}
                 />
+                
+                {/* Mute/Unmute Button */}
+                <button
+                    onClick={() => setIsMuted(!isMuted)}
+                    className="absolute bottom-48 right-8 z-30 bg-black bg-opacity-50 hover:bg-opacity-70 rounded-full p-3 transition-all duration-200 group"
+                    style={{
+                        clipPath: 'none' // Ensure button is not clipped
+                    }}
+                >
+                    {isMuted ? (
+                        // Muted icon (speaker with X)
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white">
+                            <path d="M16.5 12C16.5 10.23 15.5 8.71 14 7.97V9.18L16.45 11.63C16.47 11.76 16.5 11.88 16.5 12ZM19 12C19 12.94 18.8 13.82 18.46 14.64L19.64 15.82C20.22 14.69 20.5 13.39 20.5 12C20.5 7.72 18 4.14 14.5 3.23V4.79C17.09 5.65 19 8.61 19 12ZM4.27 3L3 4.27L7.73 9H3V15H7L12 20V13.27L16.25 17.52C15.58 18.04 14.83 18.46 14 18.7V20.21C15.38 19.86 16.63 19.2 17.69 18.35L19.73 20.39L21 19.12L12 10.12L4.27 3ZM12 4L9.91 6.09L12 8.18V4Z" fill="currentColor"/>
+                        </svg>
+                    ) : (
+                        // Unmuted icon (speaker with sound waves)
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white">
+                            <path d="M3 9V15H7L12 20V4L7 9H3ZM16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.02C15.5 15.29 16.5 13.77 16.5 12ZM14 3.23V4.79C17.09 5.65 19 8.61 19 12S17.09 18.35 14 19.21V20.77C18.01 19.86 21 16.28 21 12S18.01 4.14 14 3.23Z" fill="currentColor"/>
+                        </svg>
+                    )}
+                </button>
+
                 {/* Dark overlay to darken the video */}
                 <div
                     className="absolute inset-0 bg-black opacity-45"
