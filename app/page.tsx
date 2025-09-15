@@ -2,24 +2,40 @@
 
 import Navbar from "@/components/navbar";
 import HomeCardsSection from "@/components/home-cards";
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef, useState } from 'react';
+import useSmoothScroll from "@/components/useSmoothScroll";
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
 import Image from "next/image";
 
 export default function Home() {
+    // Initialize smooth scrolling
+    useSmoothScroll();
+    
     const { scrollY } = useScroll();
     const [isMuted, setIsMuted] = useState(true);
 
-    const branchScale = useTransform(scrollY, [0, 500], [1, 2]);
-    const branchBlur = useTransform(scrollY, [0, 500], ["blur(0px)", "blur(8px)"]);
-    const branchRotate = useTransform(scrollY, [0, 500], [0, 60]);
+    // Enhanced smooth spring animation with better parameters
+    const smoothScrollY = useSpring(scrollY, { 
+        damping: 50, 
+        stiffness: 400,
+        mass: 0.5
+    });
 
-    const leafScale = useTransform(scrollY, [0, 500], [1, 4]);
-    const leafBlur = useTransform(scrollY, [0, 500], ["blur(0px)", "blur(6px)"]);
-    const leafRotate = useTransform(scrollY, [0, 500], [0, 70]);
+    const branchScale = useTransform(smoothScrollY, [0, 500], [1, 2]);
+    const branchBlur = useTransform(smoothScrollY, [0, 500], ["blur(0px)", "blur(8px)"]);
+    const branchRotate = useTransform(smoothScrollY, [0, 500], [0, 60]);
 
-    const heroScale = useTransform(scrollY, [0, 300], [1, 0.85]);
-    const heroBlur = useTransform(scrollY, [0, 300], ["blur(0px)", "blur(4px)"]);
+    const leafScale = useTransform(smoothScrollY, [0, 500], [1, 4]);
+    const leafBlur = useTransform(smoothScrollY, [0, 500], ["blur(0px)", "blur(6px)"]);
+    const leafRotate = useTransform(smoothScrollY, [0, 500], [0, 80]);
+
+    const heroScale = useTransform(smoothScrollY, [0, 300], [1, 0.85]);
+    const heroBlur = useTransform(smoothScrollY, [0, 300], ["blur(0px)", "blur(4px)"]);
+
+    // Second section parallax transforms
+    const secondSectionY = useTransform(smoothScrollY, [0, 800], [100, -200]);
+    const secondSectionOpacity = useTransform(smoothScrollY, [200, 600], [0, 1]);
+    const secondSectionScale = useTransform(smoothScrollY, [300, 800], [0.8, 1]);
 
     return (
         <div className="min-h-screen overflow-x-hidden relative">
@@ -40,7 +56,7 @@ export default function Home() {
                 {/* Mute/Unmute Button */}
                 <button
                     onClick={() => setIsMuted(!isMuted)}
-                    className="absolute bottom-48 right-8 z-30 bg-black bg-opacity-50 hover:bg-opacity-70 rounded-full p-3 transition-all duration-200 group"
+                    className="absolute bottom-48 right-8 z-30 backdrop-filter backdrop-blur-xs bg-custom-gray  bg-opacity-60 border-white/13  hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
                     style={{
                         clipPath: 'none' // Ensure button is not clipped
                     }}
@@ -81,9 +97,6 @@ export default function Home() {
                         <span className="font-medium">Seluruh Alam</span>
                     </h3>
                 </motion.div>
-
-                {/* <div className="absolute bottom-74 left-1/2 transform -translate-x-1/2 z-20 text-center select-none">
-                </div> */}
             </div>
 
             {/* Decorative branch in top right corner with parallax */}
@@ -139,6 +152,23 @@ export default function Home() {
             <div className="relative z-10 pt-94">
                 <HomeCardsSection />
             </div>
+
+            {/* Second Parallax Section */}
+            <motion.div 
+                className="relative z-5 min-h-screen bg-white"
+                style={{
+                    opacity: secondSectionOpacity,
+                    scale: secondSectionScale
+                }}
+            >
+                <div className="container mx-auto px-4 py-20">
+                    <h2 className="text-6xl font-bold text-center mb-8">Second Section</h2>
+                    <p className="text-xl text-center text-gray-600">
+                        This section appears behind the first one with parallax effects
+                    </p>
+                    {/* Add your second section content here */}
+                </div>
+            </motion.div>
         </div>
     );
 }
