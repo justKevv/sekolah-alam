@@ -13,8 +13,8 @@ export default function Navbar() {
 
     return (
         <div className="w-full flex justify-center items-center pt-7">
-            <div className="backdrop-filter backdrop-blur-xs bg-custom-gray/60 bg-clip-padding border-1 border-white/13  rounded-xl shadow-lg p-4 flex w-full ml-7 mr-7 gap-50 ">
-                <Image width={190} height={65} draggable={false} src="/logo.gif" alt="Logo" className="ml-7 select-none"/>
+            <div className="backdrop-filter backdrop-blur-xs bg-custom-gray/60 bg-clip-padding border-1 border-white/13  rounded-xl shadow-lg p-4 flex w-full mx-5 gap-25 ">
+                <Image width={492/1.5} height={94/1.5} draggable={false} src="/logo.gif" alt="Logo" className="ml-7 select-none"/>
 
                 <nav className="flex items-center mt-2 gap-6">
                     {navItems.map((item, index) => (
