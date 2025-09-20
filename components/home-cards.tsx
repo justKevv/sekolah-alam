@@ -37,7 +37,7 @@ export default function HomeCardsSection() {
             className="relative w-full h-screen overflow-hidden select-none"
         >
             <motion.div 
-                className="flex justify-center items-center h-full gap-10 px-8"
+                className="flex justify-center items-center h-full gap-12 px-8"
                 style={{ opacity }}
             >
                 {cardData.map((card, index) => (
@@ -56,8 +56,8 @@ export default function HomeCardsSection() {
                         <Image
                             src={card.src}
                             alt={card.alt}
-                            width={250}
-                            height={350}
+                            width={686/3}
+                            height={1277/3}
                             className="rounded-lg transition-shadow duration-300"
                             draggable={false}
                         />
@@ -83,8 +83,8 @@ export default function HomeCardsSection() {
                             <Image
                                 src={`/home_card/hover_${index + 1}.png`}
                                 alt={`${card.alt} hover`}
-                                width={250}
-                                height={350}
+                                width={686/3}
+                                height={1277/3}
                                 className="rounded-lg"
                                 draggable={false}
                             />

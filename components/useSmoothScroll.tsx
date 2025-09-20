@@ -9,13 +9,13 @@ export default function useSmoothScroll() {
   useEffect(() => {
     // Initialize Lenis with optimized settings for your content
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
+      wheelMultiplier: 1.5,
+      touchMultiplier: 2.5,
       infinite: false,
       autoResize: true,
     });
@@ -65,7 +65,7 @@ export default function useSmoothScroll() {
           }
         });
 
-        if (minDistance < 50 && minDistance > 15) {
+        if (minDistance < 70 && minDistance > 15) {
           lenis.scrollTo(closestPoint, {
             duration: 0.3,
             easing: (t) => 1 - Math.pow(1 - t, 3)
