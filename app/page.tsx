@@ -6,6 +6,7 @@ import useSmoothScroll from "@/components/useSmoothScroll";
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import Image from "next/image";
+import useParallaxAnimation from "@/components/useParallaxAnimation";
 
 export default function Home() {
     // Initialize smooth scrolling
@@ -32,131 +33,49 @@ export default function Home() {
     const heroScale = useTransform(smoothScrollY, [0, 300], [1, 0.85]);
     const heroBlur = useTransform(smoothScrollY, [0, 300], ["blur(0px)", "blur(4px)"]);
 
-    // Second section parallax transforms - moved up for better transition
+    // Section transitions
     const secondSectionY = useTransform(smoothScrollY, [200, 500], [50, -100]);
     const secondSectionOpacity = useTransform(smoothScrollY, [500, 800], [0, 1]);
-    const secondSectionScale = useTransform(smoothScrollY, [500, 900], [0.95, 1]);
-
-    // Transition (hero/cards -> second) elements: island drop + clouds drift
-    // Tune the ranges so animation plays while scrolling past the cards
-    const islandY = useTransform(smoothScrollY, [260, 560], [-180, 0]);
-    const islandOpacity = useTransform(smoothScrollY, [300, 540], [0, 1]);
-    const cloudLeftY = useTransform(smoothScrollY, [240, 560], [100, -30]);
-    const cloudRightY = useTransform(smoothScrollY, [240, 560], [140, -10]);
-    const cloudOpacity = useTransform(smoothScrollY, [260, 520], [0, 1]);
-
-    // Background transition: white to gradient directly after hero section
     const backgroundOpacity = useTransform(smoothScrollY, [100, 150], [0, 1]);
     const gradientOpacity = useTransform(smoothScrollY, [200, 600], [0, 1]);
+    const transitionGradientOpacity = useTransform(smoothScrollY, [600, 800], [0, 1]);
 
     // Opacity for clouds to prevent them from showing on page load
     const cloudInitialOpacity = useTransform(smoothScrollY, [150, 250], [0, 1]);
 
-    // Cloud animation that pops out from bottom when gradient appears
-    const cloudPopY = useTransform(smoothScrollY, [200, 700], [340, -540]);
-
-    // Cloud exit animation when approaching second section
-    const cloudExitY = useTransform(smoothScrollY, [800, 1200], [0, 100]);
-    const cloudExitScale = useTransform(smoothScrollY, [800, 1200], [1, 0.2]);
-    const cloudExitX = useTransform(smoothScrollY, [800, 1200], [0, -600]);
-
-    // Combined Y movement for cloud
-    const cloudCombinedY = useTransform(smoothScrollY, (value) => {
-        const popY = cloudPopY.get();
-        const exitY = cloudExitY.get();
-        return popY + exitY;
+    // Parallax animations for clouds and images
+    const cloud1Anim = useParallaxAnimation(smoothScrollY, {
+        popYRange: [200, 700], popYValues: [340, -540],
+        exitYRange: [800, 1200], exitYValues: [0, 100],
+        exitScaleRange: [800, 1200], exitScaleValues: [1, 0.2],
+        exitXRange: [800, 1200], exitXValues: [0, -600],
+        baseX: -560
     });
 
-    // Combined X movement for cloud
-    const cloudCombinedX = useTransform(smoothScrollY, (value) => {
-        const baseX = -560; // Original X position
-        const exitX = cloudExitX.get();
-        return baseX + exitX;
+    const cloud3Anim = useParallaxAnimation(smoothScrollY, {
+        popYRange: [200, 700], popYValues: [400, -600],
+        exitYRange: [800, 1200], exitYValues: [0, -850],
+        exitScaleRange: [800, 1200], exitScaleValues: [1.3, 1.7],
+        exitXRange: [800, 1200], exitXValues: [0, 0],
+        baseX: -500
     });
 
-    // Cloud 3 animation - similar pattern to cloud_1 but different positioning
-    const cloud3PopY = useTransform(smoothScrollY, [200, 700], [400, -600]);
-    const cloud3ExitY = useTransform(smoothScrollY, [800, 1200], [0, -850]);
-    const cloud3ExitScale = useTransform(smoothScrollY, [800, 1200], [1.3, 1.7]);
-    const cloud3ExitX = useTransform(smoothScrollY, [800, 1200], [0, 0]);
-
-    // Combined Y movement for cloud 3
-    const cloud3CombinedY = useTransform(smoothScrollY, (value) => {
-        const popY = cloud3PopY.get();
-        const exitY = cloud3ExitY.get();
-        return popY + exitY;
+    const cloud4Anim = useParallaxAnimation(smoothScrollY, {
+        popYRange: [200, 700], popYValues: [300, -600],
+        exitYRange: [800, 1200], exitYValues: [0, -970],
+        exitScaleRange: [800, 1200], exitScaleValues: [1.5, 1.7],
+        exitXRange: [800, 1200], exitXValues: [0, 0],
+        baseX: 400
     });
 
-    // Combined X movement for cloud 3
-    const cloud3CombinedX = useTransform(smoothScrollY, (value) => {
-        const baseX = -500; // Different X position from cloud_1
-        const exitX = cloud3ExitX.get();
-        return baseX + exitX;
+    const image1309Anim = useParallaxAnimation(smoothScrollY, {
+        popYRange: [200, 600], popYValues: [640, -40],
+        exitYRange: [600, 1200], exitYValues: [0, 950],
+        exitScaleRange: [800, 1200], exitScaleValues: [0.7, 0.2],
+        exitXRange: [800, 1200], exitXValues: [0, -830],
+        baseX: 0
     });
 
-    // Cloud 4 animation - same as cloud 3 but on the right
-    const cloud4PopY = useTransform(smoothScrollY, [200, 700], [300, -600]);
-    const cloud4ExitY = useTransform(smoothScrollY, [800, 1200], [0, -970]);
-    const cloud4ExitScale = useTransform(smoothScrollY, [800, 1200], [1.5, 1.7]);
-    const cloud4ExitX = useTransform(smoothScrollY, [800, 1200], [0, 0]);
-
-    // Combined Y movement for cloud 4
-    const cloud4CombinedY = useTransform(smoothScrollY, (value) => {
-        const popY = cloud4PopY.get();
-        const exitY = cloud4ExitY.get();
-        return popY + exitY;
-    });
-
-    // Combined X movement for cloud 4
-    const cloud4CombinedX = useTransform(smoothScrollY, (value) => {
-        const baseX = 400; // Position on the right
-        const exitX = cloud4ExitX.get();
-        return baseX + exitX;
-    });
-
-    // Image 1309 animation - same pattern as cloud
-    const image1309PopY = useTransform(smoothScrollY, [200, 600], [640, -40]);
-    const image1309ExitY = useTransform(smoothScrollY, [600, 1200], [0, 950]);
-    const image1309ExitScale = useTransform(smoothScrollY, [800, 1200], [0.7, 0.2]);
-    const image1309ExitX = useTransform(smoothScrollY, [800, 1200], [0, -830]);
-
-    // Combined movements for image 1309
-    const image1309CombinedY = useTransform(smoothScrollY, (value) => {
-        const popY = image1309PopY.get();
-        const exitY = image1309ExitY.get();
-        return popY + exitY;
-    });
-
-    const image1309CombinedX = useTransform(smoothScrollY, (value) => {
-        const baseX = 0; // Original X position
-        const exitX = image1309ExitX.get();
-        return baseX + exitX;
-    });
-
-    // Spring-animated values for smoother cloud animations
-    const springConfig = { damping: 30, stiffness: 300, mass: 0.5 };
-    const cloud3SpringY = useSpring(cloud3CombinedY.get(), springConfig);
-    const cloud3SpringX = useSpring(cloud3CombinedX.get(), springConfig);
-    const cloud4SpringY = useSpring(cloud4CombinedY.get(), springConfig);
-    const cloud4SpringX = useSpring(cloud4CombinedX.get(), springConfig);
-
-    useEffect(() => {
-        const unsubscribeY3 = cloud3CombinedY.onChange(v => cloud3SpringY.set(v));
-        const unsubscribeX3 = cloud3CombinedX.onChange(v => cloud3SpringX.set(v));
-        const unsubscribeY4 = cloud4CombinedY.onChange(v => cloud4SpringY.set(v));
-        const unsubscribeX4 = cloud4CombinedX.onChange(v => cloud4SpringX.set(v));
-
-        return () => {
-            unsubscribeY3();
-            unsubscribeX3();
-            unsubscribeY4();
-            unsubscribeX4();
-        };
-    }, [cloud3CombinedY, cloud3CombinedX, cloud4CombinedY, cloud4CombinedX, cloud3SpringY, cloud3SpringX, cloud4SpringY, cloud4SpringX]);
-
-
-    // New gradient transition for between sections
-    const transitionGradientOpacity = useTransform(smoothScrollY, [600, 800], [0, 1]);
 
     return (
         <div className="min-h-screen overflow-y-hidden relative">
@@ -292,9 +211,9 @@ export default function Home() {
             <motion.div
                 className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
                 style={{
-                    y: cloudCombinedY,
-                    x: cloudCombinedX,
-                    scale: cloudExitScale,
+                    y: cloud1Anim.springY,
+                    x: cloud1Anim.springX,
+                    scale: cloud1Anim.exitScale,
                     opacity: cloudInitialOpacity,
                     zIndex: 1
                 }}
@@ -315,9 +234,9 @@ export default function Home() {
             <motion.div
                 className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
                 style={{
-                    y: cloud3SpringY,
-                    x: cloud3SpringX,
-                    scale: cloud3ExitScale,
+                    y: cloud3Anim.springY,
+                    x: cloud3Anim.springX,
+                    scale: cloud3Anim.exitScale,
                     opacity: cloudInitialOpacity,
                     filter: 'blur(5px)',
                     zIndex: 1
@@ -339,9 +258,9 @@ export default function Home() {
             <motion.div
                 className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
                 style={{
-                    y: cloud4SpringY,
-                    x: cloud4SpringX,
-                    scale: cloud4ExitScale,
+                    y: cloud4Anim.springY,
+                    x: cloud4Anim.springX,
+                    scale: cloud4Anim.exitScale,
                     opacity: cloudInitialOpacity,
                     filter: 'blur(5px)',
                     zIndex: 1
@@ -363,9 +282,9 @@ export default function Home() {
             <motion.div
                 className="absolute z-10 -left-24 top-1/3 hidden lg:block select-none"
                 style={{
-                    y: image1309CombinedY,
-                    x: image1309CombinedX,
-                    scale: image1309ExitScale
+                    y: image1309Anim.springY,
+                    x: image1309Anim.springX,
+                    scale: image1309Anim.exitScale
                 }}
             >
                 <Image src="/figma/second/image_1309.png" alt="photo left" width={4928 / 4} height={3224 / 4} draggable={false} />
