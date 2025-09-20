@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/* Lenis smooth scrollbar override */
+html.lenis {
+  scrollbar-width: none; /* Firefox */
+}
+html.lenis::-webkit-scrollbar {
+  display: none; /* Webkit */
+}
+
 /* Formata font setup */
 @font-face {
   font-family: 'Formata';
@@ -24,7 +32,6 @@
   font-style: normal;
   font-display: swap;
 }
-
 
 /* Custom CSS classes for the font */
 .font-formata {
