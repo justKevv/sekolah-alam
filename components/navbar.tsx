@@ -1,14 +1,15 @@
 import Image from "next/image"
+import Link from "next/link"
 
 export default function Navbar() {
     const navItems = [
-        { name: "About", hasDropdown: false },
-        { name: "Belief & Thinking", hasDropdown: true },
-        { name: "School of Life", hasDropdown: true },
-        { name: "Impactful Action", hasDropdown: true },
-        { name: "Insight & Solution", hasDropdown: true },
-        { name: "Collaborations", hasDropdown: true },
-        { name: "Lets Jump", hasDropdown: true }
+        { name: "About", hasDropdown: false, href: "/about" },
+        { name: "Belief & Thinking", hasDropdown: true, href: "#" },
+        { name: "School of Life", hasDropdown: true , href: "#" },
+        { name: "Impactful Action", hasDropdown: true, href: "#" },
+        { name: "Insight & Solution", hasDropdown: true, href: "#" },
+        { name: "Collaborations", hasDropdown: true, href: "#" },
+        { name: "Lets Jump", hasDropdown: true, href: "#" }
     ]
 
     return (
@@ -19,7 +20,7 @@ export default function Navbar() {
                 <nav className="flex items-center mt-2 gap-6">
                     {navItems.map((item, index) => (
                         <div key={index} className="relative group select-none">
-                            <button className="flex items-center gap-1 text-white hover:text-custom-jingga-SAI-500 font-formata font-medium transition-colors duration-200 relative">
+                            <Link href={item.href} className="flex items-center gap-1 text-white hover:text-custom-jingga-SAI-500 font-formata font-medium transition-colors duration-200 relative">
                                 <span className="relative">
                                     {item.name}
                                 </span>
@@ -35,7 +36,7 @@ export default function Navbar() {
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                     </svg>
                                 )}
-                            </button>
+                            </Link>
                         </div>
                     ))}
                 </nav>
