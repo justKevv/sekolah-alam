@@ -34,7 +34,7 @@ export default function Home() {
     const heroBlur = useTransform(smoothScrollY, [0, 300], ["blur(0px)", "blur(4px)"]);
 
     // Section transitions
-    const secondSectionY = useTransform(smoothScrollY, [200, 500], [50, -100]);
+    const secondSectionY = useTransform(smoothScrollY, [200, 500], [50, -100], { clamp: true });
     const secondSectionOpacity = useTransform(smoothScrollY, [500, 800], [0, 1]);
     const backgroundOpacity = useTransform(smoothScrollY, [100, 150], [0, 1]);
     const gradientOpacity = useTransform(smoothScrollY, [200, 600], [0, 1]);
@@ -78,7 +78,7 @@ export default function Home() {
 
 
     return (
-        <div className="min-h-screen overflow-y-hidden relative">
+        <div className=" overflow-y-hidden relative">
             {/* Background video behind navbar */}
             <div className="absolute inset-0 w-full h-screen" data-section="hero">
                 <video
@@ -289,16 +289,6 @@ export default function Home() {
             >
                 <Image src="/figma/second/image_1309.png" alt="photo left" width={4928 / 4} height={3224 / 4} draggable={false} />
             </motion.div>
-
-            {/* New transition gradient */}
-            <motion.div
-                className="fixed inset-0"
-                style={{
-                    opacity: transitionGradientOpacity,
-                    background: 'linear-gradient(180deg, #C1FFF6 0%, #2595FE 100%)',
-                    zIndex: 0
-                }}
-            />
 
             {/* Home Cards Section with Parallax - positioned below the hero section */}
             <div className="relative z-10 pt-94" data-section="cards">

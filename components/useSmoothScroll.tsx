@@ -9,6 +9,8 @@ export default function useSmoothScroll() {
   useEffect(() => {
     // Initialize Lenis with optimized settings for your content
     const lenis = new Lenis({
+      wrapper: window,
+      content: document.documentElement,
       duration: 1.8,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
@@ -74,7 +76,27 @@ export default function useSmoothScroll() {
       }, 60);
     };
 
+    // Need non-passive to allow preventing scroll past bottom
     window.addEventListener('wheel', handleWheel, { passive: true });
+
+    // Hard clamp so user cannot scroll into empty space past the last section
+    const clampScroll = ({ scroll, limit }: { scroll: number; limit: number }) => {
+      // Determine visual bottom based on last meaningful section
+      const lastSection = document.querySelector('[data-section="second"]') as HTMLElement | null;
+      let visualLimit = limit;
+      if (lastSection) {
+        const rect = lastSection.getBoundingClientRect();
+        const docScroll = window.scrollY;
+        const sectionBottom = docScroll + rect.top + rect.height;
+        // small padding so bottom content fully in view
+        visualLimit = Math.min(limit, sectionBottom - window.innerHeight + 16);
+      }
+      if (scroll > visualLimit) {
+        lenis.scrollTo(visualLimit, { immediate: true });
+      }
+    };
+    // Lenis emits scroll event with limit (max scroll value)
+    lenis.on('scroll', clampScroll as any);
 
     // RAF loop for smooth animation
     function raf(time: number) {
@@ -86,6 +108,7 @@ export default function useSmoothScroll() {
 
     // Cleanup
     return () => {
+      lenis.off('scroll', clampScroll as any);
       lenis.destroy();
       window.removeEventListener('wheel', handleWheel);
       if (wheelTimeout) clearTimeout(wheelTimeout);
