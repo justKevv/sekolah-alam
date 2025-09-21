@@ -34,8 +34,8 @@ const useParallaxAnimation = (scrollY: MotionValue<number>, config: ParallaxAnim
     const exitScale = useTransform(scrollY, exitScaleRange, exitScaleValues);
     const exitX = useTransform(scrollY, exitXRange, exitXValues);
 
-    const combinedY = useTransform(scrollY, (value) => popY.get() + exitY.get());
-    const combinedX = useTransform(scrollY, (value) => baseX + exitX.get());
+    const combinedY = useTransform(scrollY, () => popY.get() + exitY.get());
+    const combinedX = useTransform(scrollY, () => baseX + exitX.get());
 
     const springConfig = {
         damping: 30,

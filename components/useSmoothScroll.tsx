@@ -27,7 +27,7 @@ export default function useSmoothScroll() {
     // Simple snap behavior using wheel event
     let wheelTimeout: NodeJS.Timeout | null = null;
     
-    const handleWheel = (e: WheelEvent) => {
+    const handleWheel = () => {
       if (wheelTimeout) clearTimeout(wheelTimeout);
       
       wheelTimeout = setTimeout(() => {
@@ -96,7 +96,7 @@ export default function useSmoothScroll() {
       }
     };
     // Lenis emits scroll event with limit (max scroll value)
-    lenis.on('scroll', clampScroll as any);
+    lenis.on('scroll', clampScroll);
 
     // RAF loop for smooth animation
     function raf(time: number) {
@@ -108,7 +108,7 @@ export default function useSmoothScroll() {
 
     // Cleanup
     return () => {
-      lenis.off('scroll', clampScroll as any);
+      lenis.off('scroll', clampScroll);
       lenis.destroy();
       window.removeEventListener('wheel', handleWheel);
       if (wheelTimeout) clearTimeout(wheelTimeout);

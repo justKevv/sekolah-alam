@@ -4,7 +4,7 @@ import Navbar from "@/components/navbar";
 import HomeCardsSection from "@/components/home-cards";
 import useSmoothScroll from "@/components/useSmoothScroll";
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { useRef, useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from "next/image";
 import useParallaxAnimation from "@/components/useParallaxAnimation";
 
@@ -38,7 +38,6 @@ export default function Home() {
     const secondSectionOpacity = useTransform(smoothScrollY, [500, 800], [0, 1]);
     const backgroundOpacity = useTransform(smoothScrollY, [100, 150], [0, 1]);
     const gradientOpacity = useTransform(smoothScrollY, [200, 600], [0, 1]);
-    const transitionGradientOpacity = useTransform(smoothScrollY, [600, 800], [0, 1]);
 
     // Opacity for clouds to prevent them from showing on page load
     const cloudInitialOpacity = useTransform(smoothScrollY, [150, 250], [0, 1]);
