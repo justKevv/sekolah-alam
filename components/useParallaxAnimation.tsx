@@ -11,6 +11,13 @@ interface ParallaxAnimationConfig {
     exitXRange: [number, number];
     exitXValues: [number, number];
     baseX: number;
+    springConfigOverride?: {
+        damping?: number;
+        stiffness?: number;
+        mass?: number;
+        restSpeed?: number;
+        restDelta?: number;
+    };
 }
 
 const useParallaxAnimation = (scrollY: MotionValue<number>, config: ParallaxAnimationConfig) => {
@@ -30,7 +37,12 @@ const useParallaxAnimation = (scrollY: MotionValue<number>, config: ParallaxAnim
     const combinedY = useTransform(scrollY, (value) => popY.get() + exitY.get());
     const combinedX = useTransform(scrollY, (value) => baseX + exitX.get());
 
-    const springConfig = { damping: 30, stiffness: 300, mass: 0.5 };
+    const springConfig = {
+        damping: 30,
+        stiffness: 200,
+        mass: 0.5,
+        ...(config.springConfigOverride || {})
+    };
     const springY = useSpring(combinedY.get(), springConfig);
     const springX = useSpring(combinedX.get(), springConfig);
 

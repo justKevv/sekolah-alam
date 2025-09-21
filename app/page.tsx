@@ -53,28 +53,46 @@ export default function Home() {
     });
 
     const cloud3Anim = useParallaxAnimation(smoothScrollY, {
-        popYRange: [200, 700], popYValues: [400, -600],
-        exitYRange: [800, 1200], exitYValues: [0, -850],
+        popYRange: [150, 700], popYValues: [400, -600],
+        exitYRange: [800, 1200], exitYValues: [0, -1200],
         exitScaleRange: [800, 1200], exitScaleValues: [1.3, 1.7],
         exitXRange: [800, 1200], exitXValues: [0, 0],
-        baseX: -500
+        baseX: -500,
+        springConfigOverride: { stiffness: 400, damping: 20, mass: 0.45 }
     });
 
     const cloud4Anim = useParallaxAnimation(smoothScrollY, {
-        popYRange: [200, 700], popYValues: [300, -600],
-        exitYRange: [800, 1200], exitYValues: [0, -970],
-        exitScaleRange: [800, 1200], exitScaleValues: [1.5, 1.7],
-        exitXRange: [800, 1200], exitXValues: [0, 0],
-        baseX: 400
+        popYRange: [150, 700], popYValues: [300, -600],
+        exitYRange: [800, 1200], exitYValues: [0, -1250],
+        exitScaleRange: [400, 900], exitScaleValues: [0.7, 1.5],
+        exitXRange: [800, 1200], exitXValues: [0, -500],
+        baseX: 600,
+        springConfigOverride: { stiffness: 400, damping: 21, mass: 0.44 }
     });
 
     const image1309Anim = useParallaxAnimation(smoothScrollY, {
+        // Left photo behavior
         popYRange: [200, 600], popYValues: [640, -40],
         exitYRange: [600, 1200], exitYValues: [0, 950],
         exitScaleRange: [800, 1200], exitScaleValues: [0.7, 0.2],
         exitXRange: [800, 1200], exitXValues: [0, -830],
         baseX: 0
     });
+
+    // Right photo mirrors left photo's vertical & scale behavior, but moves to the right
+    const image1321Anim = useParallaxAnimation(smoothScrollY, {
+        popYRange: [200, 600], popYValues: [640, -40], // same Y motion as left
+        exitYRange: [600, 1200], exitYValues: [0, 1150], // same exit Y
+        exitScaleRange: [800, 1200], exitScaleValues: [1, 1.7],
+        exitXRange: [800, 1200], exitXValues: [0, -80],
+        baseX: 0
+    });
+
+    // Kids image: simple upward motion only (no opacity/scale changes)
+    // Starts lower (positive translateY) and settles at 0 in its current absolute position
+    // Increased starting offset so it begins further down (larger positive translateY)
+    const kidsYRaw = useTransform(smoothScrollY, [200, 780], [500, -440]);
+    const kidsY = useSpring(kidsYRaw, { stiffness: 180, damping: 24, mass: 0.55 });
 
 
     return (
@@ -278,9 +296,21 @@ export default function Home() {
                 />
             </motion.div>
 
+            <motion.div
+                className="absolute z-10 right-0 top-1/3 hidden lg:block select-none"
+                style={{
+                    y: image1321Anim.springY,
+                    x: image1321Anim.springX,
+                    scale: image1321Anim.exitScale
+                }}
+            >
+                <Image src="/figma/second/image_1321.png" alt="photo right" width={248} height={193} draggable={false} />
+            </motion.div>
+
+
             {/* Photo rectangles */}
             <motion.div
-                className="absolute z-10 -left-24 top-1/3 hidden lg:block select-none"
+                className="absolute z-1 -left-24 top-1/3 hidden lg:block select-none"
                 style={{
                     y: image1309Anim.springY,
                     x: image1309Anim.springX,
@@ -288,6 +318,13 @@ export default function Home() {
                 }}
             >
                 <Image src="/figma/second/image_1309.png" alt="photo left" width={4928 / 4} height={3224 / 4} draggable={false} />
+            </motion.div>
+
+            <motion.div
+                className="absolute z-10 left-24 bottom-0 md:left-40 opacity-100 select-none"
+                style={{ y: kidsY }}
+            >
+                <Image src="/figma/second/group_67_kids.png" alt="kids" width={360} height={300} draggable={false} />
             </motion.div>
 
             {/* Home Cards Section with Parallax - positioned below the hero section */}
@@ -313,9 +350,11 @@ export default function Home() {
                     }}
                 />
 
-                {/* Decorative assets from Figma */}
+
+
+                {/* Decorative assets from Figma
                 {/* Large blurred groups */}
-                <div className="absolute -top-40 -left-72 opacity-50 pointer-events-none select-none">
+                {/* <div className="absolute -top-40 -left-72 opacity-50 pointer-events-none select-none">
                     <Image src="/figma/second/group_49_blur.png" alt="blur decor left" width={1200} height={540} draggable={false} />
                 </div>
                 <div className="absolute -top-28 -right-96 opacity-55 pointer-events-none select-none">
@@ -326,28 +365,23 @@ export default function Home() {
                 </div>
                 <div className="absolute bottom-0 right-24 opacity-70 pointer-events-none select-none">
                     <Image src="/figma/second/group_70_blur.png" alt="blur decor bottom-right-2" width={560} height={360} draggable={false} />
-                </div>
+                </div> */}
 
                 {/* Small intersect accent */}
-                <div className="absolute right-24 top-[46%] opacity-90 pointer-events-none select-none">
+                {/* <div className="absolute right-24 top-[46%] opacity-90 pointer-events-none select-none">
                     <Image src="/figma/second/intersect_small.svg" alt="accent" width={24} height={31} draggable={false} />
-                </div>
+                </div> */}
 
                 {/* Kids composition and supporting blur */}
-                <div className="absolute left-24 bottom-28 md:left-40 md:bottom-36 opacity-100 select-none">
-                    <Image src="/figma/second/group_67_kids.png" alt="kids" width={360} height={300} draggable={false} />
-                </div>
+                {/* 
                 <div className="absolute left-20 bottom-16 opacity-60 pointer-events-none select-none">
                     <Image src="/figma/second/group_77_blur.png" alt="kids blur" width={300} height={200} draggable={false} />
-                </div>
+                </div>  */}
 
 
-                <div className="absolute right-16 top-1/3 hidden md:block opacity-90 select-none">
-                    <Image src="/figma/second/image_1321.png" alt="photo right" width={248} height={193} draggable={false} />
-                </div>
 
-                <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
-                    {/* Heading: why SAI? */}
+
+                {/* <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
                     <div className="w-full flex items-baseline justify-center gap-6 text-white">
                         <span className="font-triplex-bold leading-none" style={{ fontSize: 82 }}>
                             why
@@ -357,8 +391,7 @@ export default function Home() {
                         </span>
                     </div>
 
-                    {/* Copy: quote and paragraph */}
-                    <div className="mx-auto max-w-[840px] text-white mt-10 md:mt-14">````
+                    <div className="mx-auto max-w-[840px] text-white mt-10 md:mt-14">
                         <h3 className="font-formata font-medium text-[40px] leading-tight mb-6 text-left">
                             “It takes a village to raise a child”
                         </h3>
@@ -366,8 +399,15 @@ export default function Home() {
                             Kami percaya bahwa tumbuh kembang anak secara optimal hanya mungkin terjadi ketika ada ekosistem kebaikan yang dibangun dan dijaga bersama—oleh sekolah, rumah, dan komunitas.
                         </p>
                     </div>
-                </div>
+                </div> */}
             </motion.div>
+
+            {/* WhatsApp floating button */}
+            <div className="fixed bottom-6 right-6 z-50">
+                <a href="https://wa.me/XXXXXXXXXXX" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+                    <Image src="/whatsapp.gif" alt="WhatsApp" width={80} height={80} className=" drop-shadow-lg" priority={false} />
+                </a>
+            </div>
         </div>
     );
 }
