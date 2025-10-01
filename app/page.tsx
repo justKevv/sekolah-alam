@@ -9,7 +9,13 @@ import Fourth from "@/components/sections/Fourth";
 import Fifth from "@/components/sections/Fifth";
 import Sixth from "@/components/sections/Sixth";
 import Sixthwo from "@/components/sections/Sixthwo";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionTemplate,
+} from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
 import useParallaxAnimation from "@/components/useParallaxAnimation";
@@ -57,7 +63,49 @@ export default function Home() {
   });
   const secondSectionOpacity = useTransform(smoothScrollY, [500, 800], [0, 1]);
   const backgroundOpacity = useTransform(smoothScrollY, [100, 150], [0, 1]);
-  const gradientOpacity = useTransform(smoothScrollY, [200, 600], [0, 1]);
+  const gradientStops = [100, 220, 1020, 2050, 2600];
+
+  const stop1Color = useTransform(
+    smoothScrollY,
+    gradientStops,
+    ["#FFFFFF", "#E8F7FF", "rgba(37,149,254,1)", "#DD8A0E", "rgba(136,84,48,1)"],
+  );
+  const stop1Position = useTransform(
+    smoothScrollY,
+    gradientStops,
+    ["0%", "0%", "11%", "14.76%", "0%"],
+  );
+
+  const stop2Color = useTransform(
+    smoothScrollY,
+    gradientStops,
+    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#E1CC2F", "rgba(136,84,48,1)"],
+  );
+  const stop2Position = useTransform(
+    smoothScrollY,
+    gradientStops,
+    ["100%", "100%", "100%", "69.79%", "100%"],
+  );
+
+  const stop3Color = useTransform(
+    smoothScrollY,
+    gradientStops,
+    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#FFE9B0", "rgba(136,84,48,1)"],
+  );
+  const stop3Position = useTransform(
+    smoothScrollY,
+    gradientStops,
+    ["100%", "100%", "100%", "100%", "100%"],
+  );
+
+  const backgroundGradient = useMotionTemplate`
+    linear-gradient(
+      180deg,
+      ${stop1Color} ${stop1Position},
+      ${stop2Color} ${stop2Position},
+      ${stop3Color} ${stop3Position}
+    )
+  `;
 
   // Opacity for clouds to prevent them from showing on page load
   const cloudInitialOpacity = useTransform(smoothScrollY, [150, 250], [0, 1]);
@@ -269,22 +317,12 @@ export default function Home() {
         />
       </motion.div>
 
-      {/* White background that appears behind content after hero section */}
-      <motion.div
-        className="fixed inset-0 bg-white"
-        style={{
-          opacity: backgroundOpacity,
-          zIndex: -1,
-        }}
-      />
-
-      {/* Gradient background that transitions in after white */}
+      {/* Single background layer that morphs through color stages */}
       <motion.div
         className="fixed inset-0"
         style={{
-          opacity: gradientOpacity,
-          background:
-            "linear-gradient(180deg, #98DAF9 0%, #AEF2F5 64%, #C1FFF6 100%)",
+          opacity: backgroundOpacity,
+          background: backgroundGradient,
           zIndex: -1,
         }}
       />
@@ -379,7 +417,7 @@ export default function Home() {
 
       {/* Photo rectangles */}
       <motion.div
-        className="absolute z-1 -left-24 top-1/3 hidden lg:block select-none"
+        className="absolute z-20 -left-24 top-1/3 hidden lg:block select-none"
         style={{
           y: image1309Anim.springY,
           x: image1309Anim.springX,
@@ -395,7 +433,6 @@ export default function Home() {
         />
       </motion.div>
 
-      
 
       {/* Home Cards Section with Parallax - positioned below the hero section */}
       <div className="relative z-10 pt-94" data-section="cards">
@@ -413,25 +450,25 @@ export default function Home() {
       >
 
         <motion.div
-        className="absolute z-10 left-24 bottom-0 md:left-40 opacity-100 select-none"
-        style={{ y: kidsY }}
-      >
-        <Image
-          src="/figma/second/group_67_kids.png"
-          alt="kids"
-          width={360}
-          height={300}
-          draggable={false}
-        />
-      </motion.div>
+          className="absolute z-10 left-24 bottom-0 md:left-40 opacity-100 select-none"
+          style={{ y: kidsY }}
+        >
+          <Image
+            src="/figma/second/group_67_kids.png"
+            alt="kids"
+            width={360}
+            height={300}
+            draggable={false}
+          />
+        </motion.div>
         {/* Background gradient from Figma */}
-        <div
+        {/* <div
           className="absolute inset-0"
           style={{
             backgroundImage:
               "linear-gradient(180deg, rgba(37,149,254,1) 11%, rgba(135,231,247,1) 100%)",
           }}
-        />
+        /> */}
 
         {/* Decorative assets from Figma
                 {/* Large blurred groups */}
@@ -453,7 +490,7 @@ export default function Home() {
             draggable={false}
           />
         </div>
-        <div className="absolute bottom-10 right-10 opacity-70 pointer-events-none select-none">
+        <div className="absolute bottom-10 right-10 pointer-events-none select-none">
           <Image
             src="/figma/second/group_51_blur.png"
             alt="blur decor bottom-right"
@@ -462,30 +499,11 @@ export default function Home() {
             draggable={false}
           />
         </div>
-        <div className="absolute bottom-0 right-24 opacity-70 pointer-events-none select-none">
-          <Image
-            src="/figma/second/group_70_blur.png"
-            alt="blur decor bottom-right-2"
-            width={560}
-            height={360}
-            draggable={false}
-          />
-        </div>
 
-        {/* Small intersect accent */}
-        <div className="absolute right-24 top-[46%] opacity-90 pointer-events-none select-none">
-          <Image
-            src="/figma/second/intersect_small.svg"
-            alt="accent"
-            width={24}
-            height={31}
-            draggable={false}
-          />
-        </div>
 
         {/* Kids composition and supporting blur */}
 
-        <div className="absolute left-20 bottom-16 opacity-60 pointer-events-none select-none">
+        {/* <div className="absolute left-20 bottom-16 opacity-60 pointer-events-none select-none">
           <Image
             src="/figma/second/group_77_blur.png"
             alt="kids blur"
@@ -493,53 +511,40 @@ export default function Home() {
             height={200}
             draggable={false}
           />
-        </div>
+        </div> */}
 
         <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
-          <div className="w-full flex flex-row items-end justify-center gap-4 text-white leading-none">
-            <span
-              className="font-triplex-bold text-left block"
-              style={{ fontSize: 82, lineHeight: "0.9" }}
-            >
-              why
-            </span>
-            <span
-              className="font-triplex-bold text-left block"
-              style={{ fontSize: 143, lineHeight: "0.9" }}
-            >
-              SAI?
-            </span>
-          </div>
-
-          <div className="mx-auto max-w-[840px] text-white mt-10 md:mt-14">
-            <h3 className="font-formata font-medium text-[40px] leading-tight mb-6 text-left">
-              “It takes a village to raise a child”
-            </h3>
-            <p className="font-formata text-[23px] leading-snug text-left">
-              Kami percaya bahwa tumbuh kembang anak secara optimal hanya
-              mungkin terjadi ketika ada ekosistem kebaikan yang dibangun dan
-              dijaga bersama—oleh sekolah, rumah, dan komunitas.
-            </p>
+          <div className="w-full flex justify-center">
+            <div className="relative w-full max-w-[920px] md:max-w-[1120px] aspect-[3/1] transform translate-y-32 translate-x-16">
+              <Image
+                src="/Group 153.png"
+                alt="Why SAI heading"
+                fill
+                className="object-contain"
+                priority={false}
+                sizes="(min-width: 1024px) 1120px, (min-width: 768px) 920px, 94vw"
+              />
+            </div>
           </div>
         </div>
       </motion.div>
 
-  {/* Third Section */}
-  <Third />
+      {/* Third Section */}
+      <Third />
 
-  {/* Fourth Section */}
-  <Fourth />
+      {/* Fourth Section */}
+      <Fourth />
 
-  {/* Fifth Section */}
-  <Fifth />
+      {/* Fifth Section */}
+      <Fifth />
 
-  {/* Sixth Section */}
-  <Sixth />
+      {/* Sixth Section */}
+      <Sixth />
 
-  <Group139Transition />
+      <Group139Transition />
 
-  {/* Sixthwo Section */}
-  <Sixthwo />
+      {/* Sixthwo Section */}
+      <Sixthwo />
 
       {/* WhatsApp floating button */}
       <div className="fixed bottom-6 right-6 z-50">

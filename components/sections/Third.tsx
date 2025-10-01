@@ -1,3 +1,6 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
 export default function Third() {
@@ -6,6 +9,7 @@ export default function Third() {
       className="relative min-h-screen flex items-end justify-center overflow-hidden"
       data-section="third"
     >
+
       {/* Deep background accent */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -35,6 +39,19 @@ export default function Third() {
           priority={false}
           sizes="100vw"
         />
+      </div>
+
+      <div className="absolute top-[30%] left-1/2 w-[80vw] max-w-[880px] aspect-[3/4] pointer-events-none -translate-x-1/2 -translate-y-1/2 transform">
+        <div className="relative w-full h-full">
+          <Image
+            src="/Frame 21.png"
+            alt="Decorative frame accent"
+            fill
+            className="object-contain"
+            priority={false}
+            sizes="90vw"
+          />
+        </div>
       </div>
 
       {/* Camping scene at bottom */}
