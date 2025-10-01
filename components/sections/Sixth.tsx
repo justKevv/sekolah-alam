@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Sixth() {
     return (
         <div
-            className="relative min-h-[150vh] w-full flex flex-col items-center justify-center"
+            className="relative min-h-[150vh] w-full flex flex-col items-center justify-center z-3"
             data-section="sixth"
         >
             <Image

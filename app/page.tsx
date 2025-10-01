@@ -1,5 +1,6 @@
 "use client";
 
+import Group139Transition from "@/components/Group139Transition";
 import Navbar from "@/components/navbar";
 import HomeCardsSection from "@/components/home-cards";
 import Third from "@/components/sections/Third";
@@ -534,6 +535,8 @@ export default function Home() {
 
   {/* Sixth Section */}
   <Sixth />
+
+  <Group139Transition />
 
   {/* Sixthwo Section */}
   <Sixthwo />

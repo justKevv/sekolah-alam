@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 export default function Fifth() {
     return (
         <div
-            className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden"
+            className="relative min-h-[140vh] md:min-h-[160vh] w-full flex flex-col items-center justify-center overflow-hidden z-0"
             data-section="fifth"
         >
             <Image
@@ -37,7 +37,7 @@ export default function Fifth() {
                 alt="Cacing"
                 width={993 / 4}
                 height={413 / 4}
-                className="absolute bottom-20 left-60 h-auto z-30 pointer-events-none"
+                className="absolute top-200 left-60 h-auto z-30 pointer-events-none"
                 priority={false}
             />
             <Image
@@ -45,7 +45,7 @@ export default function Fifth() {
                 alt="Text"
                 width={1792 / 4}
                 height={1827 / 4}
-                className="absolute bottom-70 left-60 h-auto z-30 pointer-events-none"
+                className="absolute top-60 left-60 h-auto z-30 pointer-events-none"
                 priority={false}
             />
 
@@ -147,7 +147,7 @@ function AnimatedFrames() {
     // inline styles for the animated image container
     const style: React.CSSProperties = {
         position: "absolute",
-        top: "50%",
+        top: "35%",
     left: "70%", // shift animation container further to the right
         // use translate3d to trigger GPU compositing for smoother motion
         transform: `translate3d(calc(${x}vw - 50%), -50%, 0)`,
