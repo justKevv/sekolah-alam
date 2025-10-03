@@ -3,6 +3,7 @@
 import Group139Transition from "@/components/Group139Transition";
 import Navbar from "@/components/navbar";
 import HomeCardsSection from "@/components/home-cards";
+import Second from "@/components/sections/Second";
 import Third from "@/components/sections/Third";
 import useSmoothScroll from "@/components/useSmoothScroll";
 import Fourth from "@/components/sections/Fourth";
@@ -49,6 +50,47 @@ export default function Home() {
     ["blur(0px)", "blur(6px)"],
   );
   const leafRotate = useTransform(smoothScrollY, [0, 500], [0, 80]);
+
+  const sunYRaw = useTransform(smoothScrollY, [940, 1740], [0, 1500]);
+  const sunXRaw = useTransform(smoothScrollY, [940, 1740], [0, -520]);
+  const sunScaleRaw = useTransform(smoothScrollY, [940, 1740], [1, 2.6]);
+  const sunY = useSpring(sunYRaw, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.55,
+  });
+  const sunX = useSpring(sunXRaw, {
+    stiffness: 180,
+    damping: 30,
+    mass: 0.55,
+  });
+  const sunScale = useSpring(sunScaleRaw, {
+    stiffness: 180,
+    damping: 26,
+    mass: 0.5,
+  });
+  const sunPrimaryOpacityRaw = useTransform(
+    smoothScrollY,
+    [940, 1210, 1420],
+    [1, 0.6, 0],
+    { clamp: true },
+  );
+  const sunSecondaryOpacityRaw = useTransform(
+    smoothScrollY,
+    [980, 1280, 1500],
+    [0, 0.65, 1],
+    { clamp: true },
+  );
+  const sunPrimaryOpacity = useSpring(sunPrimaryOpacityRaw, {
+    stiffness: 120,
+    damping: 20,
+    mass: 0.5,
+  });
+  const sunSecondaryOpacity = useSpring(sunSecondaryOpacityRaw, {
+    stiffness: 120,
+    damping: 20,
+    mass: 0.5,
+  });
 
   const heroScale = useTransform(smoothScrollY, [0, 300], [1, 0.85]);
   const heroBlur = useTransform(
@@ -152,27 +194,21 @@ export default function Home() {
   const image1309Anim = useParallaxAnimation(smoothScrollY, {
     // Left photo behavior
     popYRange: [200, 600],
-    popYValues: [640, -40],
-    exitYRange: [600, 1200],
-    exitYValues: [0, 950],
-    exitScaleRange: [800, 1200],
-    exitScaleValues: [0.7, 0.2],
-    exitXRange: [800, 1200],
-    exitXValues: [0, -830],
-    baseX: 0,
+    popYValues: [-220, 20],
+    exitYRange: [600, 1050],
+    exitYValues: [0, -40],
+    exitScaleRange: [750, 1100],
+    exitScaleValues: [1, 0.65],
   });
 
   // Right photo mirrors left photo's vertical & scale behavior, but moves to the right
   const image1321Anim = useParallaxAnimation(smoothScrollY, {
     popYRange: [200, 600],
-    popYValues: [640, -40], // same Y motion as left
-    exitYRange: [600, 1200],
-    exitYValues: [0, 1150], // same exit Y
-    exitScaleRange: [800, 1200],
-    exitScaleValues: [1, 1.7],
-    exitXRange: [800, 1200],
-    exitXValues: [0, -80],
-    baseX: 0,
+    popYValues: [-200, 10],
+    exitYRange: [600, 1050],
+    exitYValues: [0, -30],
+    exitScaleRange: [750, 1100],
+    exitScaleValues: [1, 1.2],
   });
 
   // Kids image: simple upward motion only (no opacity/scale changes)
@@ -329,7 +365,7 @@ export default function Home() {
 
       {/* Cloud that pops out from bottom when gradient appears */}
       <motion.div
-        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
+        className="fixed bottom-0 -z-5 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
         style={{
           y: cloud1Anim.springY,
           x: cloud1Anim.springX,
@@ -376,14 +412,13 @@ export default function Home() {
 
       {/* Cloud 4 that pops out from bottom when gradient appears */}
       <motion.div
-        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
+        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none z-20"
         style={{
           y: cloud4Anim.springY,
           x: cloud4Anim.springX,
           scale: cloud4Anim.exitScale,
           opacity: cloudInitialOpacity,
           filter: "blur(5px)",
-          zIndex: 1,
         }}
       >
         <Image
@@ -398,136 +433,84 @@ export default function Home() {
         />
       </motion.div>
 
-      <motion.div
-        className="absolute z-10 right-0 top-1/3 hidden lg:block select-none"
-        style={{
-          y: image1321Anim.springY,
-          x: image1321Anim.springX,
-          scale: image1321Anim.exitScale,
-        }}
-      >
-        <Image
-          src="/figma/second/image_1321.png"
-          alt="photo right"
-          width={248}
-          height={193}
-          draggable={false}
-        />
-      </motion.div>
-
-      {/* Photo rectangles */}
-      <motion.div
-        className="absolute z-20 -left-24 top-1/3 hidden lg:block select-none"
-        style={{
-          y: image1309Anim.springY,
-          x: image1309Anim.springX,
-          scale: image1309Anim.exitScale,
-        }}
-      >
-        <Image
-          src="/figma/second/image_1309.png"
-          alt="photo left"
-          width={4928 / 4}
-          height={3224 / 4}
-          draggable={false}
-        />
-      </motion.div>
-
-
       {/* Home Cards Section with Parallax - positioned below the hero section */}
       <div className="relative z-10 pt-94" data-section="cards">
         <HomeCardsSection />
       </div>
 
-      {/* Second Parallax Section - Why SAI? */}
+      <div className="fixed top-[80px] -left-24 pointer-events-none select-none -z-1">
+        <Image
+          src="/Group 155.png"
+          alt="decor top left"
+          width={520}
+          height={360}
+          draggable={false}
+          priority={false}
+        />
+      </div>
+
+      <div className="fixed top-[200px] -right-24 pointer-events-none select-none -z-1">
+        <Image
+          src="/Group 154.png"
+          alt="decor top left"
+          width={520}
+          height={360}
+          draggable={false}
+          priority={false}
+        />
+      </div>
+
       <motion.div
-        className="relative z-0 min-h-screen -mt-48  select-none"
-        data-section="second"
+        className="absolute top-270 right-75 pointer-events-none select-none isolate z-3" 
         style={{
-          y: secondSectionY,
-          opacity: secondSectionOpacity,
+          y: sunY,
+          x: sunX,
+          scale: sunScale,
+          transformOrigin: "center",
+          willChange: "transform",
         }}
       >
-
-        <motion.div
-          className="absolute z-10 left-24 bottom-0 md:left-40 opacity-100 select-none"
-          style={{ y: kidsY }}
-        >
-          <Image
-            src="/figma/second/group_67_kids.png"
-            alt="kids"
-            width={360}
-            height={300}
-            draggable={false}
-          />
-        </motion.div>
-        {/* Background gradient from Figma */}
-        {/* <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(180deg, rgba(37,149,254,1) 11%, rgba(135,231,247,1) 100%)",
-          }}
-        /> */}
-
-        {/* Decorative assets from Figma
-                {/* Large blurred groups */}
-        <div className="absolute -top-40 -left-72 opacity-50 pointer-events-none select-none">
-          <Image
-            src="/figma/second/group_49_blur.png"
-            alt="blur decor left"
-            width={1200}
-            height={540}
-            draggable={false}
-          />
-        </div>
-        <div className="absolute -top-28 -right-96 opacity-55 pointer-events-none select-none">
-          <Image
-            src="/figma/second/group_48_blur.png"
-            alt="blur decor right"
-            width={1200}
-            height={680}
-            draggable={false}
-          />
-        </div>
-        <div className="absolute bottom-10 right-10 pointer-events-none select-none">
-          <Image
-            src="/figma/second/group_51_blur.png"
-            alt="blur decor bottom-right"
-            width={560}
-            height={360}
-            draggable={false}
-          />
-        </div>
-
-
-        {/* Kids composition and supporting blur */}
-
-        {/* <div className="absolute left-20 bottom-16 opacity-60 pointer-events-none select-none">
-          <Image
-            src="/figma/second/group_77_blur.png"
-            alt="kids blur"
-            width={300}
-            height={200}
-            draggable={false}
-          />
-        </div> */}
-
-        <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
-          <div className="w-full flex justify-center">
-            <div className="relative w-full max-w-[920px] md:max-w-[1120px] aspect-[3/1] transform translate-y-32 translate-x-16">
-              <Image
-                src="/Group 153.png"
-                alt="Why SAI heading"
-                fill
-                className="object-contain"
-                priority={false}
-                sizes="(min-width: 1024px) 1120px, (min-width: 768px) 920px, 94vw"
-              />
-            </div>
-          </div>
+        <div className="relative w-[165px] h-[165px]">
+          <motion.div
+            className="absolute inset-0"
+            style={{ opacity: sunPrimaryOpacity }}
+          >
+            <Image
+              src={"/Group 56.svg"}
+              alt="sun"
+              width={165}
+              height={165}
+              draggable={false}
+              priority={false}
+              className="absolute inset-0"
+            />
+          </motion.div>
+          <motion.div
+            className="absolute inset-0"
+            style={{ opacity: sunSecondaryOpacity}}
+          >
+            <Image
+              src={"/Group 56_2.svg"}
+              alt="sun transition"
+              width={165}
+              height={165}
+              draggable={false}
+              priority={false}
+              className="absolute inset-0"
+            />
+          </motion.div>
         </div>
       </motion.div>
+
+
+      {/* Second Parallax Section - Why SAI? */}
+      <Second
+        secondSectionY={secondSectionY}
+        secondSectionOpacity={secondSectionOpacity}
+        kidsY={kidsY}
+        leftPhotoAnim={image1309Anim}
+        rightPhotoAnim={image1321Anim}
+      />
 
       {/* Third Section */}
       <Third />

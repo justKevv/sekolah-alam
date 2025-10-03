@@ -148,7 +148,7 @@ function AnimatedFrames() {
     const style: React.CSSProperties = {
         position: "absolute",
         top: "35%",
-    left: "70%", // shift animation container further to the right
+        left: "70%", // shift animation container further to the right
         // use translate3d to trigger GPU compositing for smoother motion
         transform: `translate3d(calc(${x}vw - 50%), -50%, 0)`,
         // slightly softer bezier for a smoother feel, keep opacity easing as-is
@@ -169,6 +169,7 @@ function AnimatedFrames() {
                     const scale = 1; // tweak this value to scale the animated image (e.g., 1, 1.5, 2)
                     const targetWidth = Math.round(baseWidth * scale);
                     const targetHeight = Math.round(baseHeight * scale);
+                    const sizes = `${targetWidth}px`;
 
                     return (
                         <div style={{ position: "relative", width: targetWidth, height: targetHeight }}>
@@ -177,6 +178,7 @@ function AnimatedFrames() {
                                 alt={`frame-${index}`}
                                 fill
                                 style={{ objectFit: "contain" }}
+                                sizes={sizes}
                                 priority={false}
                             />
                         </div>

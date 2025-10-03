@@ -1,0 +1,159 @@
+import { motion, MotionValue } from "framer-motion";
+import Image from "next/image";
+
+type SecondProps = {
+  secondSectionY: MotionValue<number>;
+  secondSectionOpacity: MotionValue<number>;
+  kidsY: MotionValue<number>;
+  leftPhotoAnim: {
+    springY: MotionValue<number>;
+    springX?: MotionValue<number>;
+    exitScale?: MotionValue<number>;
+  };
+  rightPhotoAnim: {
+    springY: MotionValue<number>;
+    springX?: MotionValue<number>;
+    exitScale?: MotionValue<number>;
+  };
+};
+
+export default function Second({
+  secondSectionY,
+  secondSectionOpacity,
+  kidsY,
+  leftPhotoAnim,
+  rightPhotoAnim,
+}: SecondProps) {
+  return (
+    <motion.div
+      className="relative z-0 min-h-screen -mt-48  select-none"
+      data-section="second"
+      style={{
+        y: secondSectionY,
+        opacity: secondSectionOpacity,
+      }}
+    >
+      <motion.div
+        className="absolute z-10 left-24 bottom-0 md:left-40 opacity-100 select-none"
+        style={{ y: kidsY }}
+      >
+        <Image
+          src="/figma/second/group_67_kids.png"
+          alt="kids"
+          width={360}
+          height={300}
+          draggable={false}
+        />
+      </motion.div>
+      {/* Background gradient from Figma */}
+      {/* <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(180deg, rgba(37,149,254,1) 11%, rgba(135,231,247,1) 100%)",
+        }}
+      /> */}
+
+      {/* Decorative assets from Figma */}
+      {/* <div className="absolute -top-40 -left-72 opacity-50 pointer-events-none select-none">
+        <Image
+          src="/figma/second/group_49_blur.png"
+          alt="blur decor left"
+          width={1200}
+          height={540}
+          draggable={false}
+        />
+      </div> */}
+      {/* <div className="absolute -top-28 -right-96 opacity-55 pointer-events-none select-none">
+        <Image
+          src="/figma/second/group_48_blur.png"
+          alt="blur decor right"
+          width={1200}
+          height={680}
+          draggable={false}
+        />
+      </div> */}
+
+      <div className="absolute -top-20 right-32 pointer-events-none select-none z-1">
+        <Image
+          src="/Group 57.png"
+          alt="decor top right"
+          width={420}
+          height={320}
+          draggable={false}
+          priority={false}
+        />
+      </div>
+      <div className="absolute bottom-10 right-10 pointer-events-none select-none z-5">
+        <Image
+          src="/figma/second/group_51_blur.png"
+          alt="blur decor bottom-right"
+          width={560}
+          height={360}
+          draggable={false}
+        />
+      </div>
+
+      <motion.div
+        className="absolute -left-95 top-1/4 hidden lg:block -z-1 select-none"
+        style={{
+          y: leftPhotoAnim.springY,
+          x: leftPhotoAnim.springX ?? 0,
+          scale: leftPhotoAnim.exitScale ?? 1,
+        }}
+      >
+        <Image
+          src="/figma/second/image_1309.png"
+          alt="photo left"
+          width={4928 / 4}
+          height={3224 / 4}
+          draggable={false}
+        />
+      </motion.div>
+
+      <motion.div
+        className="absolute z-10 right-0 top-1/4 hidden lg:block select-none"
+        style={{
+          y: rightPhotoAnim.springY,
+          x: rightPhotoAnim.springX ?? 0,
+          scale: rightPhotoAnim.exitScale ?? 1,
+        }}
+      >
+        <Image
+          src="/figma/second/image_1321.png"
+          alt="photo right"
+          width={248}
+          height={193}
+          draggable={false}
+        />
+      </motion.div>
+
+      {/* Kids composition and supporting blur */}
+
+      {/* <div className="absolute left-20 bottom-16 opacity-60 pointer-events-none select-none">
+        <Image
+          src="/figma/second/group_77_blur.png"
+          alt="kids blur"
+          width={300}
+          height={200}
+          draggable={false}
+        />
+      </div> */}
+
+      <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
+        <div className="w-full flex justify-center">
+          <div className="relative w-full max-w-[920px] md:max-w-[1120px] aspect-[3/1] transform translate-y-32 translate-x-16">
+            <Image
+              src="/Group 153.png"
+              alt="Why SAI heading"
+              fill
+              className="object-contain"
+              priority={false}
+              sizes="(min-width: 1024px) 1120px, (min-width: 768px) 920px, 94vw"
+            />
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}

@@ -12,7 +12,7 @@ export default function Third() {
 
       {/* Deep background accent */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none z-4"
         style={{ transform: "translateY(32vh) scale(1.4)" }}
       >
         <Image
@@ -28,7 +28,7 @@ export default function Third() {
 
       {/* Background gradient/image */}
       <div
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none z-4"
         style={{ transform: "translateY(30vh) scale(1.3) translateX(-3vh)" }}
       >
         <Image
@@ -41,7 +41,7 @@ export default function Third() {
         />
       </div>
 
-      <div className="absolute top-[30%] left-1/2 w-[80vw] max-w-[880px] aspect-[3/4] pointer-events-none -translate-x-1/2 -translate-y-1/2 transform">
+      <div className="absolute top-[30%] left-1/2 w-[80vw] max-w-[880px] aspect-[3/4] pointer-events-none -translate-x-1/2 -translate-y-1/2 transform z-2">
         <div className="relative w-full h-full">
           <Image
             src="/Frame 21.png"
@@ -55,7 +55,7 @@ export default function Third() {
       </div>
 
       {/* Camping scene at bottom */}
-      <div className="absolute left-0 right-0 bottom-0 w-full flex justify-center">
+      <div className="absolute left-0 right-0 bottom-0 w-full flex justify-center z-4">
         <Image
           src="/Group_141.png"
           alt="Camping scene"
@@ -66,7 +66,7 @@ export default function Third() {
         />
       </div>
       {/* Person accent in bottom-right corner with breathing space */}
-      <div className="absolute bottom-0 right-80 max-w-[220px] w-[20vw] pointer-events-none">
+      <div className="absolute bottom-0 right-80 max-w-[220px] w-[20vw] pointer-events-none z-4">
         <Image
           src="/person.png"
           alt="Person illustration"

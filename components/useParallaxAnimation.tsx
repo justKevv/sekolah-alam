@@ -6,11 +6,11 @@ interface ParallaxAnimationConfig {
     popYValues: [number, number];
     exitYRange: [number, number];
     exitYValues: [number, number];
-    exitScaleRange: [number, number];
-    exitScaleValues: [number, number];
-    exitXRange: [number, number];
-    exitXValues: [number, number];
-    baseX: number;
+    exitScaleRange?: [number, number];
+    exitScaleValues?: [number, number];
+    exitXRange?: [number, number];
+    exitXValues?: [number, number];
+    baseX?: number;
     springConfigOverride?: {
         damping?: number;
         stiffness?: number;
@@ -26,13 +26,19 @@ const useParallaxAnimation = (scrollY: MotionValue<number>, config: ParallaxAnim
         exitYRange, exitYValues,
         exitScaleRange, exitScaleValues,
         exitXRange, exitXValues,
-        baseX
+        baseX: baseXOverride
     } = config;
+
+    const baseX = baseXOverride ?? 0;
 
     const popY = useTransform(scrollY, popYRange, popYValues);
     const exitY = useTransform(scrollY, exitYRange, exitYValues);
-    const exitScale = useTransform(scrollY, exitScaleRange, exitScaleValues);
-    const exitX = useTransform(scrollY, exitXRange, exitXValues);
+    const exitScale = (exitScaleRange && exitScaleValues)
+        ? useTransform(scrollY, exitScaleRange, exitScaleValues)
+        : useTransform(scrollY, [0, 1], [1, 1]);
+    const exitX = (exitXRange && exitXValues)
+        ? useTransform(scrollY, exitXRange, exitXValues)
+        : useTransform(scrollY, [0, 1], [0, 0]);
 
     const combinedY = useTransform(scrollY, () => popY.get() + exitY.get());
     const combinedX = useTransform(scrollY, () => baseX + exitX.get());
