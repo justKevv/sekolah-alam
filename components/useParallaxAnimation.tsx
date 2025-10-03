@@ -20,6 +20,11 @@ interface ParallaxAnimationConfig {
     };
 }
 
+const DEFAULT_EXIT_SCALE_RANGE: [number, number] = [0, 1];
+const DEFAULT_EXIT_SCALE_VALUES: [number, number] = [1, 1];
+const DEFAULT_EXIT_X_RANGE: [number, number] = [0, 1];
+const DEFAULT_EXIT_X_VALUES: [number, number] = [0, 0];
+
 const useParallaxAnimation = (scrollY: MotionValue<number>, config: ParallaxAnimationConfig) => {
     const {
         popYRange, popYValues,
@@ -33,12 +38,20 @@ const useParallaxAnimation = (scrollY: MotionValue<number>, config: ParallaxAnim
 
     const popY = useTransform(scrollY, popYRange, popYValues);
     const exitY = useTransform(scrollY, exitYRange, exitYValues);
-    const exitScale = (exitScaleRange && exitScaleValues)
-        ? useTransform(scrollY, exitScaleRange, exitScaleValues)
-        : useTransform(scrollY, [0, 1], [1, 1]);
-    const exitX = (exitXRange && exitXValues)
-        ? useTransform(scrollY, exitXRange, exitXValues)
-        : useTransform(scrollY, [0, 1], [0, 0]);
+    const exitScaleConfigured = exitScaleRange && exitScaleValues;
+    const exitXConfigured = exitXRange && exitXValues;
+
+    const effectiveExitScaleRange: [number, number] =
+        exitScaleConfigured ? exitScaleRange! : DEFAULT_EXIT_SCALE_RANGE;
+    const effectiveExitScaleValues: [number, number] =
+        exitScaleConfigured ? exitScaleValues! : DEFAULT_EXIT_SCALE_VALUES;
+    const effectiveExitXRange: [number, number] =
+        exitXConfigured ? exitXRange! : DEFAULT_EXIT_X_RANGE;
+    const effectiveExitXValues: [number, number] =
+        exitXConfigured ? exitXValues! : DEFAULT_EXIT_X_VALUES;
+
+    const exitScale = useTransform(scrollY, effectiveExitScaleRange, effectiveExitScaleValues);
+    const exitX = useTransform(scrollY, effectiveExitXRange, effectiveExitXValues);
 
     const combinedY = useTransform(scrollY, () => popY.get() + exitY.get());
     const combinedX = useTransform(scrollY, () => baseX + exitX.get());

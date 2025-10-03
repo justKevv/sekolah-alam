@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useTransform } from "framer-motion";
+import Image from "next/image";
 
 /**
  * Animates /Group 139.svg from bottom-right to top-left when the element
@@ -48,8 +49,8 @@ export default function Group139Transition() {
     const distance = endRef.current - startRef.current || 1;
     const raw = (viewportCenter - startRef.current) / distance;
     const clamped = clamp(raw);
-  progress.set(clamped);
-  setIsVisible(clamped > 0.02 && clamped <= 1);
+    progress.set(clamped);
+    setIsVisible(clamped > 0.02 && clamped <= 1);
   }, [progress]);
 
   useEffect(() => {
@@ -102,10 +103,13 @@ export default function Group139Transition() {
         y,
       }}
     >
-      {/* Use a plain img so framer-motion can animate it smoothly */}
-      <img
+      {/* Use Next.js Image so we keep optimizations while animating */}
+      <Image
         src="/Group 139.png"
         alt="transition-accent"
+        width={0}
+        height={0}
+        sizes="1439px"
         style={{
           width: "1439px",
           height: "auto",
