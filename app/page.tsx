@@ -461,7 +461,7 @@ export default function Home() {
       </div>
 
       <motion.div
-        className="absolute top-270 right-75 pointer-events-none select-none isolate z-3" 
+        className="absolute top-270 right-75 pointer-events-none select-none isolate z-3"
         style={{
           y: sunY,
           x: sunX,
@@ -502,9 +502,7 @@ export default function Home() {
         </div>
       </motion.div>
 
-
-      {/* Second Parallax Section - Why SAI? */}
-      <Second
+      {/* <Second
         secondSectionY={secondSectionY}
         secondSectionOpacity={secondSectionOpacity}
         kidsY={kidsY}
@@ -512,22 +510,17 @@ export default function Home() {
         rightPhotoAnim={image1321Anim}
       />
 
-      {/* Third Section */}
       <Third />
 
-      {/* Fourth Section */}
       <Fourth />
 
-      {/* Fifth Section */}
       <Fifth />
 
-      {/* Sixth Section */}
       <Sixth />
 
       <Group139Transition />
 
-      {/* Sixthwo Section */}
-      <Sixthwo />
+      <Sixthwo /> */}
 
       {/* WhatsApp floating button */}
       <div className="fixed bottom-6 right-6 z-50">
