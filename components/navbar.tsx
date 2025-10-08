@@ -60,12 +60,12 @@ export default function Navbar() {
                 {/* Navigation */}
                 <nav className={`${
                     isMenuOpen ? 'flex' : 'hidden'
-                } 2xl:flex flex-col 2xl:flex-row items-start 2xl:items-center 2xl:justify-evenly mt-4 2xl:mt-0 2xl:gap-0 w-full 2xl:flex-1`}>
+                } 2xl:flex flex-col 2xl:flex-row items-start 2xl:items-center 2xl:justify-center mt-4 2xl:mt-0 gap-2 2xl:gap-6 w-full 2xl:w-auto 2xl:mx-auto`}>
                     {navItems.map((item, index) => (
                         <div key={index} className="group select-none w-full 2xl:w-auto">
                             <Link
                                 href={item.href}
-                                className="flex items-center justify-between 2xl:justify-start gap-1 text-white hover:text-custom-jingga-SAI-500 font-formata font-medium transition-colors duration-200 py-2 2xl:py-0 px-2 2xl:px-0 rounded 2xl:rounded-full hover:bg-white/10 2xl:hover:bg-transparent w-full 2xl:w-auto text-sm sm:text-base"
+                                className="flex items-center justify-between 2xl:justify-center gap-1 text-white hover:text-custom-jingga-SAI-500 font-formata font-medium transition-colors duration-200 py-2 2xl:py-0 px-2 2xl:px-4 rounded 2xl:rounded-full hover:bg-white/10 2xl:hover:bg-transparent w-full 2xl:w-auto text-sm sm:text-base"
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 <span className="relative">
@@ -86,8 +86,6 @@ export default function Navbar() {
                         </div>
                     ))}
                 </nav>
-
-                {/* Underline that appears at the very bottom of the navbar container */}
             </div>
         </div>
     )

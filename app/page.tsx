@@ -391,7 +391,7 @@ export default function Home() {
 
       {/* Cloud 3 that pops out from bottom when gradient appears */}
       <motion.div
-        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
+        className="fixed bottom-0 -z-5 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
         style={{
           y: cloud3Anim.springY,
           x: cloud3Anim.springX,
@@ -415,7 +415,7 @@ export default function Home() {
 
       {/* Cloud 4 that pops out from bottom when gradient appears */}
       <motion.div
-        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none z-20"
+        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none -z-0"
         style={{
           y: cloud4Anim.springY,
           x: cloud4Anim.springX,
