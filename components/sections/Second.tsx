@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion, MotionValue } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { motion, MotionValue, useTransform } from "framer-motion";
 import Image from "next/image";
 
 type SecondProps = {
@@ -38,9 +38,15 @@ export default function Second({
   const [viewportWidth, setViewportWidth] = useState<number>(
     typeof window !== "undefined" ? window.innerWidth : 1280,
   );
+  const [viewportHeight, setViewportHeight] = useState<number>(
+    typeof window !== "undefined" ? window.innerHeight : 720,
+  );
 
   useEffect(() => {
-    const handleResize = () => setViewportWidth(window.innerWidth);
+    const handleResize = () => {
+      setViewportWidth(window.innerWidth);
+      setViewportHeight(window.innerHeight);
+    };
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -49,6 +55,25 @@ export default function Second({
   const isDesktop = viewportWidth >= 1024;
   const sunTop = isDesktop ? "4%" : "12%";
   const sunRight = isDesktop ? "320px" : "8%";
+
+  const sunYMultiplier = useMemo(() => {
+    const clamp = (value: number, min: number, max: number) =>
+      Math.min(Math.max(value, min), max);
+
+    const heightFactor = clamp(viewportHeight / 900, 0.7, 1.1);
+    const widthFactor = clamp(viewportWidth / 1280, 0.7, 1.05);
+    const mobileAdjustment = viewportWidth < 640 ? 0.82 : viewportWidth < 768 ? 0.9 : viewportWidth < 1024 ? 0.96 : 1;
+
+    const blended = 0.58 * heightFactor * widthFactor * mobileAdjustment + 0.42;
+
+    return clamp(blended, 0.68, 1.02);
+  }, [viewportHeight, viewportWidth]);
+
+  const responsiveSunY = useTransform(sunY, (value) => value * sunYMultiplier);
+
+  useEffect(() => {
+    responsiveSunY.set(sunY.get() * sunYMultiplier);
+  }, [responsiveSunY, sunY, sunYMultiplier]);
 
   return (
     <motion.div
@@ -123,7 +148,7 @@ export default function Second({
       <motion.div
         className="absolute pointer-events-none select-none isolate z-1"
         style={{
-          y: sunY,
+          y: responsiveSunY,
           x: sunX,
           scale: sunScale,
           transformOrigin: "center",
