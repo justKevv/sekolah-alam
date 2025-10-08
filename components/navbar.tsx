@@ -23,7 +23,7 @@ export default function Navbar() {
 
     return (
         <div className="w-full flex justify-center items-center pt-4 sm:pt-7 px-2 sm:px-0">
-            <div className="backdrop-filter backdrop-blur-xs bg-custom-gray/60 bg-clip-padding border-1 border-white/13 rounded-xl shadow-lg p-3 sm:p-4 flex flex-col 2xl:flex-row 2xl:items-center w-full mx-2 sm:mx-5 relativen overflow-hidden">
+            <div className="backdrop-filter backdrop-blur-xs bg-custom-gray/60 bg-clip-padding border-1 border-white/13 rounded-xl shadow-lg p-3 sm:p-4 flex flex-col 2xl:flex-row 2xl:items-center w-full mx-2 sm:mx-5 relative overflow-hidden">
                 {/* Header with logo and mobile menu button */}
                 <div className="flex justify-between items-center w-full 2xl:w-auto 2xl:flex-shrink-0">
                     <Image

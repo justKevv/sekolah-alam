@@ -228,23 +228,26 @@ export default function Home() {
       </div>
 
       {/* Background video behind navbar */}
-      <div className="absolute inset-0 w-full h-screen" data-section="hero">
+      <div
+        className="absolute inset-0 w-full h-[70vh] sm:h-[80vh] md:h-screen"
+        data-section="hero"
+      >
         <video
           src="https://ik.imagekit.io/1qy6epne0l/sekolah-alam/landing-page/video.mp4?updatedAt=1757884995678"
           autoPlay
           loop
           muted={isMuted}
           playsInline
-          className="w-full h-full object-cover z-5"
+          className="w-full h-full object-cover object-center z-5"
           style={{
-            clipPath: "ellipse(100% 90% at 50% 0%)",
+            clipPath: "ellipse(125% 92% at 50% 0%)",
           }}
         />
 
         {/* Mute/Unmute Button */}
         <button
           onClick={() => setIsMuted(!isMuted)}
-          className="absolute bottom-56 right-8 z-30 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
+          className="absolute bottom-8 sm:bottom-12 md:bottom-16 lg:bottom-24 right-4 sm:right-6 md:right-8 z-30 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
           style={{
             clipPath: "none", // Ensure button is not clipped
           }}
@@ -284,24 +287,24 @@ export default function Home() {
         <div
           className="absolute inset-0 bg-black opacity-45"
           style={{
-            clipPath: "ellipse(100% 90% at 50% 0%)",
+            clipPath: "ellipse(125% 92% at 50% 0%)",
           }}
         ></div>
 
         <motion.div
-          className="absolute bottom-74 left-1/2 transform -translate-x-1/2 z-20 text-center select-none"
+          className="absolute bottom-20 sm:bottom-28 md:bottom-40 lg:bottom-52 xl:bottom-64 2xl:bottom-72 left-1/2 transform -translate-x-1/2 z-20 text-center select-none px-4"
           style={{
             scale: heroScale,
             filter: heroBlur,
           }}
         >
-          <h1 className="font-bold font-triplex-bold text-143 flex gap-4 justify-center">
+          <h1 className="font-bold font-triplex-bold text-[clamp(2.75rem,8vw,8.9375rem)] leading-tight flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center">
             <span className="text-custom-jingga-SAI-400">SEKOLAH</span>
             <span className="text-custom-hijau-SAI-400">IMPIANKU</span>
           </h1>
           <h3
-            className="font-formata text-4xl flex justify-center gap-7"
-            style={{ letterSpacing: "0.3em" }}
+            className="font-formata text-[clamp(1.125rem,3.5vw,2.5rem)] flex flex-col sm:flex-row justify-center gap-2 sm:gap-7 mt-4"
+            style={{ letterSpacing: "0.25em" }}
           >
             <span className="font-light">Kebaikan Bagi</span>
             <span className="font-medium">Seluruh Alam</span>
@@ -502,7 +505,7 @@ export default function Home() {
         </div>
       </motion.div>
 
-      {/* <Second
+      <Second
         secondSectionY={secondSectionY}
         secondSectionOpacity={secondSectionOpacity}
         kidsY={kidsY}
@@ -520,7 +523,7 @@ export default function Home() {
 
       <Group139Transition />
 
-      <Sixthwo /> */}
+      <Sixthwo />
 
       {/* WhatsApp floating button */}
       <div className="fixed bottom-6 right-6 z-50">
