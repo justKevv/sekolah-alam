@@ -51,9 +51,9 @@ export default function Home() {
   );
   const leafRotate = useTransform(smoothScrollY, [0, 500], [0, 80]);
 
-  const sunYRaw = useTransform(smoothScrollY, [940, 1740], [0, 1500]);
-  const sunXRaw = useTransform(smoothScrollY, [940, 1740], [0, -520]);
-  const sunScaleRaw = useTransform(smoothScrollY, [940, 1740], [1, 2.6]);
+  const sunYRaw = useTransform(smoothScrollY, [1100, 1900], [0, 1500]);
+  const sunXRaw = useTransform(smoothScrollY, [1100, 1900], [0, -520]);
+  const sunScaleRaw = useTransform(smoothScrollY, [1100, 1900], [1, 2.6]);
   const sunY = useSpring(sunYRaw, {
     stiffness: 180,
     damping: 28,
@@ -71,13 +71,13 @@ export default function Home() {
   });
   const sunPrimaryOpacityRaw = useTransform(
     smoothScrollY,
-    [940, 1210, 1420],
+    [1100, 1370, 1580],
     [1, 0.6, 0],
     { clamp: true },
   );
   const sunSecondaryOpacityRaw = useTransform(
     smoothScrollY,
-    [980, 1280, 1500],
+    [1140, 1440, 1660],
     [0, 0.65, 1],
     { clamp: true },
   );
@@ -105,39 +105,39 @@ export default function Home() {
   });
   const secondSectionOpacity = useTransform(smoothScrollY, [500, 800], [0, 1]);
   const backgroundOpacity = useTransform(smoothScrollY, [100, 150], [0, 1]);
-  const gradientStops = [100, 220, 1020, 2050, 2600];
+  const gradientStops = [100, 220, 1020, 2050];
 
   const stop1Color = useTransform(
     smoothScrollY,
     gradientStops,
-    ["#FFFFFF", "#E8F7FF", "rgba(37,149,254,1)", "#DD8A0E", "rgba(136,84,48,1)"],
+    ["#FFFFFF", "#E8F7FF", "rgba(37,149,254,1)", "#DD8A0E"],
   );
   const stop1Position = useTransform(
     smoothScrollY,
     gradientStops,
-    ["0%", "0%", "11%", "14.76%", "0%"],
+    ["0%", "0%", "11%", "14.76%"],
   );
 
   const stop2Color = useTransform(
     smoothScrollY,
     gradientStops,
-    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#E1CC2F", "rgba(136,84,48,1)"],
+    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#E1CC2F"],
   );
   const stop2Position = useTransform(
     smoothScrollY,
     gradientStops,
-    ["100%", "100%", "100%", "69.79%", "100%"],
+    ["100%", "100%", "100%", "69.79%"],
   );
 
   const stop3Color = useTransform(
     smoothScrollY,
     gradientStops,
-    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#FFE9B0", "rgba(136,84,48,1)"],
+    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#FFE9B0"],
   );
   const stop3Position = useTransform(
     smoothScrollY,
     gradientStops,
-    ["100%", "100%", "100%", "100%", "100%"],
+    ["100%", "100%", "100%", "100%"],
   );
 
   const backgroundGradient = useMotionTemplate`
@@ -463,61 +463,20 @@ export default function Home() {
         />
       </div>
 
-      <motion.div
-        className="absolute top-270 right-75 pointer-events-none select-none isolate z-3"
-        style={{
-          y: sunY,
-          x: sunX,
-          scale: sunScale,
-          transformOrigin: "center",
-          willChange: "transform",
-        }}
-      >
-        <div className="relative w-[165px] h-[165px]">
-          <motion.div
-            className="absolute inset-0"
-            style={{ opacity: sunPrimaryOpacity }}
-          >
-            <Image
-              src={"/Group 56.svg"}
-              alt="sun"
-              width={165}
-              height={165}
-              draggable={false}
-              priority={false}
-              className="absolute inset-0"
-            />
-          </motion.div>
-          <motion.div
-            className="absolute inset-0"
-            style={{ opacity: sunSecondaryOpacity}}
-          >
-            <Image
-              src={"/Group 56_2.svg"}
-              alt="sun transition"
-              width={165}
-              height={165}
-              draggable={false}
-              priority={false}
-              className="absolute inset-0"
-            />
-          </motion.div>
-        </div>
-      </motion.div>
-
       <Second
         secondSectionY={secondSectionY}
         secondSectionOpacity={secondSectionOpacity}
         kidsY={kidsY}
         leftPhotoAnim={image1309Anim}
         rightPhotoAnim={image1321Anim}
+        sunY={sunY}
+        sunX={sunX}
+        sunScale={sunScale}
+        sunPrimaryOpacity={sunPrimaryOpacity}
+        sunSecondaryOpacity={sunSecondaryOpacity}
       />
 
       <Third />
-
-      <Fourth />
-
-      <Fifth />
 
       <Sixth />
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion, MotionValue } from "framer-motion";
 import Image from "next/image";
 
@@ -15,6 +16,11 @@ type SecondProps = {
     springX?: MotionValue<number>;
     exitScale?: MotionValue<number>;
   };
+  sunY: MotionValue<number>;
+  sunX: MotionValue<number>;
+  sunScale: MotionValue<number>;
+  sunPrimaryOpacity: MotionValue<number>;
+  sunSecondaryOpacity: MotionValue<number>;
 };
 
 export default function Second({
@@ -23,7 +29,27 @@ export default function Second({
   kidsY,
   leftPhotoAnim,
   rightPhotoAnim,
+  sunY,
+  sunX,
+  sunScale,
+  sunPrimaryOpacity,
+  sunSecondaryOpacity,
 }: SecondProps) {
+  const [viewportWidth, setViewportWidth] = useState<number>(
+    typeof window !== "undefined" ? window.innerWidth : 1280,
+  );
+
+  useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const isDesktop = viewportWidth >= 1024;
+  const sunTop = isDesktop ? "4%" : "12%";
+  const sunRight = isDesktop ? "320px" : "8%";
+
   return (
     <motion.div
       className="relative z-0 min-h-screen -mt-48  select-none"
@@ -93,6 +119,44 @@ export default function Second({
           draggable={false}
         />
       </div>
+
+      <motion.div
+        className="absolute pointer-events-none select-none isolate z-1"
+        style={{
+          y: sunY,
+          x: sunX,
+          scale: sunScale,
+          transformOrigin: "center",
+          willChange: "transform",
+          top: sunTop,
+          right: sunRight,
+        }}
+      >
+        <div className="relative" style={{ width: "165px", height: "165px" }}>
+          <motion.div className="absolute inset-0" style={{ opacity: sunPrimaryOpacity }}>
+            <Image
+              src={"/Group 56.svg"}
+              alt="sun"
+              width={165}
+              height={165}
+              draggable={false}
+              priority={false}
+              className="absolute inset-0"
+            />
+          </motion.div>
+          <motion.div className="absolute inset-0" style={{ opacity: sunSecondaryOpacity }}>
+            <Image
+              src={"/Group 56_2.svg"}
+              alt="sun transition"
+              width={165}
+              height={165}
+              draggable={false}
+              priority={false}
+              className="absolute inset-0"
+            />
+          </motion.div>
+        </div>
+      </motion.div>
 
       <motion.div
         className="absolute -left-95 top-1/4 hidden lg:block -z-1 select-none"
