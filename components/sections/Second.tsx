@@ -21,6 +21,12 @@ type SecondProps = {
   sunScale: MotionValue<number>;
   sunPrimaryOpacity: MotionValue<number>;
   sunSecondaryOpacity: MotionValue<number>;
+  cloud1Anim: {
+    springY: MotionValue<number>;
+    springX: MotionValue<number>;
+    exitScale: MotionValue<number>;
+  };
+  cloudInitialOpacity: MotionValue<number>;
 };
 
 export default function Second({
@@ -34,6 +40,8 @@ export default function Second({
   sunScale,
   sunPrimaryOpacity,
   sunSecondaryOpacity,
+  cloud1Anim,
+  cloudInitialOpacity,
 }: SecondProps) {
   const [viewportWidth, setViewportWidth] = useState<number>(
     typeof window !== "undefined" ? window.innerWidth : 1280,
@@ -85,7 +93,7 @@ export default function Second({
       }}
     >
       <motion.div
-        className="absolute z-10 left-24 bottom-0 md:left-40 opacity-100 select-none"
+        className="absolute z-30 left-24 bottom-0 md:left-40 opacity-100 select-none"
         style={{ y: kidsY }}
       >
         <Image
@@ -135,6 +143,39 @@ export default function Second({
           priority={false}
         />
       </div>
+      <div className="absolute top-0 left-0 pointer-events-none select-none z-5">
+        <div className="pl-32 pt-8 sm:pl-48 sm:pt-12 md:pl-64 md:pt-16 lg:pl-[22rem] lg:pt-20 xl:pl-[26rem]">
+          <Image
+            src="/Group 35.png"
+            alt="decor top left"
+            width={648 / 4}
+            height={364 / 4}
+            draggable={false}
+            className="w-full max-w-[240px] sm:max-w-[300px] md:max-w-[360px] lg:max-w-[420px] h-auto"
+            priority={false}
+          />
+        </div>
+      </div>
+      <motion.div
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none select-none -z-10"
+        style={{
+          y: cloud1Anim.springY,
+          x: cloud1Anim.springX,
+          scale: cloud1Anim.exitScale,
+          opacity: cloudInitialOpacity,
+        }}
+      >
+        <Image
+          src="/cloud_1.png"
+          alt="Cloud decoration"
+          width={3196 / 4}
+          height={1186 / 4}
+          className="w-auto h-auto"
+          draggable={false}
+          priority={false}
+          loading="lazy"
+        />
+      </motion.div>
       <div className="absolute bottom-10 right-10 pointer-events-none select-none z-5">
         <Image
           src="/figma/second/group_51_blur.png"
@@ -143,6 +184,20 @@ export default function Second({
           height={360}
           draggable={false}
         />
+      </div>
+
+      <div className="absolute bottom-0 right-0 pointer-events-none select-none z-5">
+        <div className="pr-16 pb-20 sm:pr-24 sm:pb-24 md:pr-32 md:pb-32 lg:pr-44 lg:pb-40">
+          <Image
+            src="/Group 59.png"
+            alt="decor bottom left"
+            width={472 / 4}
+            height={264 / 4}
+            draggable={false}
+            className="w-full max-w-[320px] sm:max-w-[380px] md:max-w-[460px] h-auto"
+            priority={false}
+          />
+        </div>
       </div>
 
       <motion.div

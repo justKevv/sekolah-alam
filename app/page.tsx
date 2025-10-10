@@ -366,29 +366,6 @@ export default function Home() {
         }}
       />
 
-      {/* Cloud that pops out from bottom when gradient appears */}
-      <motion.div
-        className="fixed bottom-0 -z-5 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
-        style={{
-          y: cloud1Anim.springY,
-          x: cloud1Anim.springX,
-          scale: cloud1Anim.exitScale,
-          opacity: cloudInitialOpacity,
-          zIndex: 1,
-        }}
-      >
-        <Image
-          src="/cloud_1.png"
-          alt="Cloud decoration"
-          width={3196 / 4}
-          height={1186 / 4}
-          className="w-auto h-auto"
-          draggable={false}
-          priority={false}
-          loading="lazy"
-        />
-      </motion.div>
-
       {/* Cloud 3 that pops out from bottom when gradient appears */}
       <motion.div
         className="fixed bottom-0 -z-5 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
@@ -474,6 +451,8 @@ export default function Home() {
         sunScale={sunScale}
         sunPrimaryOpacity={sunPrimaryOpacity}
         sunSecondaryOpacity={sunSecondaryOpacity}
+        cloud1Anim={cloud1Anim}
+        cloudInitialOpacity={cloudInitialOpacity}
       />
 
       <Third />

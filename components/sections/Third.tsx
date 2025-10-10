@@ -119,6 +119,20 @@ export default function Third() {
           />
         </div>
 
+        <div
+          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-25 transform translate-y-20 md:translate-y-[6.5rem]"
+          aria-hidden="true"
+        >
+          <Image
+            src="/Frame 95.png"
+            alt="Frame accent"
+            width={4256 / 5}
+            height={2896 / 5}
+            priority={false}
+            className="max-w-none"
+          />
+        </div>
+
         {/* Group 96.svg on the left side, vertically centered */}
         <div
           className="absolute left-0 top-1/2 -translate-y-1/2 z-20 pointer-events-none select-none"
@@ -214,6 +228,13 @@ export default function Third() {
         />
 
         <AnimatedFrames />
+      </div>
+
+      <div
+        className="relative w-full bg-[#754324] pt-36 pb-96 md:pt-40 md:pb-112 -mb-28 md:-mb-32 flex items-center justify-center"
+        style={{ marginTop: "-2px" }}
+      >
+        <div className="w-full max-w-6xl px-6" aria-hidden="true" />
       </div>
     </>
   );
