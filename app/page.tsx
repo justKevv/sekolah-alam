@@ -414,7 +414,10 @@ export default function Home() {
       </motion.div>
 
       {/* Home Cards Section with Parallax - positioned below the hero section */}
-      <div className="relative z-10 pt-94" data-section="cards">
+      <div
+        className="relative z-30 pt-94 md:pt-[26rem] xl:pt-[30rem]"
+        data-section="cards"
+      >
         <HomeCardsSection />
       </div>
 
