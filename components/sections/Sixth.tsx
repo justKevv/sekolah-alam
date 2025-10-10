@@ -18,7 +18,7 @@ export default function Sixth() {
                 alt="Group 122"
                 width={1440 * 1.35}
                 height={419}
-                className="absolute top-160 transform z-10"
+                className="absolute top-160 transform translate-y-4 md:translate-y-8 z-10"
                 priority={false}
             />
             <Image
@@ -26,7 +26,7 @@ export default function Sixth() {
                 alt="Group 122"
                 width={5760/4}
                 height={1676/4}
-                className="absolute top-169 transform z-10"
+                className="absolute top-169 transform translate-y-6 md:translate-y-12 z-10"
                 priority={false}
             />
             {/* Text overlay: THE / COMMUNITY / paragraph */}
