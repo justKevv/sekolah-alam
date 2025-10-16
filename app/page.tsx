@@ -255,7 +255,7 @@ export default function Home() {
         {/* Mute/Unmute Button */}
         <button
           onClick={() => setIsMuted(!isMuted)}
-          className="absolute bottom-[20%] mr-7 right-0 z-50 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
+          className="absolute bottom-[20%] mr-7 right-0 z-35 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
           style={{
             clipPath: "none", // Ensure button is not clipped
           }}
