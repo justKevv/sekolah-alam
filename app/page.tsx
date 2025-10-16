@@ -244,10 +244,18 @@ export default function Home() {
           }}
         />
 
+        {/* Dark overlay to darken the video */}
+        <div
+          className="absolute inset-0 bg-black opacity-45"
+          style={{
+            clipPath: "ellipse(125% 92% at 50% 0%)",
+          }}
+        ></div>
+
         {/* Mute/Unmute Button */}
         <button
           onClick={() => setIsMuted(!isMuted)}
-          className="absolute bottom-8 sm:bottom-12 md:bottom-16 lg:bottom-24 right-4 sm:right-6 md:right-8 z-30 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
+          className="absolute bottom-[20%] mr-7 right-0 z-50 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
           style={{
             clipPath: "none", // Ensure button is not clipped
           }}
@@ -282,14 +290,6 @@ export default function Home() {
             </svg>
           )}
         </button>
-
-        {/* Dark overlay to darken the video */}
-        <div
-          className="absolute inset-0 bg-black opacity-45"
-          style={{
-            clipPath: "ellipse(125% 92% at 50% 0%)",
-          }}
-        ></div>
 
         <motion.div
           className="absolute bottom-20 sm:bottom-28 md:bottom-40 lg:bottom-52 xl:bottom-64 2xl:bottom-72 left-1/2 transform -translate-x-1/2 z-20 text-center select-none px-4"
