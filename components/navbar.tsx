@@ -22,12 +22,12 @@ export default function Navbar() {
             <div className="backdrop-filter backdrop-blur-xs bg-custom-gray/60 bg-clip-padding shadow-lg p-4 flex items-center justify-between w-full relative overflow-hidden px-6">
                 <div className="flex items-center overflow-hidden w-auto h-16 flex-shrink-0">
                     <Image
-                        width={292}
+                        width={492}
                         height={94}
                         draggable={false}
                         src="/logo.gif"
                         alt="Logo"
-                        className="object-cover object-center"
+                        className="object-contain object-center h-full w-auto"
                         unoptimized={false}
                     />
                 </div>
@@ -63,7 +63,6 @@ export default function Navbar() {
                     className="h-10 px-2 inline-flex items-center gap-2 cursor-pointer focus:outline-none"
                     onClick={() => setLang(lang === "ID" ? "EN" : "ID")}
                     aria-pressed={lang === "EN"}
-                    aria-label={lang === "ID" ? "Switch language to English" : "Switch language to Indonesian"}
                 >
                     <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
                     <div className="inline-flex justify-start items-center gap-2">
