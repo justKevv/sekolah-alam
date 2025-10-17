@@ -199,7 +199,7 @@ export default function Third() {
                 className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-y-visible z-0"
                 data-section="fifth"
                 style={{
-                    top: "-2px"
+                    top: "-3px"
                 }}
             >
                 <Image
