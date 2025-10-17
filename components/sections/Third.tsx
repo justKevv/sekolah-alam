@@ -336,7 +336,7 @@ function AnimatedFrames() {
                         setX(0); // move to center
                     }, 12)
                 );
-            }, 20)
+            }, 15)
         );
 
         // After enter completes, pause (stay visible)
