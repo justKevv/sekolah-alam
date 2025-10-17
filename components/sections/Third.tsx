@@ -286,7 +286,7 @@ export default function Third() {
             </div>
 
             <div
-                className="relative w-full bg-[#754324] pt-36 pb-64 md:pt-40 md:pb-80 -mb-28 md:-mb-32 flex items-center justify-center"
+                className="relative w-full bg-[#754324] pt-36 pb-78 md:pt-40 md:pb-94 -mb-28 md:-mb-32 flex items-center justify-center"
                 style={{ marginTop: "-2px" }}
             >
                 <div className="w-full max-w-6xl px-6" aria-hidden="true" />

@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar";
 import HomeCardsSection from "@/components/home-cards";
 import Second from "@/components/sections/Second";
 import Third from "@/components/sections/Third";
+import LoadingScreen from "@/components/LoadingScreen";
 import useSmoothScroll from "@/components/useSmoothScroll";
 import Fourth from "@/components/sections/Fourth";
 import Fifth from "@/components/sections/Fifth";
@@ -222,7 +223,10 @@ export default function Home() {
   });
 
   return (
-    <div className="relative overflow-x-hidden overflow-y-hidden">
+    <>
+      <LoadingScreen />
+
+      <div className="relative overflow-x-hidden overflow-y-hidden">
       <div className="fixed top-0 left-0 right-0 z-50">
         <Navbar />
       </div>
@@ -484,6 +488,7 @@ export default function Home() {
           />
         </a>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
