@@ -20,9 +20,9 @@ const navItems: NavItem[] = [
         title: "Belief & Thinking",
         description: "Kami percaya bahwa setiap anak adalah pribadi unik dengan potensi luar biasa. Di sinilah fondasi berpikir dan filosofi pendidikan SAI tumbuh—menjadi panduan dalam setiap langkah pembelajaran.",
         dropdownItems: [
-            { label: "Philosophy", href: "#" },
-            { label: "Core Values", href: "#" },
-            { label: "Learning Journey", href: "#" }
+            { label: "Fundamental Concept", href: "#" },
+            { label: "School Curriculum", href: "#" },
+            { label: "Quality Standard", href: "#" }
         ]
     },
     {
@@ -31,9 +31,8 @@ const navItems: NavItem[] = [
         title: "School of Life",
         description: "Sekolah bukan sekadar ruang kelas, tapi tempat anak belajar menjalani hidup. Di sini mereka menemukan kemandirian, karakter, dan kreativitas melalui pengalaman nyata yang penuh makna.",
         dropdownItems: [
-            { label: "Programs", href: "#" },
-            { label: "Curriculum", href: "#" },
-            { label: "Facilities", href: "#" }
+            { label: "PSB", href: "#" },
+            { label: "Sekolah", href: "#" },
         ]
     },
     {
@@ -51,9 +50,8 @@ const navItems: NavItem[] = [
         title: "Insight & Solution",
         description: "Ruang berbagi gagasan dan solusi seputar pendidikan berbasis alam, karakter, dan kehidupan. Temukan inspirasi, metode belajar, serta praktik nyata untuk menumbuhkan anak yang bahagia, mandiri, dan selaras dengan alam.",
         dropdownItems: [
-            { label: "Research", href: "#" },
-            { label: "Workshops", href: "#" },
-            { label: "Success Stories", href: "#" }
+            { label: "Inspirasi", href: "#" },
+            { label: "Layanan", href: "#" },
         ]
     },
     {
