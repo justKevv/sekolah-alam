@@ -85,13 +85,13 @@ export default function Third() {
                     top: "-2px"
                 }}
             >
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1440 1024" fill="none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1440 800" fill="none">
                     <g filter="url(#filter0_n_556_59734)">
                         <rect width="100%" height="100%" fill="url(#paint0_linear_556_59734)" />
                     </g>
                     <defs>
                         <filter id="filter0_n_556_59734" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                            <feFlood floodOpacity={0} result="BackgroundImageFix" />
+                            <feFlood flood-opacity="0" result="BackgroundImageFix" />
                             <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
                             <feTurbulence type="fractalNoise" baseFrequency="0.3333333432674408 0.3333333432674408" stitchTiles="stitch" numOctaves="3" result="noise" seed="6696" />
                             <feComponentTransfer in="noise" result="coloredNoise1">
@@ -109,7 +109,7 @@ export default function Third() {
                                 <feMergeNode in="color1" />
                             </feMerge>
                         </filter>
-                        <linearGradient id="paint0_linear_556_59734" x1="720" y1="1024" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+                        <linearGradient id="paint0_linear_556_59734" x1="720" y1="800" x2="720" y2="0" gradientUnits="userSpaceOnUse">
                             <stop stop-color="#BECC62" />
                             <stop offset="0.684714" stop-color="#559031" />
                         </linearGradient>
@@ -196,7 +196,7 @@ export default function Third() {
             </div>
 
             <div
-                className="relative min-h-[100vh] md:min-h-[120vh] w-full flex flex-col items-center justify-center overflow-hidden z-0"
+                className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-y-visible z-0"
                 data-section="fifth"
                 style={{
                     top: "-2px"
@@ -223,7 +223,7 @@ export default function Third() {
                             </g>
                             <defs>
                                 <filter id="filter0_n_556_60294" x="0" y="-134" width="1440" height="254" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                                    <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                    <feFlood floodOpacity={0} result="BackgroundImageFix" />
                                     <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
                                     <feTurbulence type="fractalNoise" baseFrequency="0.3333333432674408 0.3333333432674408" stitchTiles="stitch" numOctaves="3" result="noise" seed="6696" />
                                     <feComponentTransfer in="noise" result="coloredNoise1">
@@ -253,7 +253,7 @@ export default function Third() {
                     alt="Layer 1"
                     fill
                     className="absolute inset-0 w-full h-full z-0 flex justify-center"
-                    style={{ top: "13rem", scale: "1.48", left: "8rem" }}
+                    style={{ top: "17rem", scale: "1.5", left: "8rem" }}
                     priority={false}
                 />
                 <Image
@@ -286,7 +286,7 @@ export default function Third() {
             </div>
 
             <div
-                className="relative w-full bg-[#754324] pt-36 pb-96 md:pt-40 md:pb-112 -mb-28 md:-mb-32 flex items-center justify-center"
+                className="relative w-full bg-[#754324] pt-36 pb-64 md:pt-40 md:pb-80 -mb-28 md:-mb-32 flex items-center justify-center"
                 style={{ marginTop: "-2px" }}
             >
                 <div className="w-full max-w-6xl px-6" aria-hidden="true" />

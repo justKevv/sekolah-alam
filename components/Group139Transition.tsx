@@ -15,8 +15,8 @@ export default function Group139Transition() {
   const [isVisible, setIsVisible] = useState(false);
 
   const progress = useMotionValue(0);
-  const y = useTransform(progress, [0, 1], ["48vh", "-130vh"]);
-  const scale = useTransform(progress, [0, 1], [0.6, 2.7]);
+  const y = useTransform(progress, [0, 0.9], ["48vh", "-130vh"]);
+  const scale = useTransform(progress, [0, 0.9], [0.6, 2.7]);
 
   const targetRef = useRef<HTMLElement | null>(null);
   const startRef = useRef(0);
