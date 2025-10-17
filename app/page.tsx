@@ -303,7 +303,7 @@ export default function Home() {
             <span className="text-custom-hijau-SAI-400">IMPIANKU</span>
           </h1>
           <h3
-            className="font-formata text-[clamp(1.125rem,3.5vw,2.5rem)] flex flex-col sm:flex-row justify-center gap-2 sm:gap-7 mt-4"
+            className="font-formata text-[clamp(1.125rem,3.5vw,2.5rem)] flex flex-col sm:flex-row justify-center gap-2 sm:gap-7 -mt-8"
             style={{ letterSpacing: "0.25em" }}
           >
             <span className="font-light">Kebaikan Bagi</span>

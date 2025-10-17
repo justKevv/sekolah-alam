@@ -185,6 +185,15 @@ export default function Second({
           draggable={false}
         />
       </div>
+      <div className="absolute -bottom-50 left-10 pointer-events-none select-none z-5">
+        <Image
+          src="/Group 52.svg"
+          alt="blur decor bottom-left"
+          width={869}
+          height={391}
+          draggable={false}
+        />
+      </div>
 
       <div className="absolute bottom-0 right-0 pointer-events-none select-none z-5">
         <div className="pr-16 pb-20 sm:pr-24 sm:pb-24 md:pr-32 md:pb-32 lg:pr-44 lg:pb-40">
