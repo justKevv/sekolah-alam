@@ -93,6 +93,9 @@ html.lenis::-webkit-scrollbar {
 
 @theme {
   --color-custom-gray: #373737;
+  --color-custom-gray-description: #3C3C3C;
+
+  --color-custom-blue-SAI-500: #0A92ED;
 
   --color-custom-hijau-SAI-400: #7BD04B;
 
