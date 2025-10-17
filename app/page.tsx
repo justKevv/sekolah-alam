@@ -51,7 +51,7 @@ export default function Home() {
   );
   const leafRotate = useTransform(smoothScrollY, [0, 500], [0, 80]);
 
-  const sunYRaw = useTransform(smoothScrollY, [1100, 1900], [0, 1500]);
+  const sunYRaw = useTransform(smoothScrollY, [1100, 1900], [0, 1600]);
   const sunXRaw = useTransform(smoothScrollY, [1100, 1900], [0, -520]);
   const sunScaleRaw = useTransform(smoothScrollY, [1100, 1900], [1, 2.6]);
   const sunY = useSpring(sunYRaw, {
