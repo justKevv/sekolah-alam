@@ -5,18 +5,21 @@ import { motion, useMotionValue, useTransform } from "framer-motion";
 import Image from "next/image";
 
 /**
- * Animates /Group 139.svg from bottom-right to top-left when the element
- * with `data-section="sixth"` becomes visible. Uses IntersectionObserver to
- * trigger the animation and checks scroll direction so it triggers when
- * scrolling down into the Sixth section.
+ * Animates two wave layers from bottom to top with parallax effect.
+ * Group 133.svg moves at normal speed, Group 132.svg moves faster.
  */
 export default function Group139Transition() {
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   const progress = useMotionValue(0);
-  const y = useTransform(progress, [0, 0.9], ["88vh", "-110vh"]);
-  const scale = useTransform(progress, [0, 0.9], [0.6, 2.9]);
+  
+  // Group 133 (slower layer) - same as original
+  const y133 = useTransform(progress, [0, 0.9], ["258vh", "-110vh"]);
+  const scale133 = useTransform(progress, [0, 0.9], [1.9, 2.5]);
+
+  // Group 132 (faster layer) - moves faster for parallax effect
+  const y132 = useTransform(progress, [0, 0.9], ["378vh", "-180vh"]);
 
   const targetRef = useRef<HTMLElement | null>(null);
   const startRef = useRef(0);
@@ -90,33 +93,64 @@ export default function Group139Transition() {
   if (!mounted) return null;
 
   return (
-    <motion.div
-      style={{
-        position: "fixed",
-        top: -100,
-        right: 0,
-        zIndex: 1,
-        pointerEvents: "none",
-        opacity: isVisible ? 1 : 0,
-        transformOrigin: "100% 100%",
-        scale,
-        y,
-      }}
-    >
-      {/* Use Next.js Image so we keep optimizations while animating */}
-      <Image
-          src="/Ombak buih.svg"
-        alt="transition-accent"
-        width={0}
-        height={0}
-        sizes="1439px"
+    <>
+      {/* Group 133 - Slower background layer */}
+      <motion.div
         style={{
-          width: "1439px",
-          height: "auto",
-          display: "block",
+          position: "fixed",
+          top: -100,
+          right: -6,
+          zIndex: 1,
+          pointerEvents: "none",
+          opacity: isVisible ? 1 : 0,
+          transformOrigin: "100% 100%",
+          scale: scale133,
+          y: y133,
         }}
-        draggable={false}
-      />
-    </motion.div>
+      >
+        <Image
+          src="/Group 133.svg"
+          alt="wave-background"
+          width={0}
+          height={0}
+          sizes="1439px"
+          style={{
+            width: "1439px",
+            height: "auto",
+            display: "block",
+          }}
+          draggable={false}
+        />
+      </motion.div>
+
+      {/* Group 132 - Faster foreground layer */}
+      <motion.div
+        style={{
+          position: "fixed",
+          top: -100,
+          right: -6,
+          zIndex: 2,
+          pointerEvents: "none",
+          opacity: isVisible ? 1 : 0,
+          transformOrigin: "100% 100%",
+          scale: scale133,
+          y: y132,
+        }}
+      >
+        <Image
+          src="/Group 132.svg"
+          alt="wave-foreground"
+          width={0}
+          height={0}
+          sizes="1439px"
+          style={{
+            width: "1439px",
+            height: "auto",
+            display: "block",
+          }}
+          draggable={false}
+        />
+      </motion.div>
+    </>
   );
 }

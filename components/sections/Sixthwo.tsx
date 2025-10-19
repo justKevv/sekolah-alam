@@ -5,6 +5,9 @@ export default function Sixthwo() {
         <div
             className="relative min-h-[65vh] w-full flex flex-col items-center justify-center -mt-6 md:-mt-14 lg:-mt-20"
             data-section="sixthwo"
+            style={{
+                top: "-120px"
+            }}
         >
             <Image
                 src="/Group 135.svg"
