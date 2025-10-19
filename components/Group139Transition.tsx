@@ -15,11 +15,11 @@ export default function Group139Transition() {
   const progress = useMotionValue(0);
   
   // Group 133 (slower layer) - same as original
-  const y133 = useTransform(progress, [0, 0.9], ["258vh", "-110vh"]);
-  const scale133 = useTransform(progress, [0, 0.9], [1.9, 2.5]);
+  const y133 = useTransform(progress, [0, 0.9], ["258vh", "-90vh"]);
+  const scale133 = useTransform(progress, [0, 0.9], [1.9, 2.9]);
 
   // Group 132 (faster layer) - moves faster for parallax effect
-  const y132 = useTransform(progress, [0, 0.9], ["378vh", "-180vh"]);
+  const y132 = useTransform(progress, [0, 0.9], ["378vh", "-160vh"]);
 
   const targetRef = useRef<HTMLElement | null>(null);
   const startRef = useRef(0);

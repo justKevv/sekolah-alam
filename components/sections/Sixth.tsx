@@ -6,7 +6,7 @@ export default function Sixth() {
             className="relative min-h-[150vh] w-full flex flex-col items-center justify-center z-3"
             data-section="sixth"
             style={{
-              top: "-120px"
+              top: "-180px"
             }}
         >
             <Image
