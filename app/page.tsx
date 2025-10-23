@@ -237,7 +237,7 @@ export default function Home() {
         data-section="hero"
       >
         <video
-          src="https://ik.imagekit.io/1qy6epne0l/sekolah-alam/landing-page/video.mp4?updatedAt=1757884995678"
+          src="https://res.cloudinary.com/dcj08h5jm/video/upload/v1761225077/Are_you_ready_for_OTFA_SD_2025_Persiapan_OTFA_2025_Sekolah_Alam_Indonesia_Cipedak_Serdadu_Lebah_zqennx.mp4"
           autoPlay
           loop
           muted={isMuted}
