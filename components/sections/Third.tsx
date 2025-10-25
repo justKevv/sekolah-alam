@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
+import CustomButton from "../CustomButton";
 
 export default function Third() {
   return (
@@ -52,6 +53,14 @@ export default function Third() {
               sizes="90vw"
             />
           </div>
+        </div>
+
+        <div className="absolute bottom-[50%] left-1/2 -translate-x-1/2 transform z-20 pointer-events-auto">
+          <CustomButton 
+            text="Selengkapnya"
+            color="var(--color-custom-blue-SAI-500)"
+            href="/"
+          />
         </div>
 
         {/* Camping scene at bottom */}

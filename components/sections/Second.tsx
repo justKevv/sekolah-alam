@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, MotionValue, useTransform } from "framer-motion";
 import Image from "next/image";
+import CustomButton from "../CustomButton";
 
 type SecondProps = {
   secondSectionY: MotionValue<number>;
@@ -294,7 +295,7 @@ export default function Second({
       </div> */}
 
       <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
-        <div className="w-full flex justify-center">
+        <div className="w-full flex flex-col items-center gap-8">
           <div className="relative w-full max-w-[920px] md:max-w-[1120px] aspect-[3/1] transform translate-y-32 translate-x-16">
             <Image
               src="/Group 153.png"
@@ -303,6 +304,13 @@ export default function Second({
               className="object-contain"
               priority={false}
               sizes="(min-width: 1024px) 1120px, (min-width: 768px) 920px, 94vw"
+            />
+          </div>
+          <div className="transform translate-y-32">
+            <CustomButton 
+              text="Selengkapnya"
+              color="var(--color-custom-jingga-SAI-500)"
+              href="/"
             />
           </div>
         </div>

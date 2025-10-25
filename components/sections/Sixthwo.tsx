@@ -3,10 +3,10 @@ import Image from "next/image";
 export default function Sixthwo() {
     return (
         <div
-            className="relative min-h-[65vh] w-full flex flex-col items-center justify-center -mt-6 md:-mt-14 lg:-mt-20"
+            className="relative min-h-[65vh] w-full flex -z-0 flex-col items-center justify-center -mt-6 md:-mt-14 lg:-mt-20"
             data-section="sixthwo"
             style={{
-                top: "-180px"
+                top: "-80px"
             }}
         >
             <Image

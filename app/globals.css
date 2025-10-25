@@ -98,9 +98,12 @@ html.lenis::-webkit-scrollbar {
   --color-custom-blue-SAI-500: #0A92ED;
 
   --color-custom-hijau-SAI-400: #7BD04B;
+  --color-custom-hijau-SAI-500: #52A228;
 
   --color-custom-jingga-SAI-400: #FA863D;
   --color-custom-jingga-SAI-500: #F76418;
+  
+  --color-custom-purple: #931CD8;
 
   --font-formata: 'Formata', sans-serif;
 }

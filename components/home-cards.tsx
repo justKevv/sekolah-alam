@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef, useState } from 'react';
 import Image from 'next/image';
+import CustomButton from './CustomButton';
 
 export default function HomeCardsSection() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -37,60 +38,69 @@ export default function HomeCardsSection() {
             className="relative w-full h-screen overflow-hidden select-none"
         >
             <motion.div 
-                className="flex justify-center items-center h-full gap-12 px-8"
+                className="flex flex-col justify-center items-center h-full gap-0 px-8"
                 style={{ opacity }}
             >
-                {cardData.map((card, index) => (
-                    <motion.div
-                        key={index}
-                        className="flex-shrink-0 relative"
-                        style={{ y: card.transform }}
-                        whileHover={{
-                            scale: 1.05,
-                            transition: { duration: 0.3 }
-                        }}
-                        onHoverStart={() => setHoveredCard(index)}
-                        onHoverEnd={() => setHoveredCard(null)}
-                    >
-                        {/* Base image */}
-                        <Image
-                            src={card.src}
-                            alt={card.alt}
-                            width={686/3}
-                            height={1277/3}
-                            className="rounded-lg transition-shadow duration-300"
-                            draggable={false}
-                        />
-                        
-                        {/* Hover image with smooth bottom-to-top reveal and fade */}
+                <div className="flex justify-center items-center gap-12">
+                    {cardData.map((card, index) => (
                         <motion.div
-                            className="absolute inset-0 overflow-hidden rounded-lg"
-                            initial={{ 
-                                clipPath: "inset(100% 0 0 0)",
-                                opacity: 0
+                            key={index}
+                            className="flex-shrink-0 relative"
+                            style={{ y: card.transform }}
+                            whileHover={{
+                                scale: 1.05,
+                                transition: { duration: 0.3 }
                             }}
-                            animate={{
-                                clipPath: hoveredCard === index 
-                                    ? "inset(0% 0 0 0)" 
-                                    : "inset(100% 0 0 0)",
-                                opacity: hoveredCard === index ? 1 : 0
-                            }}
-                            transition={{
-                                duration: 0.25,
-                                ease: "easeInOut"
-                            }}
+                            onHoverStart={() => setHoveredCard(index)}
+                            onHoverEnd={() => setHoveredCard(null)}
                         >
+                            {/* Base image */}
                             <Image
-                                src={`/home_card/hover_${index + 1}.png`}
-                                alt={`${card.alt} hover`}
+                                src={card.src}
+                                alt={card.alt}
                                 width={686/3}
                                 height={1277/3}
-                                className="rounded-lg"
+                                className="rounded-lg transition-shadow duration-300"
                                 draggable={false}
                             />
+                            
+                            {/* Hover image with smooth bottom-to-top reveal and fade */}
+                            <motion.div
+                                className="absolute inset-0 overflow-hidden rounded-lg"
+                                initial={{ 
+                                    clipPath: "inset(100% 0 0 0)",
+                                    opacity: 0
+                                }}
+                                animate={{
+                                    clipPath: hoveredCard === index 
+                                        ? "inset(0% 0 0 0)" 
+                                        : "inset(100% 0 0 0)",
+                                    opacity: hoveredCard === index ? 1 : 0
+                                }}
+                                transition={{
+                                    duration: 0.25,
+                                    ease: "easeInOut"
+                                }}
+                            >
+                                <Image
+                                    src={`/home_card/hover_${index + 1}.png`}
+                                    alt={`${card.alt} hover`}
+                                    width={686/3}
+                                    height={1277/3}
+                                    className="rounded-lg"
+                                    draggable={false}
+                                />
+                            </motion.div>
                         </motion.div>
-                    </motion.div>
-                ))}
+                    ))}
+                </div>
+                
+                <CustomButton 
+                    text="Selengkapnya"
+                    className='-mt-2'
+                    color="var(--color-custom-hijau-SAI-500)"
+                    href="/"
+                />
             </motion.div>
         </div>
     );

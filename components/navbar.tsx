@@ -159,10 +159,10 @@ export default function Navbar() {
                             </Link>
                             {item.dropdownItems?.length ? (
                                 <div
-                                    className={`absolute top-full z-20 w-screen max-w-none bg-white py-6 shadow-2xl transition-all duration-200 pointer-events-none ${hoveredItem === index ? "visible opacity-100 translate-y-9 pointer-events-auto" : "invisible opacity-0 translate-y-6"}`}
+                                    className={`absolute top-full z-20 w-screen max-w-none bg-white py-6 shadow-2xl rounded-b-lg transition-all duration-200 pointer-events-none ${hoveredItem === index ? "visible opacity-100 translate-y-9 pointer-events-auto" : "invisible opacity-0 translate-y-6"}`}
                                     style={{ width: "100vw", left: `calc(-1 * ${dropdownLeft}px)` } as React.CSSProperties}
                                 >
-                                    <div className="flex justify-center items-center w-full px-8 gap-16 max-w-7xl mx-auto">
+                                    <div className="flex justify-start w-full px-8 gap-16 max-w-7xl mx-auto">
                                         {item.title && (
                                             <div className="w-80 inline-flex flex-col justify-center items-start gap-4">
                                                 <div className="justify-center text-custom-blue-SAI-500 text-3xl font-normal font-['Formata'] leading-10">
