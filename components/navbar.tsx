@@ -84,7 +84,7 @@ const navItems: NavItem[] = [
     description:
       "Ruang berbagi gagasan dan solusi seputar pendidikan berbasis alam, karakter, dan kehidupan. Temukan inspirasi, metode belajar, serta praktik nyata untuk menumbuhkan anak yang bahagia, mandiri, dan selaras dengan alam.",
     dropdownItems: [
-      { label: "Inspirasi", href: "#", subItems: [
+      { label: "Inspirasi", href: "/insight-&-solution/inspirasi", subItems: [
         { label: "Berita" },
         { label: "Artikel" },
         { label: "Opini" },

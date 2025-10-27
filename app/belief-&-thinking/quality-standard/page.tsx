@@ -1,0 +1,101 @@
+import Navbar from "@/components/navbar";
+import PageHeader from "@/components/page-header/PageHeader";
+import Footer from "@/components/footer";
+
+export default function FundamentalConceptPage() {
+  return (
+    <div className="w-full min-h-screen flex flex-col">
+      <Navbar />
+
+      <PageHeader
+        title="Quality Standard"
+        textColor="text-custom-hijau-SAI-800"
+        backgroundColor="bg-custom-hijau-SAI-200"
+        decorationColor="custom-hijau-SAI-400"
+      />
+
+      <div className="w-full max-w-[1440px] mx-auto px-4 pt-10 pb-20 flex justify-start items-start gap-14">
+        <div className="flex-1 flex flex-col justify-start items-start gap-6">
+          <div className="self-stretch text-neutral-400 text-lg font-medium font-formata leading-6">
+            Konsep Dasar
+          </div>
+          <div className="self-stretch text-neutral-600 text-2xl font-medium font-formata leading-7">
+            Standar Kualitas Sekolah (SKS)
+          </div>
+          <div className="self-stretch text-neutral-600 text-lg font-formata leading-7">
+            <span className="font-medium">What</span>
+            <br />
+            Standar kualitas sekolah adalah sebuah peta jalan untuk menjadikan
+            unit-unit Sekolah Alam Indonesia menjadi Center of Excellence in
+            Education System yang terdiri dari 6 standar, yaitu:
+            <br />
+            <br />
+            Standar pendidikan;
+            <br />
+            Standar pengembangan manusia;
+            <br />
+            Standar keuangan;
+            <br />
+            Standar komunitas;
+            <br />
+            Standar aset;
+            <br />
+            Standar keselamatan, kesehatan dan lingkungan.
+            <br />
+            <br />
+            Setiap standar kualitas sekolah dinilai berdasarkan 4 level of
+            excellence, yaitu:
+            <br />
+            <br />
+            Underdeveloped;
+            <br />
+            Survive & sporadic;
+            <br />
+            Effective & documented;
+            <br />
+            Continuous improvement & extended impact.
+            <br />
+            <br />
+            <span className="font-medium">Why</span>
+            <br />
+            Dengan adanya standar kualitas sekolah, harapannya setiap unit
+            Sekolah Alam Indonesia dapat menentukan posisinya saat ini dan tahu
+            dengan pasti kemana arah menuju Global Center of Excellence in
+            Education System.
+            <br />
+            <br />
+            <span className="font-medium">Where & Who</span>
+            <br />
+            Standar kualitas sekolah adalah dokumen yang dikembangkan oleh
+            fungsi strategis untuk diterapkan oleh unit Sekolah Alam Indonesia
+            dan akan dikontrol oleh fungsi strategis melalui dashboard (google
+            drive):{" "}
+            <span className="underline">
+              sekolahalamindonesia.globaledu@gmail.com
+            </span>
+            <br />
+            <br />
+            <span className="font-medium">When</span>
+            <br />
+            Standar kualitas sekolah ini akan mulai diterapkan di seluruh unit
+            sekolah alam indonesia dengan secara bertahap mulai 1 Agustus 2023
+            dengan melakukan studi baseline di setiap unit Sekolah Alam
+            Indonesia.
+            <br />
+            <br />
+            <span className="font-medium">How</span>
+            <br />
+            Setiap unit Sekolah Alam Indonesia perlu terus melakukan asesmen
+            capaian sekolahnya dan disertai dengan bukti yang otentik. Sebagai
+            awalan, setiap unit Sekolah Alam Indonesia akan melakukan studi
+            baseline untuk menentukan posisi awal setiap unit sekolah saat ini.
+            Hasil penilaian ini yang kemudian akan jadi dasar Rencana
+            Komprehensif Sekolah (RKS) ke depan.
+          </div>
+        </div>
+      </div>
+
+      <Footer />
+    </div>
+  );
+}
