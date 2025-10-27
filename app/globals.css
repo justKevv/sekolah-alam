@@ -116,6 +116,30 @@ html.lenis::-webkit-scrollbar {
 }
 
 @theme {
+    --color-custom-gray: #373737;
+    --color-custom-gray-2: #afafaf;
+    --color-custom-gray-description: #3c3c3c;
+
+    --color-custom-biru-SAI-300: #7bc8fe;
+    --color-custom-biru-SAI-400: #34acfc;
+    --color-custom-biru-SAI-500: #0a92ed;
+    --color-custom-biru-SAI-600: #0072cb;
+    --color-custom-biru-SAI-700: #00579d;
+    --color-custom-biru-SAI-950: #07294a;
+
+    --color-custom-hijau-SAI-200: #c3eda9;
+    --color-custom-hijau-SAI-300: #9de076;
+    --color-custom-hijau-SAI-400: #7bd04b;
+    --color-custom-hijau-SAI-500: #52a228;
+    --color-custom-hijau-SAI-800: #2e581c;
+    --color-custom-hijau-SAI-900: #294b1c;
+    --color-custom-hijau-SAI-950: #12290a;
+
+    --color-custom-jingga-SAI-400: #fa863d;
+    --color-custom-jingga-SAI-500: #f76418;
+
+    --color-custom-purple: #931cd8;
+
     --font-formata: "Formata", sans-serif;
 }
 
