@@ -36,8 +36,10 @@ const navItems: NavItem[] = [
         href: "/belief-&-thinking/fundamental-concept",
         subItems: [
           { label: "Konsep Dasar" },
-          { label: "Filosofi Pendidikan" },
-          { label: "Metode Pembelajaran" },
+          { label: "Prinsip" },
+          { label: "Pnedekatan" },
+          { label: "Model" },
+          { label: "Sinergi Guru & Orang Tua" },
         ],
       },
       {
