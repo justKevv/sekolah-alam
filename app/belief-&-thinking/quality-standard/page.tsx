@@ -1,6 +1,7 @@
 import Navbar from "@/components/navbar";
 import PageHeader from "@/components/page-header/PageHeader";
 import Footer from "@/components/footer";
+import Link from "next/link";
 
 export default function FundamentalConceptPage() {
   return (
@@ -30,30 +31,30 @@ export default function FundamentalConceptPage() {
             Education System yang terdiri dari 6 standar, yaitu:
             <br />
             <br />
-            Standar pendidikan;
+            1. Standar pendidikan;
             <br />
-            Standar pengembangan manusia;
+            2. Standar pengembangan manusia;
             <br />
-            Standar keuangan;
+            3. Standar keuangan;
             <br />
-            Standar komunitas;
+            4. Standar komunitas;
             <br />
-            Standar aset;
+            5. Standar aset;
             <br />
-            Standar keselamatan, kesehatan dan lingkungan.
+            6. Standar keselamatan, kesehatan dan lingkungan.
             <br />
             <br />
             Setiap standar kualitas sekolah dinilai berdasarkan 4 level of
             excellence, yaitu:
             <br />
             <br />
-            Underdeveloped;
+            1. Underdeveloped;
             <br />
-            Survive & sporadic;
+            2. Survive & sporadic;
             <br />
-            Effective & documented;
+            3. Effective & documented;
             <br />
-            Continuous improvement & extended impact.
+            4. Continuous improvement & extended impact.
             <br />
             <br />
             <span className="font-medium">Why</span>
@@ -70,9 +71,9 @@ export default function FundamentalConceptPage() {
             fungsi strategis untuk diterapkan oleh unit Sekolah Alam Indonesia
             dan akan dikontrol oleh fungsi strategis melalui dashboard (google
             drive):{" "}
-            <span className="underline">
+            <Link href={"mailto:sekolahalamindonesia.globaledu@gmail.com"} className="underline">
               sekolahalamindonesia.globaledu@gmail.com
-            </span>
+            </Link>
             <br />
             <br />
             <span className="font-medium">When</span>

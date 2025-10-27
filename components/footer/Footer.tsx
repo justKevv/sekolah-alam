@@ -227,7 +227,7 @@ export default function Footer() {
 
             {/* Right Section - Contact Info */}
             <div className="flex flex-col gap-6 lg:items-end">
-              <div className="text-Primary-Hijau-SAI-Hijau-SAI-300 text-lg font-medium font-formata leading-6 lg:text-right">
+              <div className="text-custom-hijau-SAI-300 text-lg font-medium font-formata leading-6 lg:text-right">
                 Contact Info
               </div>
 
