@@ -73,10 +73,13 @@ const navItems: NavItem[] = [
   {
     name: "Impactful Action",
     href: "#",
+    title: "Impactful Action",
+    description: "Wadah bagi berbagai program, kegiatan, dan karya nyata Sekolah Alam Indonesia dalam menciptakan perubahan positif. Melalui aksi nyata di bidang pendidikan, lingkungan, dan kemanusiaan, kami menumbuhkan generasi yang peduli, bertanggung jawab, dan berdampak bagi sesama serta alam.",
     dropdownItems: [
-      { label: "Community Projects", href: "#" },
-      { label: "Sustainability", href: "#" },
-      { label: "Volunteering", href: "#" },
+      { label: "Program", href: "/impactful-actions/program" },
+      { label: "Kegiatan", href: "/impactful-actions/kegiatan" },
+      { label: "Karya", href: "/impactful-actions/karya" },
+      { label: "Wakaf", href: "/impactful-actions/wakaf" },
     ],
   },
   {
@@ -247,7 +250,7 @@ export default function Navbar() {
                   <div className="flex justify-start w-full px-8 gap-16 max-w-7xl mx-auto">
                     {item.title && (
                       <div className="w-80 inline-flex flex-col justify-center items-start gap-4">
-                        <div className="justify-center text-custom-blue-SAI-500 text-3xl font-normal font-['Formata'] leading-10">
+                        <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-['Formata'] leading-10">
                           {item.title}
                         </div>
                         {item.description && (

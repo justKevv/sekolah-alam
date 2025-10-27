@@ -58,7 +58,7 @@ export default function Third() {
         <div className="absolute bottom-[50%] left-1/2 -translate-x-1/2 transform z-20 pointer-events-auto">
           <CustomButton 
             text="Selengkapnya"
-            color="var(--color-custom-blue-SAI-500)"
+            color="var(--color-custom-biru-SAI-500)"
             href="/"
           />
         </div>

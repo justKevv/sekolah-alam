@@ -96,7 +96,12 @@ html.lenis::-webkit-scrollbar {
     --color-custom-gray-2: #afafaf;
     --color-custom-gray-description: #3c3c3c;
 
-    --color-custom-blue-SAI-500: #0a92ed;
+    --color-custom-biru-SAI-300: #7bc8fe;
+    --color-custom-biru-SAI-400: #34ACFC;
+    --color-custom-biru-SAI-500: #0a92ed;
+    --color-custom-biru-SAI-600: #0072CB;
+    --color-custom-biru-SAI-700: #00579D;
+    --color-custom-biru-SAI-950: #07294A;
 
     --color-custom-hijau-SAI-200: #c3eda9;
     --color-custom-hijau-SAI-300: #9de076;
