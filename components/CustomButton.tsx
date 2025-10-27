@@ -26,7 +26,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     >
       <div 
         data-layer="Selengkapnya" 
-        className="Selengkapnya text-center justify-start text-white text-base font-bold font-['Formata-Medium'] leading-tight"
+        className="Selengkapnya text-center justify-start text-white text-base font-medium font-formata leading-tight"
       >
         {text}
       </div>
