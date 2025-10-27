@@ -33,7 +33,7 @@ const navItems: NavItem[] = [
     dropdownItems: [
       {
         label: "Fundamental Concept",
-        href: "#",
+        href: "/belief-&-thinking/fundamental-concept",
         subItems: [
           { label: "Konsep Dasar" },
           { label: "Filosofi Pendidikan" },
@@ -44,11 +44,17 @@ const navItems: NavItem[] = [
         label: "School Curriculum",
         href: "#",
         subItems: [
-          { label: "Kurikulum Alam" },
-          { label: "Mata Pelajaran" },
+          { label: "SAI KBTK" },
+          { label: "SAI SD" },
+          { label: "SAI SL" },
+          { label: "SAI BLESS" },
+          { label: "SAI IST" },
         ],
       },
-      { label: "Quality Standard", href: "#" },
+      {
+        label: "Quality Standard",
+        href: "/belief-&-thinking/quality-standard",
+      },
     ],
   },
   {
@@ -78,8 +84,16 @@ const navItems: NavItem[] = [
     description:
       "Ruang berbagi gagasan dan solusi seputar pendidikan berbasis alam, karakter, dan kehidupan. Temukan inspirasi, metode belajar, serta praktik nyata untuk menumbuhkan anak yang bahagia, mandiri, dan selaras dengan alam.",
     dropdownItems: [
-      { label: "Inspirasi", href: "#" },
-      { label: "Layanan", href: "#" },
+      { label: "Inspirasi", href: "#", subItems: [
+        { label: "Berita" },
+        { label: "Artikel" },
+        { label: "Opini" },
+        { label: "Blog" },
+      ] },
+      { label: "Layanan", href: "#", subItems: [
+        { label: "SAI EDU" },
+        { label: "SAI CREATIVE" },
+      ] },
     ],
   },
   {
@@ -138,7 +152,10 @@ export default function Navbar() {
       <div
         className={`backdrop-filter backdrop-blur-xs bg-clip-padding shadow-lg p-4 flex items-center justify-between w-full relative overflow-visible px-6 transition-colors duration-300 ${hasActiveDropdown ? "bg-white" : "bg-custom-gray/60"}`}
       >
-        <div className="flex items-center overflow-hidden w-auto h-16 flex-shrink-0">
+        <Link
+          href={"/"}
+          className="flex items-center overflow-hidden w-auto h-16 flex-shrink-0"
+        >
           <Image
             width={492}
             height={94}
@@ -148,7 +165,7 @@ export default function Navbar() {
             className="object-contain object-center h-full w-auto"
             unoptimized={false}
           />
-        </div>
+        </Link>
         <nav className="flex-1 flex items-center justify-center min-w-0 relative">
           {navItems.map((item, index) => (
             <div
@@ -253,9 +270,7 @@ export default function Navbar() {
                                   key={subItem.label}
                                   className="flex items-start"
                                 >
-                                  <div
-                                    className="text-sm text-neutral-600 font-normal font-formata"
-                                  >
+                                  <div className="text-sm text-custom-gray-2 font-normal font-formata">
                                     {subItem.label}
                                   </div>
                                 </li>
