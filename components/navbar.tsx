@@ -44,7 +44,7 @@ const navItems: NavItem[] = [
       },
       {
         label: "School Curriculum",
-        href: "#",
+        href: "/belief-&-thinking/school-curriculum",
         subItems: [
           { label: "SAI KBTK" },
           { label: "SAI SD" },

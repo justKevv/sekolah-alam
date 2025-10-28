@@ -108,9 +108,13 @@ html.lenis::-webkit-scrollbar {
     --color-custom-hijau-SAI-800: #2e581c;
     --color-custom-hijau-SAI-900: #294b1c;
     --color-custom-hijau-SAI-950: #12290a;
-
+    
+    --color-custom-jingga-SAI-100: #FFEAD5;
+    --color-custom-jingga-SAI-200: #FDD2AB;
     --color-custom-jingga-SAI-400: #fa863d;
     --color-custom-jingga-SAI-500: #f76418;
+    --color-custom-jingga-SAI-900: #7B2613;
+    --color-custom-jingga-SAI-950: #431007;
 
     --color-custom-purple: #931cd8;
 }
@@ -134,9 +138,13 @@ html.lenis::-webkit-scrollbar {
     --color-custom-hijau-SAI-800: #2e581c;
     --color-custom-hijau-SAI-900: #294b1c;
     --color-custom-hijau-SAI-950: #12290a;
-
+    
+    --color-custom-jingga-SAI-100: #FFEAD5;
+    --color-custom-jingga-SAI-200: #FDD2AB;
     --color-custom-jingga-SAI-400: #fa863d;
     --color-custom-jingga-SAI-500: #f76418;
+    --color-custom-jingga-SAI-900: #7B2613;
+    --color-custom-jingga-SAI-950: #431007;
 
     --color-custom-purple: #931cd8;
 

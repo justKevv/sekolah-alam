@@ -1,6 +1,10 @@
 import Image from "next/image";
 
-export default function Footer() {
+interface FooterProps {
+  showNavigation: boolean;
+}
+
+export default function Footer({ showNavigation = false }: FooterProps) {
   return (
     <footer className="w-full bg-teal-950 px-8 lg:px-32 py-14">
       <div className="max-w-[1440px] mx-auto">
@@ -268,6 +272,93 @@ export default function Footer() {
           </p>
         </div>
       </div>
+
+      {showNavigation && (
+        <div className="mt-12 w-full px-0 py-2 bg-white rounded-2xl shadow-[0px_4px_0px_0px_rgba(82,164,65,1.00)] shadow-[0px_9px_4px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-zinc-400 flex justify-center items-center gap-20 overflow-hidden">
+          <div className="size- flex justify-start items-center gap-6">
+            <div
+              data-state="Focused"
+              data-trailing-icon="false"
+              className="self-stretch p-2 inline-flex flex-col justify-between items-center"
+            >
+              <div className="self-stretch h-1 opacity-0 bg-custom-jingga-SAI-500 rounded-[20px]" />
+              <div className="size- inline-flex justify-start items-center gap-2">
+                <div className="justify-center text-custom-jingga-SAI-500 text-base font-normal font-['Formata'] leading-6">
+                  KB TK
+                </div>
+              </div>
+              <div data-svg-wrapper>
+                <svg
+                  width="6"
+                  height="6"
+                  viewBox="0 0 6 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    width="6"
+                    height="6"
+                    rx="3"
+                    fill="var(--Primary-Jingga-SAI-Jingga-SAI-500, #F76418)"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              data-state="Default"
+              data-trailing-icon="false"
+              className="self-stretch px-2 pt-2 inline-flex flex-col justify-between items-start"
+            >
+              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
+              <div className="size- inline-flex justify-start items-center gap-2">
+                <div className="justify-center text-zinc-600 text-base font-normal font-['Formata'] leading-6">
+                  Sekolah Dasar
+                </div>
+              </div>
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            </div>
+            <div
+              data-state="Default"
+              data-trailing-icon="false"
+              className="self-stretch px-2 pt-2 inline-flex flex-col justify-between items-start"
+            >
+              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
+              <div className="size- inline-flex justify-start items-center gap-2">
+                <div className="justify-center text-zinc-600 text-base font-normal font-['Formata'] leading-6">
+                  Sekolah Lanjutan
+                </div>
+              </div>
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            </div>
+            <div
+              data-state="Default"
+              data-trailing-icon="false"
+              className="self-stretch px-2 pt-2 inline-flex flex-col justify-between items-start"
+            >
+              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
+              <div className="size- inline-flex justify-start items-center gap-2">
+                <div className="justify-center text-zinc-600 text-base font-normal font-['Formata'] leading-6">
+                  SAI Bless
+                </div>
+              </div>
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            </div>
+            <div
+              data-state="Default"
+              data-trailing-icon="false"
+              className="self-stretch px-2 pt-2 inline-flex flex-col justify-between items-start"
+            >
+              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
+              <div className="size- inline-flex justify-start items-center gap-2">
+                <div className="justify-center text-zinc-600 text-base font-normal font-['Formata'] leading-6">
+                  Inclusive Special Treatment
+                </div>
+              </div>
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            </div>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }
