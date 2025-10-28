@@ -412,9 +412,9 @@ export default function Page() {
               aktivitas bermain menjadi pembelajaran yang bermakna.
             </div>
             <div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
-            <img
+            <Image width={113} height={113} alt="circle"
               className="size-28 left-[87px] top-[-67px] absolute rounded-full"
-              src="https://placehold.co/113x113"
+              src="/Ellipse 7.png"
             />
           </div>
           <div className="flex-1 px-4 pt-14 pb-4 relative bg-white rounded-2xl outline-1 outline-offset-[-1px] outline-neutral-300 inline-flex flex-col justify-start items-start gap-4">
@@ -427,9 +427,9 @@ export default function Page() {
               mengenalkan konsep dasar kehidupan dan alam.
             </div>
             <div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
-            <img
+            <Image width={113} height={113} alt="circle 2"
               className="size-28 left-[87px] top-[-67px] absolute rounded-full"
-              src="https://placehold.co/113x113"
+              src="/Ellipse 7-1.png"
             />
           </div>
           <div className="flex-1 px-4 pt-14 pb-4 relative bg-white rounded-2xl outline-1 outline-offset-[-1px] outline-neutral-300 inline-flex flex-col justify-start items-start gap-4">
@@ -442,9 +442,9 @@ export default function Page() {
               membuat makanan sehat, atau mendekorasi ruang kelas.
             </div>
             <div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
-            <img
+            <Image width={113} height={113} alt="circle 2"
               className="size-28 left-[87px] top-[-67px] absolute rounded-full"
-              src="https://placehold.co/113x113"
+              src="/Ellipse 7-2.png"
             />
           </div>
           <div className="flex-1 px-4 pt-14 pb-4 relative bg-white rounded-2xl outline-1 outline-offset-[-1px] outline-neutral-300 inline-flex flex-col justify-start items-start gap-4">
@@ -457,9 +457,9 @@ export default function Page() {
               melatih kemampuan metakognitif sejak dini.
             </div>
             <div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
-            <img
+            <Image width={113} height={113} alt="circle 3"
               className="size-28 left-[87px] top-[-67px] absolute rounded-full"
-              src="https://placehold.co/113x113"
+              src="/Ellipse 7-3.png"
             />
           </div>
         </div>
@@ -486,32 +486,32 @@ export default function Page() {
 
         <div className="self-stretch inline-flex justify-center items-center gap-6">
           <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
-            <img
-              className="self-stretch h-52 rounded-2xl"
-              src="https://placehold.co/282x207"
+            <Image width={1024} height={1024} alt="tkbawah1"
+              className="w-full h-52 object-cover rounded-2xl"
+              src="/tkbawah1.png"
             />
-            <img
-              className="self-stretch h-52 rounded-2xl"
-              src="https://placehold.co/282x207"
+          <Image width={1024} height={1024} alt="tkbawah2"
+              className="w-full object-cover h-52 rounded-2xl"
+              src="/tkbawah2.png"
             />
           </div>
-          <img
-            className="size-96 rounded-2xl"
-            src="https://placehold.co/384x438"
+          <Image width={1024} height={1024} alt="tkbawah3"
+            className="w-96 h-[28rem] object-cover rounded-2xl"
+            src="/tkbawah3.png"
           />
           <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
-            <img
-              className="self-stretch h-72 rounded-2xl"
-              src="https://placehold.co/486x281"
+            <Image width={1024} height={1024} alt="tkbawah4"
+              className="w-full object-cover h-72 rounded-2xl"
+              src="/tkbawah4.png"
             />
             <div className="self-stretch inline-flex justify-start items-center gap-6">
-              <img
-                className="w-72 h-32 rounded-2xl"
-                src="https://placehold.co/282x133"
+              <Image width={1024} height={1024} alt="tkbawah5"
+                className="w-72 h-32 object-cover rounded-2xl"
+                src="/tkbawah5.png"
               />
-              <img
-                className="w-44 h-32 rounded-2xl"
-                src="https://placehold.co/180x133"
+              <Image width={1024} height={1024} alt="tkbawah6"
+                className="w-44 h-32 object-cover rounded-2xl"
+                src="/tkbawah6.png"
               />
             </div>
           </div>
