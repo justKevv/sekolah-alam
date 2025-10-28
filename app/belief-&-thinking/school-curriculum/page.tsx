@@ -388,7 +388,7 @@ export default function Page() {
       </div>
 
       <div className="self-stretch px-28 py-14 relative bg-custom-jingga-SAI-100 flex flex-col justify-center items-center gap-28 overflow-hidden">
-        <img
+        <Image width={1600} height={1700} alt="bg-tk"
           className="w-full h-auto top-0 absolute bg-blend-multiply opacity-10"
           src="/bg-tk.png"
         />
