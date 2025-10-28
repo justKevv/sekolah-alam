@@ -96,7 +96,7 @@ export default function FundamentalConceptPage() {
         </div>
       </div>
 
-      <Footer showNavigation={false} />
+      <Footer  />
     </div>
   );
 }
