@@ -13,7 +13,7 @@ export default function Page() {
         decorationColor="custom-biru-SAI-600"
       />
 
-      <Footer />
+      <Footer showNavigation={false} />
     </div>
 
   )

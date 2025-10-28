@@ -401,7 +401,7 @@ export default function FundamentalConceptPage() {
           {sectionContent[activeSection]}
         </div>
       </div>
-      <Footer />
+      <Footer showNavigation={false} />
     </div>
   );
 }

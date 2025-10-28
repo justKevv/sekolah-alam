@@ -157,7 +157,7 @@ export default function Page() {
         </div>
       </div>
 
-      <Footer />
+      <Footer showNavigation={false} />
     </div>
   );
 }
