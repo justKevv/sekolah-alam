@@ -93,7 +93,13 @@ html.lenis::-webkit-scrollbar {
     --color-custom-gray: #373737;
     --color-custom-gray-2: #afafaf;
     --color-custom-gray-description: #3c3c3c;
-
+    
+    --color-custom-merah-SAI: #D9264C;
+    --color-custom-merah-SAI-2: #BB2141;
+    
+    --color-custom-pink-SAI: #EBB3F5;
+    --color-custom-pink-SAI-2: #DF85EF;
+    
     --color-custom-biru-SAI-300: #7bc8fe;
     --color-custom-biru-SAI-400: #34acfc;
     --color-custom-biru-SAI-500: #0a92ed;
@@ -104,7 +110,9 @@ html.lenis::-webkit-scrollbar {
     --color-custom-hijau-SAI-200: #c3eda9;
     --color-custom-hijau-SAI-300: #9de076;
     --color-custom-hijau-SAI-400: #7bd04b;
+    --color-custom-hijau-SAI-450: #57AC2A;
     --color-custom-hijau-SAI-500: #52a228;
+    --color-custom-hijau-SAI-600: #459020;
     --color-custom-hijau-SAI-800: #2e581c;
     --color-custom-hijau-SAI-900: #294b1c;
     --color-custom-hijau-SAI-950: #12290a;
@@ -123,6 +131,11 @@ html.lenis::-webkit-scrollbar {
     --color-custom-gray: #373737;
     --color-custom-gray-2: #afafaf;
     --color-custom-gray-description: #3c3c3c;
+    
+    --color-custom-merah-SAI: #D9264C;
+    --color-custom-merah-SAI-2: #BB2141;
+
+    --color-custom-pink-SAI: #EBB3F5;
 
     --color-custom-biru-SAI-300: #7bc8fe;
     --color-custom-biru-SAI-400: #34acfc;
@@ -134,7 +147,9 @@ html.lenis::-webkit-scrollbar {
     --color-custom-hijau-SAI-200: #c3eda9;
     --color-custom-hijau-SAI-300: #9de076;
     --color-custom-hijau-SAI-400: #7bd04b;
+    --color-custom-hijau-SAI-450: #57AC2A;
     --color-custom-hijau-SAI-500: #52a228;
+    --color-custom-hijau-SAI-600: #459020;
     --color-custom-hijau-SAI-800: #2e581c;
     --color-custom-hijau-SAI-900: #294b1c;
     --color-custom-hijau-SAI-950: #12290a;
