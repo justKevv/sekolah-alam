@@ -18,13 +18,35 @@ import {
   useSpring,
   useMotionTemplate,
 } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import useParallaxAnimation from "@/components/useParallaxAnimation";
 
 export default function Home() {
+  // State to track if loading screen should be shown
+  const [showLoadingScreen, setShowLoadingScreen] = useState(true);
+
   // Initialize smooth scrolling
   useSmoothScroll();
+
+  useEffect(() => {
+    // Check if user has already seen the loading screen in this session
+    const hasSeenLoadingScreen = sessionStorage.getItem("hasSeenLoadingScreen");
+
+    if (hasSeenLoadingScreen) {
+      // User has already seen the loading screen, don't show it again
+      setShowLoadingScreen(false);
+    } else {
+      // First time visiting, mark that they've seen it
+      sessionStorage.setItem("hasSeenLoadingScreen", "true");
+      // Show loading screen briefly, then hide it
+      const timer = setTimeout(() => {
+        setShowLoadingScreen(false);
+      }, 3000); // Adjust timing based on your LoadingScreen duration
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
   const { scrollY } = useScroll();
   const [isMuted, setIsMuted] = useState(true);
@@ -108,38 +130,44 @@ export default function Home() {
   const backgroundOpacity = useTransform(smoothScrollY, [100, 150], [0, 1]);
   const gradientStops = [100, 220, 1020, 2050];
 
-  const stop1Color = useTransform(
-    smoothScrollY,
-    gradientStops,
-    ["#FFFFFF", "#E8F7FF", "rgba(37,149,254,1)", "#DD8A0E"],
-  );
-  const stop1Position = useTransform(
-    smoothScrollY,
-    gradientStops,
-    ["0%", "0%", "11%", "14.76%"],
-  );
+  const stop1Color = useTransform(smoothScrollY, gradientStops, [
+    "#FFFFFF",
+    "#E8F7FF",
+    "rgba(37,149,254,1)",
+    "#DD8A0E",
+  ]);
+  const stop1Position = useTransform(smoothScrollY, gradientStops, [
+    "0%",
+    "0%",
+    "11%",
+    "14.76%",
+  ]);
 
-  const stop2Color = useTransform(
-    smoothScrollY,
-    gradientStops,
-    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#E1CC2F"],
-  );
-  const stop2Position = useTransform(
-    smoothScrollY,
-    gradientStops,
-    ["100%", "100%", "100%", "69.79%"],
-  );
+  const stop2Color = useTransform(smoothScrollY, gradientStops, [
+    "#FFFFFF",
+    "#CFF0FF",
+    "rgba(135,231,247,1)",
+    "#E1CC2F",
+  ]);
+  const stop2Position = useTransform(smoothScrollY, gradientStops, [
+    "100%",
+    "100%",
+    "100%",
+    "69.79%",
+  ]);
 
-  const stop3Color = useTransform(
-    smoothScrollY,
-    gradientStops,
-    ["#FFFFFF", "#CFF0FF", "rgba(135,231,247,1)", "#FFE9B0"],
-  );
-  const stop3Position = useTransform(
-    smoothScrollY,
-    gradientStops,
-    ["100%", "100%", "100%", "100%"],
-  );
+  const stop3Color = useTransform(smoothScrollY, gradientStops, [
+    "#FFFFFF",
+    "#CFF0FF",
+    "rgba(135,231,247,1)",
+    "#FFE9B0",
+  ]);
+  const stop3Position = useTransform(smoothScrollY, gradientStops, [
+    "100%",
+    "100%",
+    "100%",
+    "100%",
+  ]);
 
   const backgroundGradient = useMotionTemplate`
     linear-gradient(
@@ -224,270 +252,270 @@ export default function Home() {
 
   return (
     <>
-      <LoadingScreen />
+      {showLoadingScreen && <LoadingScreen />}
 
       <div className="relative overflow-x-hidden overflow-y-hidden">
-      <div className="fixed top-0 left-0 right-0 z-50">
-        <Navbar />
-      </div>
+        <div className="fixed top-0 left-0 right-0 z-50">
+          <Navbar />
+        </div>
 
-      {/* Background video behind navbar */}
-      <div
-        className="absolute inset-0 w-full h-[70vh] sm:h-[80vh] md:h-screen"
-        data-section="hero"
-      >
-        <video
-          src="https://res.cloudinary.com/dcj08h5jm/video/upload/v1761225077/Are_you_ready_for_OTFA_SD_2025_Persiapan_OTFA_2025_Sekolah_Alam_Indonesia_Cipedak_Serdadu_Lebah_zqennx.mp4"
-          autoPlay
-          loop
-          muted={isMuted}
-          playsInline
-          className="w-full h-full object-cover object-center z-5"
-          style={{
-            clipPath: "ellipse(125% 92% at 50% 0%)",
-          }}
-        />
-
-        {/* Dark overlay to darken the video */}
+        {/* Background video behind navbar */}
         <div
-          className="absolute inset-0 bg-black opacity-45"
-          style={{
-            clipPath: "ellipse(125% 92% at 50% 0%)",
-          }}
-        ></div>
-
-        {/* Mute/Unmute Button */}
-        <button
-          onClick={() => setIsMuted(!isMuted)}
-          className="absolute bottom-[20%] mr-7 right-0 z-34 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
-          style={{
-            clipPath: "none", // Ensure button is not clipped
-          }}
+          className="absolute inset-0 w-full h-[70vh] sm:h-[80vh] md:h-screen"
+          data-section="hero"
         >
-          {isMuted ? (
-            // Muted icon (speaker with X)
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              className="text-white"
-            >
-              <path
-                d="M16.5 12C16.5 10.23 15.5 8.71 14 7.97V9.18L16.45 11.63C16.47 11.76 16.5 11.88 16.5 12ZM19 12C19 12.94 18.8 13.82 18.46 14.64L19.64 15.82C20.22 14.69 20.5 13.39 20.5 12C20.5 7.72 18 4.14 14.5 3.23V4.79C17.09 5.65 19 8.61 19 12ZM4.27 3L3 4.27L7.73 9H3V15H7L12 20V13.27L16.25 17.52C15.58 18.04 14.83 18.46 14 18.7V20.21C15.38 19.86 16.63 19.2 17.69 18.35L19.73 20.39L21 19.12L12 10.12L4.27 3ZM12 4L9.91 6.09L12 8.18V4Z"
-                fill="currentColor"
-              />
-            </svg>
-          ) : (
-            // Unmuted icon (speaker with sound waves)
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              className="text-white"
-            >
-              <path
-                d="M3 9V15H7L12 20V4L7 9H3ZM16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.02C15.5 15.29 16.5 13.77 16.5 12ZM14 3.23V4.79C17.09 5.65 19 8.61 19 12S17.09 18.35 14 19.21V20.77C18.01 19.86 21 16.28 21 12S18.01 4.14 14 3.23Z"
-                fill="currentColor"
-              />
-            </svg>
-          )}
-        </button>
+          <video
+            src="https://res.cloudinary.com/dcj08h5jm/video/upload/v1761225077/Are_you_ready_for_OTFA_SD_2025_Persiapan_OTFA_2025_Sekolah_Alam_Indonesia_Cipedak_Serdadu_Lebah_zqennx.mp4"
+            autoPlay
+            loop
+            muted={isMuted}
+            playsInline
+            className="w-full h-full object-cover object-center z-5"
+            style={{
+              clipPath: "ellipse(125% 92% at 50% 0%)",
+            }}
+          />
 
-        <motion.div
-          className="absolute bottom-20 sm:bottom-28 md:bottom-40 lg:bottom-52 xl:bottom-64 2xl:bottom-72 left-1/2 transform -translate-x-1/2 z-20 text-center select-none px-4"
-          style={{
-            scale: heroScale,
-            filter: heroBlur,
-          }}
-        >
-          <h1 className="font-bold font-triplex-bold text-[clamp(2.75rem,8vw,8.9375rem)] leading-tight flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center">
-            <span className="text-custom-jingga-SAI-400">SEKOLAH</span>
-            <span className="text-custom-hijau-SAI-400">IMPIANKU</span>
-          </h1>
-          <h3
-            className="font-formata text-[clamp(1.125rem,3.5vw,2.5rem)] flex flex-col sm:flex-row justify-center gap-2 sm:gap-7 -mt-8"
-            style={{ letterSpacing: "0.25em" }}
+          {/* Dark overlay to darken the video */}
+          <div
+            className="absolute inset-0 bg-black opacity-45"
+            style={{
+              clipPath: "ellipse(125% 92% at 50% 0%)",
+            }}
+          ></div>
+
+          {/* Mute/Unmute Button */}
+          <button
+            onClick={() => setIsMuted(!isMuted)}
+            className="absolute bottom-[20%] mr-7 right-0 z-34 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-3 transition-all duration-200 group"
+            style={{
+              clipPath: "none", // Ensure button is not clipped
+            }}
           >
-            <span className="font-light">Kebaikan Bagi</span>
-            <span className="font-medium">Seluruh Alam</span>
-          </h3>
-        </motion.div>
-      </div>
+            {isMuted ? (
+              // Muted icon (speaker with X)
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="text-white"
+              >
+                <path
+                  d="M16.5 12C16.5 10.23 15.5 8.71 14 7.97V9.18L16.45 11.63C16.47 11.76 16.5 11.88 16.5 12ZM19 12C19 12.94 18.8 13.82 18.46 14.64L19.64 15.82C20.22 14.69 20.5 13.39 20.5 12C20.5 7.72 18 4.14 14.5 3.23V4.79C17.09 5.65 19 8.61 19 12ZM4.27 3L3 4.27L7.73 9H3V15H7L12 20V13.27L16.25 17.52C15.58 18.04 14.83 18.46 14 18.7V20.21C15.38 19.86 16.63 19.2 17.69 18.35L19.73 20.39L21 19.12L12 10.12L4.27 3ZM12 4L9.91 6.09L12 8.18V4Z"
+                  fill="currentColor"
+                />
+              </svg>
+            ) : (
+              // Unmuted icon (speaker with sound waves)
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="text-white"
+              >
+                <path
+                  d="M3 9V15H7L12 20V4L7 9H3ZM16.5 12C16.5 10.23 15.5 8.71 14 7.97V16.02C15.5 15.29 16.5 13.77 16.5 12ZM14 3.23V4.79C17.09 5.65 19 8.61 19 12S17.09 18.35 14 19.21V20.77C18.01 19.86 21 16.28 21 12S18.01 4.14 14 3.23Z"
+                  fill="currentColor"
+                />
+              </svg>
+            )}
+          </button>
 
-      {/* Decorative branch in top right corner with parallax */}
-      <motion.div
-        className="absolute -top-4 right-0 z-0 select-none"
-        style={{
-          scale: branchScale,
-          filter: branchBlur,
-          rotate: branchRotate,
-          willChange: "transform, filter",
-        }}
-      >
-        <Image
-          src="/branch.png"
-          alt="Decorative branch"
-          width={265}
-          height={174}
-          className="w-auto h-auto"
-          draggable={false}
-          priority={false}
-          loading="lazy"
-        />
-      </motion.div>
+          <motion.div
+            className="absolute bottom-20 sm:bottom-28 md:bottom-40 lg:bottom-52 xl:bottom-64 2xl:bottom-72 left-1/2 transform -translate-x-1/2 z-20 text-center select-none px-4"
+            style={{
+              scale: heroScale,
+              filter: heroBlur,
+            }}
+          >
+            <h1 className="font-bold font-triplex-bold text-[clamp(2.75rem,8vw,8.9375rem)] leading-tight flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center">
+              <span className="text-custom-jingga-SAI-400">SEKOLAH</span>
+              <span className="text-custom-hijau-SAI-400">IMPIANKU</span>
+            </h1>
+            <h3
+              className="font-formata text-[clamp(1.125rem,3.5vw,2.5rem)] flex flex-col sm:flex-row justify-center gap-2 sm:gap-7 -mt-8"
+              style={{ letterSpacing: "0.25em" }}
+            >
+              <span className="font-light">Kebaikan Bagi</span>
+              <span className="font-medium">Seluruh Alam</span>
+            </h3>
+          </motion.div>
+        </div>
 
-      {/* Leaf decoration in top left with parallax */}
-      <motion.div
-        className="absolute top-0 left-0 z-5 select-none"
-        style={{
-          scale: leafScale,
-          filter: leafBlur,
-          rotate: leafRotate,
-          willChange: "transform, filter",
-        }}
-      >
-        <Image
-          src="/leaf.png"
-          alt="Decorative leaf"
-          width={216}
-          height={269}
-          className="w-auto h-auto"
-          draggable={false}
-          priority={false}
-          loading="lazy"
-        />
-      </motion.div>
-
-      {/* Single background layer that morphs through color stages */}
-      <motion.div
-        className="fixed inset-0"
-        style={{
-          opacity: backgroundOpacity,
-          background: backgroundGradient,
-          zIndex: -1,
-        }}
-      />
-
-      {/* Cloud 3 that pops out from bottom when gradient appears */}
-      <motion.div
-        className="fixed bottom-0 -z-5 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
-        style={{
-          y: cloud3Anim.springY,
-          x: cloud3Anim.springX,
-          scale: cloud3Anim.exitScale,
-          opacity: cloudInitialOpacity,
-          filter: "blur(5px)",
-          zIndex: 1,
-        }}
-      >
-        <Image
-          src="/cloud_3.png"
-          alt="Cloud 3 decoration"
-          width={3196 / 4}
-          height={1186 / 4}
-          className="w-auto h-auto"
-          draggable={false}
-          priority={false}
-          loading="lazy"
-        />
-      </motion.div>
-
-      {/* Cloud 4 that pops out from bottom when gradient appears */}
-      <motion.div
-        className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none -z-0"
-        style={{
-          y: cloud4Anim.springY,
-          x: cloud4Anim.springX,
-          scale: cloud4Anim.exitScale,
-          opacity: cloudInitialOpacity,
-          filter: "blur(5px)",
-        }}
-      >
-        <Image
-          src="/cloud_4.png"
-          alt="Cloud 4 decoration"
-          width={3196 / 4}
-          height={1186 / 4}
-          className="w-auto h-auto"
-          draggable={false}
-          priority={false}
-          loading="lazy"
-        />
-      </motion.div>
-
-      {/* Home Cards Section with Parallax - positioned below the hero section */}
-      <div
-        className="relative z-30 pt-94 md:pt-[26rem] xl:pt-[30rem]"
-        data-section="cards"
-      >
-        <HomeCardsSection />
-      </div>
-
-      <div className="fixed top-[80px] -left-24 pointer-events-none select-none -z-1">
-        <Image
-          src="/Group 155.png"
-          alt="decor top left"
-          width={520}
-          height={360}
-          draggable={false}
-          priority={false}
-        />
-      </div>
-
-      <div className="fixed top-[200px] -right-24 pointer-events-none select-none -z-1">
-        <Image
-          src="/Group 154.png"
-          alt="decor top left"
-          width={520}
-          height={360}
-          draggable={false}
-          priority={false}
-        />
-      </div>
-
-      <Second
-        secondSectionY={secondSectionY}
-        secondSectionOpacity={secondSectionOpacity}
-        kidsY={kidsY}
-        leftPhotoAnim={image1309Anim}
-        rightPhotoAnim={image1321Anim}
-        sunY={sunY}
-        sunX={sunX}
-        sunScale={sunScale}
-        sunPrimaryOpacity={sunPrimaryOpacity}
-        sunSecondaryOpacity={sunSecondaryOpacity}
-        cloud1Anim={cloud1Anim}
-        cloudInitialOpacity={cloudInitialOpacity}
-      />
-
-      <Third />
-
-      <Sixth />
-
-      <Group139Transition />
-
-      <Sixthwo />
-
-      {/* WhatsApp floating button */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <a
-          href="https://wa.me/XXXXXXXXXXX"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
+        {/* Decorative branch in top right corner with parallax */}
+        <motion.div
+          className="absolute -top-4 right-0 z-0 select-none"
+          style={{
+            scale: branchScale,
+            filter: branchBlur,
+            rotate: branchRotate,
+            willChange: "transform, filter",
+          }}
         >
           <Image
-            src="/whatsapp.gif"
-            alt="WhatsApp"
-            width={80}
-            height={80}
-            className=" drop-shadow-lg"
+            src="/branch.png"
+            alt="Decorative branch"
+            width={265}
+            height={174}
+            className="w-auto h-auto"
+            draggable={false}
+            priority={false}
+            loading="lazy"
+          />
+        </motion.div>
+
+        {/* Leaf decoration in top left with parallax */}
+        <motion.div
+          className="absolute top-0 left-0 z-5 select-none"
+          style={{
+            scale: leafScale,
+            filter: leafBlur,
+            rotate: leafRotate,
+            willChange: "transform, filter",
+          }}
+        >
+          <Image
+            src="/leaf.png"
+            alt="Decorative leaf"
+            width={216}
+            height={269}
+            className="w-auto h-auto"
+            draggable={false}
+            priority={false}
+            loading="lazy"
+          />
+        </motion.div>
+
+        {/* Single background layer that morphs through color stages */}
+        <motion.div
+          className="fixed inset-0"
+          style={{
+            opacity: backgroundOpacity,
+            background: backgroundGradient,
+            zIndex: -1,
+          }}
+        />
+
+        {/* Cloud 3 that pops out from bottom when gradient appears */}
+        <motion.div
+          className="fixed bottom-0 -z-5 left-1/2 transform -translate-x-1/2 pointer-events-none select-none"
+          style={{
+            y: cloud3Anim.springY,
+            x: cloud3Anim.springX,
+            scale: cloud3Anim.exitScale,
+            opacity: cloudInitialOpacity,
+            filter: "blur(5px)",
+            zIndex: 1,
+          }}
+        >
+          <Image
+            src="/cloud_3.png"
+            alt="Cloud 3 decoration"
+            width={3196 / 4}
+            height={1186 / 4}
+            className="w-auto h-auto"
+            draggable={false}
+            priority={false}
+            loading="lazy"
+          />
+        </motion.div>
+
+        {/* Cloud 4 that pops out from bottom when gradient appears */}
+        <motion.div
+          className="fixed bottom-0 left-1/2 transform -translate-x-1/2 pointer-events-none select-none -z-0"
+          style={{
+            y: cloud4Anim.springY,
+            x: cloud4Anim.springX,
+            scale: cloud4Anim.exitScale,
+            opacity: cloudInitialOpacity,
+            filter: "blur(5px)",
+          }}
+        >
+          <Image
+            src="/cloud_4.png"
+            alt="Cloud 4 decoration"
+            width={3196 / 4}
+            height={1186 / 4}
+            className="w-auto h-auto"
+            draggable={false}
+            priority={false}
+            loading="lazy"
+          />
+        </motion.div>
+
+        {/* Home Cards Section with Parallax - positioned below the hero section */}
+        <div
+          className="relative z-30 pt-94 md:pt-[26rem] xl:pt-[30rem]"
+          data-section="cards"
+        >
+          <HomeCardsSection />
+        </div>
+
+        <div className="fixed top-[80px] -left-24 pointer-events-none select-none -z-1">
+          <Image
+            src="/Group 155.png"
+            alt="decor top left"
+            width={520}
+            height={360}
+            draggable={false}
             priority={false}
           />
-        </a>
-      </div>
+        </div>
+
+        <div className="fixed top-[200px] -right-24 pointer-events-none select-none -z-1">
+          <Image
+            src="/Group 154.png"
+            alt="decor top left"
+            width={520}
+            height={360}
+            draggable={false}
+            priority={false}
+          />
+        </div>
+
+        <Second
+          secondSectionY={secondSectionY}
+          secondSectionOpacity={secondSectionOpacity}
+          kidsY={kidsY}
+          leftPhotoAnim={image1309Anim}
+          rightPhotoAnim={image1321Anim}
+          sunY={sunY}
+          sunX={sunX}
+          sunScale={sunScale}
+          sunPrimaryOpacity={sunPrimaryOpacity}
+          sunSecondaryOpacity={sunSecondaryOpacity}
+          cloud1Anim={cloud1Anim}
+          cloudInitialOpacity={cloudInitialOpacity}
+        />
+
+        <Third />
+
+        <Sixth />
+
+        <Group139Transition />
+
+        <Sixthwo />
+
+        {/* WhatsApp floating button */}
+        <div className="fixed bottom-6 right-6 z-50">
+          <a
+            href="https://wa.me/XXXXXXXXXXX"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+          >
+            <Image
+              src="/whatsapp.gif"
+              alt="WhatsApp"
+              width={80}
+              height={80}
+              className=" drop-shadow-lg"
+              priority={false}
+            />
+          </a>
+        </div>
       </div>
     </>
   );
