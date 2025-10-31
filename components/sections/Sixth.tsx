@@ -59,19 +59,19 @@ export default function Sixth() {
 
       <div className="relative z-20 flex flex-row justify-center items-center gap-8 transform -translate-y-36.5">
         <div style={{ transform: "rotate(7deg) translateY(-35px)" }}>
-          <Card src="/card-1.jpg" alt="Card 1" />
+          <Card src="/card-1.jpg" alt="Card 1" width={1600} height={1063} />
         </div>
         <div style={{ transform: "rotate(5deg) translateY(-10px)" }}>
-          <Card src="/card-2.png" alt="Card 2" />
+          <Card src="/card-2.png" alt="Card 2" width={1600} height={1066} />
         </div>
         <div>
-          <Card src="/card-3.jpg" alt="Card 3" />
+          <Card src="/card-3.jpg" alt="Card 3" width={1280} height={728} />
         </div>
         <div style={{ transform: "rotate(-3deg) translateY(-7px)" }}>
-          <Card src="/card-4.jpg" alt="Card 4" />
+          <Card src="/card-4.jpg" alt="Card 4" width={1280} height={720} />
         </div>
         <div style={{ transform: "rotate(-7deg) translateY(-30px)" }}>
-          <Card src="/card-5.png" alt="Card 5" />
+          <Card src="/card-5.png" alt="Card 5" width={484} height={381} />
         </div>
       </div>
     </div>
