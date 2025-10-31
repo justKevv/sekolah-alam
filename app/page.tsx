@@ -17,6 +17,7 @@ import {
   useTransform,
   useSpring,
   useMotionTemplate,
+  AnimatePresence,
 } from "framer-motion";
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -50,6 +51,35 @@ export default function Home() {
 
   const { scrollY } = useScroll();
   const [isMuted, setIsMuted] = useState(true);
+  const [cycleIndex, setCycleIndex] = useState(0);
+
+  // Cycling text data
+  const cyclingTexts = [
+    {
+      main: "SEKOLAH",
+      sub: "IMPIANKU",
+      mainColor: "text-custom-jingga-SAI-400",
+      subColor: "text-custom-hijau-SAI-400",
+      subtitle1: "Kebaikan Bagi",
+      subtitle2: "Seluruh Alam",
+    },
+    {
+      main: "REAL LIFE",
+      sub: "EXPERIENCE",
+      mainColor: "text-custom-jingga-SAI-400",
+      subColor: "text-custom-hijau-SAI-400",
+      subtitle1: "Within",
+      subtitle2: "Community",
+    },
+  ];
+
+  useEffect(() => {
+    const cycleInterval = setInterval(() => {
+      setCycleIndex((prev) => (prev + 1) % cyclingTexts.length);
+    }, 4000); // Change every 4 seconds
+
+    return () => clearInterval(cycleInterval);
+  }, [cyclingTexts.length]);
 
   // Enhanced smooth spring animation with better parameters
   const smoothScrollY = useSpring(scrollY, {
@@ -330,17 +360,45 @@ export default function Home() {
               filter: heroBlur,
             }}
           >
-            <h1 className="font-bold font-triplex-bold text-[clamp(2.75rem,8vw,8.9375rem)] leading-tight flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center">
-              <span className="text-custom-jingga-SAI-400">SEKOLAH</span>
-              <span className="text-custom-hijau-SAI-400">IMPIANKU</span>
-            </h1>
-            <h3
-              className="font-formata text-[clamp(1.125rem,3.5vw,2.5rem)] flex flex-col sm:flex-row justify-center gap-2 sm:gap-7 -mt-8"
-              style={{ letterSpacing: "0.25em" }}
-            >
-              <span className="font-light">Kebaikan Bagi</span>
-              <span className="font-medium">Seluruh Alam</span>
-            </h3>
+            {/* Carousel Container */}
+            <div className="relative w-full overflow-hidden">
+              <AnimatePresence mode="wait">
+                {cyclingTexts[cycleIndex] && (
+                  <motion.div
+                    key={cycleIndex}
+                    initial={{ y: 150, opacity: 0.5 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -200, opacity: 0.5 }}
+                    transition={{ duration: 0.3, ease: "linear" }}
+                    className="flex flex-col justify-center items-center"
+                  >
+                    <h1 className="font-bold font-triplex-bold text-[clamp(2.75rem,8vw,8.9375rem)] leading-tight flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center">
+                      <span
+                        className={`${cyclingTexts[cycleIndex]?.mainColor} whitespace-nowrap`}
+                      >
+                        {cyclingTexts[cycleIndex]?.main}
+                      </span>
+                      <span
+                        className={`${cyclingTexts[cycleIndex]?.subColor} whitespace-nowrap`}
+                      >
+                        {cyclingTexts[cycleIndex]?.sub}
+                      </span>
+                    </h1>
+                    <h3
+                      className="font-formata text-[clamp(1.125rem,3.5vw,2.5rem)] flex flex-col sm:flex-row justify-center gap-2 sm:gap-7 -mt-8"
+                      style={{ letterSpacing: "0.25em" }}
+                    >
+                      <span className="font-light">
+                        {cyclingTexts[cycleIndex]?.subtitle1}
+                      </span>
+                      <span className="font-medium">
+                        {cyclingTexts[cycleIndex]?.subtitle2}
+                      </span>
+                    </h3>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </motion.div>
         </div>
 
