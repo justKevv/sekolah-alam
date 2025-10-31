@@ -71,7 +71,14 @@ export default function Second({
 
     const heightFactor = clamp(viewportHeight / 900, 0.7, 1.1);
     const widthFactor = clamp(viewportWidth / 1280, 0.7, 1.05);
-    const mobileAdjustment = viewportWidth < 640 ? 0.82 : viewportWidth < 768 ? 0.9 : viewportWidth < 1024 ? 0.96 : 1;
+    const mobileAdjustment =
+      viewportWidth < 640
+        ? 0.82
+        : viewportWidth < 768
+          ? 0.9
+          : viewportWidth < 1024
+            ? 0.96
+            : 1;
 
     const blended = 0.58 * heightFactor * widthFactor * mobileAdjustment + 0.42;
 
@@ -223,7 +230,10 @@ export default function Second({
         }}
       >
         <div className="relative" style={{ width: "165px", height: "165px" }}>
-          <motion.div className="absolute inset-0" style={{ opacity: sunPrimaryOpacity }}>
+          <motion.div
+            className="absolute inset-0"
+            style={{ opacity: sunPrimaryOpacity }}
+          >
             <Image
               src={"/Group 56.svg"}
               alt="sun"
@@ -234,7 +244,10 @@ export default function Second({
               className="absolute inset-0"
             />
           </motion.div>
-          <motion.div className="absolute inset-0" style={{ opacity: sunSecondaryOpacity }}>
+          <motion.div
+            className="absolute inset-0"
+            style={{ opacity: sunSecondaryOpacity }}
+          >
             <Image
               src={"/Group 56_2.svg"}
               alt="sun transition"
@@ -306,8 +319,8 @@ export default function Second({
               sizes="(min-width: 1024px) 1120px, (min-width: 768px) 920px, 94vw"
             />
           </div>
-          <div className="transform translate-y-32">
-            <CustomButton 
+          <div className="transform mr-110 translate-y-32">
+            <CustomButton
               text="Selengkapnya"
               color="var(--color-custom-jingga-SAI-500)"
               href="/"
