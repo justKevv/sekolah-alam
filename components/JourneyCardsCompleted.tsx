@@ -1220,7 +1220,7 @@ function JourneyIst({
             className={`absolute border-4 border-[#be6fec] border-solid inset-0 pointer-events-none rounded-[80px] transition-opacity duration-300 ${state === "Hover" ? "opacity-100" : "opacity-0"}`}
           />
 
-          <p className="absolute font-formata leading-[1.4] right-[60px] not-italic text-[#931cd8] text-[28px] text-center text-nowrap top-[calc(50%-19px)] whitespace-pre">
+          <p className="absolute font-formata font-normal leading-[1.4] right-[60px] not-italic text-[#931cd8] text-[28px] text-center text-nowrap top-[calc(50%-19px)] whitespace-pre">
             SAI IST
           </p>
         </button>
