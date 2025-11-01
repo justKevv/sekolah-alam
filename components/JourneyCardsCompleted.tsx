@@ -98,7 +98,7 @@ function JourneyHeader({ activeJourney }: { activeJourney: JourneyType }) {
                 {/* Journey Label and Description */}
                 <div className="flex flex-col gap-[4px]">
                   <p
-                    className={`font-['Formata${isActive ? "-Medium:Medium" : ":Regular"}',sans-serif] leading-[1.${isActive ? "16" : "4"}] not-italic text-nowrap text-white whitespace-pre transition-all duration-500 ${
+                    className={`font-formate leading-[1.${isActive ? "16" : "4"}] not-italic text-nowrap text-white whitespace-pre transition-all duration-500 ${
                       isActive ? "text-[40px]" : "text-[28px]"
                     }`}
                   >

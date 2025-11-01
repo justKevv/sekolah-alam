@@ -6,7 +6,7 @@ export default function Sixthwo() {
             className="relative min-h-[65vh] w-full flex -z-0 flex-col items-center justify-center -mt-6 md:-mt-14 lg:-mt-20"
             data-section="sixthwo"
             style={{
-                top: "-100px"
+                top: "-120px"
             }}
         >
             <Image

@@ -57,8 +57,8 @@ export default function Home() {
   const cyclingTexts = [
     {
       main: "SEKOLAH",
-      sub: "IMPIANKU",
-      mainColor: "text-custom-jingga-SAI-400",
+      sub: "IMPIAN",
+      mainColor: "text-custom-jingga-SAI-500",
       subColor: "text-custom-hijau-SAI-400",
       subtitle1: "Kebaikan Bagi",
       subtitle2: "Seluruh Alam",
@@ -66,7 +66,7 @@ export default function Home() {
     {
       main: "REAL LIFE",
       sub: "EXPERIENCE",
-      mainColor: "text-custom-jingga-SAI-400",
+      mainColor: "text-custom-jingga-SAI-500",
       subColor: "text-custom-hijau-SAI-400",
       subtitle1: "Within",
       subtitle2: "Community",
