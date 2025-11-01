@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CustomButton from "../CustomButton";
+import Card from "../Card";
 
 export default function Sixth() {
   return (
@@ -22,15 +23,7 @@ export default function Sixth() {
         alt="Group 122"
         width={1440 * 1.35}
         height={419}
-        className="absolute top-182 transform translate-y-8 md:translate-y-12 z-10"
-        priority={false}
-      />
-      <Image
-        src="/Group 122.png"
-        alt="Group 122"
-        width={5760 / 4}
-        height={1676 / 4}
-        className="absolute top-190 transform translate-y-12 md:translate-y-16 z-10"
+        className="absolute top-145 transform translate-y-8 md:translate-y-12 z-10"
         priority={false}
       />
 
@@ -56,12 +49,30 @@ export default function Sixth() {
         </p>
       </div>
 
-      <div className="absolute top-[53%] left-1/2 -translate-x-1/2 transform z-15 pointer-events-auto">
+      <div className="absolute top-[45%] left-1/2 -translate-x-1/2 transform z-15 pointer-events-auto">
         <CustomButton
           text="Selengkapnya"
           color="var(--color-custom-purple)"
           href="/"
         />
+      </div>
+
+      <div className="relative z-20 flex flex-row justify-center items-center gap-8 transform -translate-y-36.5">
+        <div style={{ transform: "rotate(7deg) translateY(-35px)" }}>
+          <Card src="/card-1.jpg" alt="Card 1" />
+        </div>
+        <div style={{ transform: "rotate(5deg) translateY(-10px)" }}>
+          <Card src="/card-2.png" alt="Card 2" />
+        </div>
+        <div>
+          <Card src="/card-3.jpg" alt="Card 3" />
+        </div>
+        <div style={{ transform: "rotate(-3deg) translateY(-7px)" }}>
+          <Card src="/card-4.jpg" alt="Card 4" />
+        </div>
+        <div style={{ transform: "rotate(-7deg) translateY(-30px)" }}>
+          <Card src="/card-5.png" alt="Card 5" />
+        </div>
       </div>
     </div>
   );
