@@ -88,7 +88,7 @@ function JourneyHeader({ activeJourney }: { activeJourney: JourneyType }) {
                 {/* Number Badge */}
                 <div className="bg-white flex items-center justify-center rounded-[25px] shrink-0 size-[34px]">
                   <p
-                    className="font-formata leading-[1.16] not-italic text-[16px]"
+                    className="font-formata font-normal leading-[1.16] not-italic text-[16px]"
                     style={{ color: journey.color }}
                   >
                     {index + 1}
@@ -98,7 +98,7 @@ function JourneyHeader({ activeJourney }: { activeJourney: JourneyType }) {
                 {/* Journey Label and Description */}
                 <div className="flex flex-col gap-[4px]">
                   <p
-                    className={`font-formate leading-[1.${isActive ? "16" : "4"}] not-italic text-nowrap text-white whitespace-pre transition-all duration-500 ${
+                    className={`font-formata leading-[1.${isActive ? "16" : "4"}] not-italic text-nowrap text-white whitespace-pre transition-all duration-500 ${
                       isActive ? "text-[40px]" : "text-[28px]"
                     }`}
                   >
@@ -1220,7 +1220,7 @@ function JourneyIst({
             className={`absolute border-4 border-[#be6fec] border-solid inset-0 pointer-events-none rounded-[80px] transition-opacity duration-300 ${state === "Hover" ? "opacity-100" : "opacity-0"}`}
           />
 
-          <p className="absolute font-formata font-normal leading-[1.4] right-[60px] not-italic text-[#931cd8] text-[28px] text-center text-nowrap top-[calc(50%-19px)] whitespace-pre">
+          <p className="absolute font-formata font- leading-[1.4] right-[60px] not-italic text-[#931cd8] text-[28px] text-center text-nowrap top-[calc(50%-19px)] whitespace-pre">
             SAI IST
           </p>
         </button>
