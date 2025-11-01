@@ -409,7 +409,7 @@ function JourneySd({
     <div
       className={`relative rounded-[80px] overflow-hidden transition-all duration-700 ease-in-out ${
         state === "Focused"
-          ? "bg-white w-[344px] h-[480px]"
+          ? "bg-white w-[344px] h-[500px]"
           : "bg-[#c3eda9] w-[140px] h-[447px]"
       }`}
     >
@@ -1251,7 +1251,7 @@ function JourneySl({
     <div
       className={`relative rounded-[80px] overflow-hidden transition-all duration-700 ease-in-out ${
         state === "Focused"
-          ? "bg-white w-[344px] h-[480px]"
+          ? "bg-white w-[344px] h-[500px]"
           : "bg-[#b9e0fe] w-[140px] h-[447px]"
       }`}
     >
