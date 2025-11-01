@@ -5,27 +5,18 @@ import Navbar from "@/components/navbar";
 import PageHeaderCurriculum from "@/components/page-header/PageHeaderCurriculum";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
 
 export default function Page() {
-  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState("kbtk");
 
   useEffect(() => {
-    // First check if there's a saved tab in localStorage
+    // Check if there's a saved tab in localStorage
     const savedTab = localStorage.getItem("selectedTab");
     if (savedTab) {
       setActiveTab(savedTab);
       localStorage.removeItem("selectedTab"); // Clear it after using
     }
-    // Fallback to URL params if no localStorage value
-    else {
-      const tabParam = searchParams.get("tab");
-      if (tabParam) {
-        setActiveTab(tabParam);
-      }
-    }
-  }, [searchParams]);
+  }, []);
 
   return (
     <div>
