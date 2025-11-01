@@ -20,7 +20,9 @@ export default function PageHeader({
       <div
         className={`flex-1 p-10 relative ${backgroundColor} rounded-2xl flex justify-start items-center gap-10`}
       >
-        <div className={`w-[1176px] ml-32 justify-start ${textColor} text-4xl font-medium font-formata leading-10`}>
+        <div
+          className={`w-[1176px] ml-32 justify-start ${textColor} text-4xl font-medium font-formata leading-10`}
+        >
           {title}
         </div>
         {showDecoration && (

@@ -1,13 +1,9 @@
 import Image from "next/image";
 
-interface FooterProps {
-  children?: React.ReactNode;
-}
-
-export default function Footer({ children }: FooterProps) {
+export default function Footer() {
   return (
-    <footer className="w-full bg-teal-950 px-8 lg:px-32 py-14">
-      <div className="max-w-[1440px] mx-auto">
+    <footer className="w-full bg-[#04262A] px-8 lg:px-32 py-14">
+      <div className="max-w-[1440px] h-full mx-auto">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-0 lg:justify-between">
           {/* Left Section - Logo and Description */}
           <div className="flex flex-col gap-6 lg:max-w-[486px]">
@@ -264,16 +260,10 @@ export default function Footer({ children }: FooterProps) {
             </div>
           </div>
         </div>
-
-        {/* Copyright */}
-        <div className="mt-12 pt-6">
-          <p className="text-white text-base font-normal font-formata leading-6">
-            © 2025 Sekolah Alam Indonesia. All Right Reserved
-          </p>
-        </div>
+        <p className="text-white text-base font-normal font-formata leading-6">
+          © 2025 Sekolah Alam Indonesia. All Right Reserved
+        </p>
       </div>
-      
-      {children}
     </footer>
   );
 }

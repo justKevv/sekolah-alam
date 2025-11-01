@@ -4,10 +4,28 @@ import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import PageHeaderCurriculum from "@/components/page-header/PageHeaderCurriculum";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 
 export default function Page() {
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState("kbtk");
+
+  useEffect(() => {
+    // First check if there's a saved tab in localStorage
+    const savedTab = localStorage.getItem("selectedTab");
+    if (savedTab) {
+      setActiveTab(savedTab);
+      localStorage.removeItem("selectedTab"); // Clear it after using
+    }
+    // Fallback to URL params if no localStorage value
+    else {
+      const tabParam = searchParams.get("tab");
+      if (tabParam) {
+        setActiveTab(tabParam);
+      }
+    }
+  }, [searchParams]);
 
   return (
     <div>
@@ -45,8 +63,8 @@ export default function Page() {
           <>
             <div className="w-[670px] inline-flex flex-col justify-start items-start z-10 gap-10 ml-48">
               <div className="self-stretch flex flex-col justify-start items-start gap-2">
-                <div className="self-stretch justify-start text-white text-8xl font-bold font-triplex leading-[114.84px]">
-                  Kurikulum KB TK
+                <div className="self-stretch justify-start text-white text-7xl font-bold font-triplex leading-[114.84px]">
+                  Kurikulum SAI KB TK
                 </div>
                 <div className="self-stretch justify-start text-white text-3xl font-normal font-formata leading-10">
                   Tuntas Motorik dan Siap Belajar
@@ -343,10 +361,66 @@ export default function Page() {
             </div>
           </>
         )}
-        
+
         {activeTab === "elementary" && (
           <>
-            
+            <div className="w-[637.31px] h-[585.86px] relative">
+              <Image
+                width={1024}
+                height={1024}
+                alt="Header 1"
+                className="w-80 h-96 object-cover left-[334.14px] top-0 absolute origin-top-left rotate-[9.88deg] rounded-2xl border-[12px] border-white"
+                src="/sd-header1.png"
+              />
+              <Image
+                width={1024}
+                height={1024}
+                alt="Header 2"
+                className="w-80 h-96 left-0 object-cover top-[162px] absolute origin-top-left rotate-[-14.59deg] rounded-2xl border-[12px] border-white"
+                src="/sd-header.png"
+              />
+              <div
+                data-svg-wrapper
+                className="left-[323.66px] top-[356.99px] absolute"
+              >
+                <Image height={233} width={233} src="/sd.svg" alt="character" />
+              </div>
+            </div>
+
+            <div className="w-[748px] inline-flex flex-col justify-end items-start z-10 gap-6 ml-auto mr-60">
+              <div className="self-stretch flex flex-col justify-start items-start gap-2">
+                <div className="self-stretch justify-start text-white text-8xl font-bold font-triplex leading-[114.84px]">
+                  Kurikulum SAI SD
+                </div>
+                <div className="self-stretch justify-start text-white text-3xl font-normal font-formata leading-10">
+                  Belajar Cara Belajar
+                </div>
+              </div>
+              <div className="self-stretch p-6 bg-white rounded-2xl outline-2 outline-offset-[-2px] inline-flex justify-center items-center gap-2.5">
+                <div className="flex-1 justify-start">
+                  <span className="text-orange-950 text-base font-normal font-formata leading-6">
+                    Jenjang Sekolah Dasar (SD) di Sekolah Alam Indonesia adalah
+                  </span>
+                  <span className="text-orange-950 text-base font-medium font-formata leading-5">
+                    {" "}
+                    fase membangun fondasi belajar seumur hidup
+                  </span>
+                  <span className="text-orange-950 text-base font-normal font-formata leading-6">
+                    . Tujuan utamanya adalah agar anak mampu{" "}
+                  </span>
+                  <span className="text-orange-950 text-base font-medium font-formata leading-5">
+                    belajar cara belajar
+                  </span>
+                  <span className="text-orange-950 text-base font-normal font-formata leading-6">
+                    —sebuah kemampuan dasar yang akan menjadi bekal utama mereka
+                    menghadapi berbagai tantangan di masa depan. Proses belajar
+                    di SAI bukan sekadar menyerap informasi, tapi tentang
+                    mengenali diri, membangun semangat belajar, dan mengambil
+                    tanggung jawab atas pembelajaran itu sendiri.
+                  </span>
+                </div>
+              </div>
+            </div>
           </>
         )}
       </PageHeaderCurriculum>
@@ -365,11 +439,11 @@ export default function Page() {
               />
               <div className="flex-1 py-10 inline-flex flex-col justify-center items-start gap-6">
                 <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
-                  Filosofi Kurikulum KBTK SAI
+                  Filosofi Kurikulum SAI KBTK
                 </div>
                 <div className="self-stretch justify-start">
                   <span className="text-white text-base font-normal font-formata leading-6">
-                    Kurikulum KB TK SAI disusun untuk memfasilitasi perkembangan
+                    Kurikulum KB SAI TK disusun untuk memfasilitasi perkembangan
                     anak secara holistik dan personal, dengan prinsip:
                     <br />
                     <br />
@@ -395,10 +469,10 @@ export default function Page() {
             <div className="w-[574px] inline-flex flex-col justify-start items-start gap-10">
               <div className="self-stretch h-24 flex flex-col justify-start items-start gap-6">
                 <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-                  Tujuan Kurikulum KBTK
+                  Tujuan Kurikulum SAI KBTK
                 </div>
                 <div className="self-stretch flex-1 justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-                  Kurikulum KB TK SAI bertujuan menumbuhkan kesiapan belajar dan
+                  Kurikulum SAI KB TK bertujuan menumbuhkan kesiapan belajar dan
                   karakter positif anak sejak dini melalui:
                 </div>
               </div>
@@ -537,10 +611,10 @@ export default function Page() {
           <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
             <div className="self-stretch flex flex-col justify-start items-start gap-6">
               <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-                Lingkungan Belajar di KBTK SAI
+                Lingkungan Belajar di SAI KBTK
               </div>
               <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-                Lingkungan belajar di KB TK SAI dirancang sebagai “laboratorium
+                Lingkungan belajar di SAI KB TK dirancang sebagai “laboratorium
                 kehidupan”: ruang kelas terbuka, kebun kecil, dapur anak, pojok
                 eksplorasi, serta tempat duduk dari alam yang memberi kebebasan
                 sekaligus arah dalam pembelajaran.
@@ -610,19 +684,197 @@ export default function Page() {
 
       {/* Sekolah Dasar Content */}
       {activeTab === "elementary" && (
-        <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
-          <div className="self-stretch flex flex-col justify-start items-start gap-6">
+        <>
+          <div className="self-stretch px-28 py-16 inline-flex flex-col justify-start items-start gap-6">
             <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-              Kurikulum Sekolah Dasar
+              Struktur Perkembangan Pembelajaran SAI SD
             </div>
             <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-              Konten untuk kurikulum Sekolah Dasar akan ditampilkan di sini.
-              <br />
-              <br />
-              Ini adalah halaman placeholder untuk konten Sekolah Dasar SAI.
+              Untuk mencapai tujuan “belajar cara belajar”, kurikulum SAI SD
+              dirancang dalam tiga fase pembelajaran yang progresif:
             </div>
           </div>
-        </div>
+
+          <div className="self-stretch px-28 py-10 flex flex-col items-center gap-14 relative">
+            <div className="absolute left-[42%] rotate-9 transform -translate-x-1/2 top-6 size-10 bg-custom-hijau-SAI-300 rounded-full flex items-center justify-center">
+              <div className="text-custom-hijau-SAI-900 text-2xl font-medium font-formata leading-7">
+                1
+              </div>
+            </div>
+            <div className="self-stretch inline-flex justify-start items-start gap-14">
+              <Image
+                width={1024}
+                height={1024}
+                alt="3902873"
+                className="w-[637px] h-[478px] object-cover rounded-2xl"
+                src="/sd-second.png"
+              />
+
+              <div className="flex-1 p-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-8">
+                <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                  <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">
+                    Belajar Dasar-dasar Belajar (SD 1–2)
+                  </div>
+                  <div className="self-stretch justify-start">
+                    <span className="text-neutral-600 text-base font-normal font-formata leading-6">
+                      Di fase awal ini, anak dikenalkan pada dunia belajar
+                      sebagai pengalaman yang menyenangkan, bermakna, dan
+                      relevan dengan kehidupan sehari-hari. Anak dibantu untuk:
+                      <br />
+                    </span>
+                    <span className="text-neutral-600 text-base font-normal font-formata leading-6">
+                      Mengenal rutinitas belajar dan cara berinteraksi di
+                      lingkungan sosial,
+                      <br />
+                      Membangun rasa ingin tahu dan kegembiraan dalam
+                      mengeksplorasi hal baru,
+                      <br />
+                      Memahami hubungan antara pengalaman dan makna.
+                    </span>
+                  </div>
+                </div>
+                <div className="self-stretch p-4 bg-custom-hijau-SAI-500 rounded-lg flex flex-col justify-start items-start gap-4">
+                  <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
+                    Metode Utama
+                  </div>
+                  <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
+                    Pembelajaran tematik integratif
+                    <br />
+                    Outing dan observasi
+                    <br />
+                    Proyek-proyek sederhana
+                    <br />
+                    Permainan edukatif yang membangun logika, emosi, dan sosial
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/*<div className="self-stretch px-28 py-10 inline-flex justify-start items-start gap-14">
+            <div className="w-[690px] p-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-8">
+              <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-['Formata-Medium'] leading-7">
+                  Membangun Tradisi Belajar (SD 3–4)
+                </div>
+                <div className="self-stretch justify-start">
+                  <span className="text-neutral-600 text-base font-normal font-['Formata'] leading-6">
+                    Di fase ini, anak mulai mengembangkan kebiasaan belajar yang
+                    lebih dalam dan terstruktur. Mereka mulai:
+                    <br />
+                  </span>
+                  <span className="text-neutral-600 text-base font-normal font-['Formata'] leading-6">
+                    Mampu menyusun rencana sederhana untuk belajar dan bekerja
+                    kelompok,
+                    <br />
+                    Mengembangkan keterampilan bertanya, berpikir kritis, dan
+                    refleksi,
+                    <br />
+                    Menyadari hubungan antara ilmu yang dipelajari dan realitas
+                    sekitarnya.
+                  </span>
+                </div>
+              </div>
+              <div className="self-stretch p-4 bg-Primary-Hijau-SAI-Hijau-SAI-500 rounded-lg flex flex-col justify-start items-start gap-4">
+                <div className="w-[588px] flex flex-col justify-start items-start gap-4">
+                  <div className="self-stretch justify-start text-white text-lg font-medium font-['Formata-Medium'] leading-6">
+                    Program Unggulan
+                  </div>
+                  <div className="self-stretch justify-start">
+                    <span className="text-white text-base font-medium font-['Formata-Medium'] leading-5">
+                      Journey SD 3:
+                    </span>
+                    <span className="text-white text-base font-normal font-['Formata'] leading-6">
+                      {" "}
+                      petualangan tematik bermalam, mengeksplorasi tema
+                      pembelajaran secara nyata
+                      <br />
+                    </span>
+                    <span className="text-white text-base font-medium font-['Formata-Medium'] leading-5">
+                      Discovery SD 4:
+                    </span>
+                    <span className="text-white text-base font-normal font-['Formata'] leading-6">
+                      {" "}
+                      perjalanan eksploratif untuk bertemu langsung dengan
+                      sumber pengetahuan (alam, tokoh, komunitas)
+                    </span>
+                  </div>
+                </div>
+                <div className="w-[588px] flex flex-col justify-start items-start gap-4">
+                  <div className="self-stretch justify-start text-white text-lg font-medium font-['Formata-Medium'] leading-6">
+                    Strategi Pembelajaran
+                  </div>
+                  <div className="self-stretch justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                    Project-Based Learning lintas mata pelajaran
+                    <br />
+                    Kolaborasi kelompok kecil
+                    <br />
+                    Refleksi pasca pengalaman
+                  </div>
+                </div>
+              </div>
+            </div>
+            <img
+              className="w-[454px] h-[543px] rounded-2xl"
+              src="https://placehold.co/454x543"
+            />
+            <div className="size-10 bg-Primary-Hijau-SAI-Hijau-SAI-300 rounded-full" />
+            <div className="justify-start text-Primary-Hijau-SAI-Hijau-SAI-900 text-2xl font-medium font-['Formata-Medium'] leading-7">
+              2
+            </div>
+          </div>*/}
+
+          <div className="self-stretch px-28 py-16 flex justify-center bg-custom-hijau-SAI-50 items-center gap-48">
+            <div className="w-[574px] inline-flex flex-col justify-start items-start gap-10">
+              <div className="self-stretch h-24 flex flex-col justify-start items-start gap-6">
+                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                  Tiga Ranah Pengembangan Kurikulum SAI SD
+                </div>
+                <div className="self-stretch flex-1 justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                  Di seluruh fase tersebut, pembelajaran SAI SD mengembangkan
+                  tiga ranah utama:
+                </div>
+              </div>
+              <div className="self-stretch inline-flex justify-start items-start gap-6">
+                <div className="flex-1 self-stretch p-4 bg-custom-hijau-SAI-200 rounded-2xl inline-flex flex-col justify-center items-start gap-6">
+                  <div className="self-stretch justify-start text-custom-hijau-SAI-900 text-base font-medium font-formata leading-5">
+                    Ranah Karakter
+                  </div>
+                  <div className="self-stretch justify-start text-custom-hijau-SAI-900 text-xs font-normal font-formata leading-4">
+                    Menguatkan nilai-nilai seperti jujur, tangguh, peduli, dan
+                    bertanggung jawab melalui praktik keseharian dan komunitas.
+                  </div>
+                </div>
+                <div className="flex-1 self-stretch p-4 bg-custom-hijau-SAI-200 rounded-2xl inline-flex flex-col justify-center items-start gap-6">
+                  <div className="self-stretch justify-start text-custom-hijau-SAI-900 text-base font-medium font-formata leading-5">
+                    Ranah Kepemimpinan
+                  </div>
+                  <div className="self-stretch justify-start text-custom-hijau-SAI-900 text-xs font-normal font-formata leading-4">
+                    Memberi kesempatan anak untuk memimpin kelompok,
+                    menyelesaikan konflik, membuat keputusan, dan tampil sebagai
+                    kontributor aktif.
+                  </div>
+                </div>
+                <div className="flex-1 p-4 bg-custom-hijau-SAI-200 rounded-2xl inline-flex flex-col justify-center items-start gap-6">
+                  <div className="self-stretch justify-start text-custom-hijau-SAI-900 text-base font-medium font-formata leading-5">
+                    Ranah Keterampilan Berpikir
+                  </div>
+                  <div className="self-stretch justify-start text-custom-hijau-SAI-900 text-xs font-normal font-formata leading-4">
+                    Melatih keterampilan berpikir kritis, kreatif, reflektif,
+                    dan sistematis melalui eksplorasi dan penyelesaian masalah
+                    nyata.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <Image
+              width={684}
+              height={415}
+              alt="keluarga"
+              src={"/Group 140.png"}
+            />
+          </div>
+        </>
       )}
 
       {/* Sekolah Lanjutan Content */}
@@ -678,196 +930,195 @@ export default function Page() {
         </div>
       )}
 
-      <Footer>
-        <div className="mt-12 w-full px-0 py-2 bg-white rounded-2xl shadow-[0px_4px_0px_0px_rgba(82,164,65,1.00)] shadow-[0px_9px_4px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-zinc-400 flex justify-center items-center gap-20 overflow-hidden">
-          <div className="size- flex justify-start items-center gap-6">
-            <div
-              onClick={() => setActiveTab("kbtk")}
-              data-state={activeTab === "kbtk" ? "Focused" : "Default"}
-              data-trailing-icon="false"
-              className={`self-stretch ${activeTab === "kbtk" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer transition-colors`}
-            >
-              <div className="self-stretch h-1 opacity-0 bg-custom-jingga-SAI-500 rounded-[20px]" />
-              <div className="size- inline-flex justify-start items-center gap-2">
-                <div
-                  className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "kbtk" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
-                >
-                  KB TK
-                </div>
+      <Footer />
+      <div className="fixed bottom-10 left-1/2 right-0 w-fit px-10 py-2 bg-white -translate-x-1/2 shadow-md shadow-[#52A441] rounded-2xl outline-1 outline-offset-[-1px] outline-zinc-400 flex justify-center items-center gap-20 overflow-hidden z-50">
+        <div className="flex justify-center items-center gap-6">
+          <div
+            onClick={() => setActiveTab("kbtk")}
+            data-state={activeTab === "kbtk" ? "Focused" : "Default"}
+            data-trailing-icon="false"
+            className={`self-stretch ${activeTab === "kbtk" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer transition-colors`}
+          >
+            <div className="self-stretch h-1 opacity-0 bg-custom-jingga-SAI-500 rounded-[20px]" />
+            <div className="size- inline-flex justify-start items-center gap-2">
+              <div
+                className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "kbtk" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
+              >
+                SAI KB TK
               </div>
-              {activeTab === "kbtk" && (
-                <div data-svg-wrapper>
-                  <svg
+            </div>
+            {activeTab === "kbtk" && (
+              <div data-svg-wrapper>
+                <svg
+                  width="6"
+                  height="6"
+                  viewBox="0 0 6 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
                     width="6"
                     height="6"
-                    viewBox="0 0 6 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect
-                      width="6"
-                      height="6"
-                      rx="3"
-                      fill="var(--Primary-Jingga-SAI-Jingga-SAI-500, #F76418)"
-                    />
-                  </svg>
-                </div>
-              )}
-              {activeTab !== "kbtk" && (
-                <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
-              )}
-            </div>
+                    rx="3"
+                    fill="var(--custom-jingga-SAI-500, #F76418)"
+                  />
+                </svg>
+              </div>
+            )}
+            {activeTab !== "kbtk" && (
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            )}
+          </div>
 
-            <div
-              onClick={() => setActiveTab("elementary")}
-              data-state={activeTab === "elementary" ? "Focused" : "Default"}
-              data-trailing-icon="false"
-              className={`self-stretch ${activeTab === "elementary" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
-            >
-              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
-              <div className="size- inline-flex justify-start items-center gap-2">
-                <div
-                  className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "elementary" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
-                >
-                  Sekolah Dasar
-                </div>
+          <div
+            onClick={() => setActiveTab("elementary")}
+            data-state={activeTab === "elementary" ? "Focused" : "Default"}
+            data-trailing-icon="false"
+            className={`self-stretch ${activeTab === "elementary" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
+          >
+            <div className="self-stretch h-1 opacity-0 bg-custom-jingga-SAI-500 rounded-[20px]" />
+            <div className="size- inline-flex justify-start items-center gap-2">
+              <div
+                className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "elementary" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
+              >
+                SAI Sekolah Dasar
               </div>
-              {activeTab === "elementary" && (
-                <div data-svg-wrapper>
-                  <svg
+            </div>
+            {activeTab === "elementary" && (
+              <div data-svg-wrapper>
+                <svg
+                  width="6"
+                  height="6"
+                  viewBox="0 0 6 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
                     width="6"
                     height="6"
-                    viewBox="0 0 6 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect
-                      width="6"
-                      height="6"
-                      rx="3"
-                      fill="var(--color-custom-jingga-SAI-500)"
-                    />
-                  </svg>
-                </div>
-              )}
-              {activeTab !== "elementary" && (
-                <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
-              )}
-            </div>
+                    rx="3"
+                    fill="var(--color-custom-jingga-SAI-500)"
+                  />
+                </svg>
+              </div>
+            )}
+            {activeTab !== "elementary" && (
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            )}
+          </div>
 
-            <div
-              onClick={() => setActiveTab("secondary")}
-              data-state={activeTab === "secondary" ? "Focused" : "Default"}
-              data-trailing-icon="false"
-              className={`self-stretch  ${activeTab === "secondary" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
-            >
-              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
-              <div className="size- inline-flex justify-start items-center gap-2">
-                <div
-                  className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "secondary" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
-                >
-                  Sekolah Lanjutan
-                </div>
+          <div
+            onClick={() => setActiveTab("secondary")}
+            data-state={activeTab === "secondary" ? "Focused" : "Default"}
+            data-trailing-icon="false"
+            className={`self-stretch  ${activeTab === "secondary" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
+          >
+            <div className="self-stretch h-1 opacity-0 bg-custom-jingga-SAI-500 rounded-[20px]" />
+            <div className="size- inline-flex justify-start items-center gap-2">
+              <div
+                className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "secondary" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
+              >
+                SAI Sekolah Lanjutan
               </div>
-              {activeTab === "secondary" && (
-                <div data-svg-wrapper>
-                  <svg
+            </div>
+            {activeTab === "secondary" && (
+              <div data-svg-wrapper>
+                <svg
+                  width="6"
+                  height="6"
+                  viewBox="0 0 6 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
                     width="6"
                     height="6"
-                    viewBox="0 0 6 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect
-                      width="6"
-                      height="6"
-                      rx="3"
-                      fill="var(--Primary-Jingga-SAI-Jingga-SAI-500, #F76418)"
-                    />
-                  </svg>
-                </div>
-              )}
-              {activeTab !== "secondary" && (
-                <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
-              )}
-            </div>
+                    rx="3"
+                    fill="var(--custom-jingga-SAI-500, #F76418)"
+                  />
+                </svg>
+              </div>
+            )}
+            {activeTab !== "secondary" && (
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            )}
+          </div>
 
-            <div
-              onClick={() => setActiveTab("saibless")}
-              data-state={activeTab === "saibless" ? "Focused" : "Default"}
-              data-trailing-icon="false"
-              className={`self-stretch ${activeTab === "saibless" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
-            >
-              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
-              <div className="size- inline-flex justify-start items-center gap-2">
-                <div
-                  className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "saibless" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
-                >
-                  SAI Bless
-                </div>
+          <div
+            onClick={() => setActiveTab("saibless")}
+            data-state={activeTab === "saibless" ? "Focused" : "Default"}
+            data-trailing-icon="false"
+            className={`self-stretch ${activeTab === "saibless" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
+          >
+            <div className="self-stretch h-1 opacity-0 bg-custom-jingga-SAI-500 rounded-[20px]" />
+            <div className="size- inline-flex justify-start items-center gap-2">
+              <div
+                className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "saibless" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
+              >
+                SAI Bless
               </div>
-              {activeTab === "saibless" && (
-                <div data-svg-wrapper>
-                  <svg
+            </div>
+            {activeTab === "saibless" && (
+              <div data-svg-wrapper>
+                <svg
+                  width="6"
+                  height="6"
+                  viewBox="0 0 6 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
                     width="6"
                     height="6"
-                    viewBox="0 0 6 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect
-                      width="6"
-                      height="6"
-                      rx="3"
-                      fill="var(--Primary-Jingga-SAI-Jingga-SAI-500, #F76418)"
-                    />
-                  </svg>
-                </div>
-              )}
-              {activeTab !== "saibless" && (
-                <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
-              )}
-            </div>
+                    rx="3"
+                    fill="var(--custom-jingga-SAI-500, #F76418)"
+                  />
+                </svg>
+              </div>
+            )}
+            {activeTab !== "saibless" && (
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            )}
+          </div>
 
-            <div
-              onClick={() => setActiveTab("inclusive")}
-              data-state={activeTab === "inclusive" ? "Focused" : "Default"}
-              data-trailing-icon="false"
-              className={`self-stretch ${activeTab === "inclusive" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
-            >
-              <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
-              <div className="size- inline-flex justify-start items-center gap-2">
-                <div
-                  className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "inclusive" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
-                >
-                  Inclusive Special Treatment
-                </div>
+          <div
+            onClick={() => setActiveTab("inclusive")}
+            data-state={activeTab === "inclusive" ? "Focused" : "Default"}
+            data-trailing-icon="false"
+            className={`self-stretch ${activeTab === "inclusive" ? "p-2" : "px-2 pt-2"} inline-flex flex-col justify-between items-center cursor-pointer hover:text-custom-jingga-SAI-500 transition-colors`}
+          >
+            <div className="self-stretch h-1 opacity-0 bg-custom-jingga-SAI-500 rounded-[20px]" />
+            <div className="size- inline-flex justify-start items-center gap-2">
+              <div
+                className={`justify-center text-base font-normal font-formata leading-6 ${activeTab === "inclusive" ? "text-custom-jingga-SAI-500" : "text-zinc-600"}`}
+              >
+                SAI Inclusive Special Treatment
               </div>
-              {activeTab === "inclusive" && (
-                <div data-svg-wrapper>
-                  <svg
+            </div>
+            {activeTab === "inclusive" && (
+              <div data-svg-wrapper>
+                <svg
+                  width="6"
+                  height="6"
+                  viewBox="0 0 6 6"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
                     width="6"
                     height="6"
-                    viewBox="0 0 6 6"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <rect
-                      width="6"
-                      height="6"
-                      rx="3"
-                      fill="var(--Primary-Jingga-SAI-Jingga-SAI-500, #F76418)"
-                    />
-                  </svg>
-                </div>
-              )}
-              {activeTab !== "inclusive" && (
-                <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
-              )}
-            </div>
+                    rx="3"
+                    fill="var(--custom-jingga-SAI-500, #F76418)"
+                  />
+                </svg>
+              </div>
+            )}
+            {activeTab !== "inclusive" && (
+              <div className="w-1 h-1.5 opacity-0 bg-zinc-600" />
+            )}
           </div>
         </div>
-      </Footer>
+      </div>
     </div>
   );
 }
