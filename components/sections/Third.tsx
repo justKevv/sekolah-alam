@@ -3,6 +3,7 @@
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import CustomButton from "../CustomButton";
+import JourneyCardsCompleted from "../JourneyCardsCompleted";
 
 export default function Third() {
   return (
@@ -56,7 +57,7 @@ export default function Third() {
         </div>
 
         <div className="absolute bottom-[53%] left-1/2 -translate-x-1/20 transform z-20 pointer-events-auto">
-          <CustomButton 
+          <CustomButton
             text="Selengkapnya"
             color="var(--color-custom-biru-SAI-500)"
             href="/"
@@ -197,17 +198,10 @@ export default function Third() {
         </div>
 
         <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-25 transform translate-y-20 md:translate-y-[6.5rem]"
-          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-center select-none z-25 transform mt-20 translate-y-20 md:translate-y-[6.5rem]"
+          aria-hidden="false"
         >
-          <Image
-            src="/Frame 95.png"
-            alt="Frame accent"
-            width={4256 / 5}
-            height={2896 / 5}
-            priority={false}
-            className="max-w-none"
-          />
+          <JourneyCardsCompleted />
         </div>
 
         {/* Group 96.svg on the left side, vertically centered */}
