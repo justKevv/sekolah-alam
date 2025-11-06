@@ -1406,8 +1406,18 @@ export default function Page() {
           <div className="self-stretch px-56 py-16 inline-flex justify-start items-start gap-14">
             <div className="flex-1 pl-6 bg-[#E04D6C] rounded-2xl flex justify-start items-center gap-10">
               <div className="flex-1 py-10 inline-flex flex-col justify-center items-start gap-6">
-                <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">Filosofi Kurikulum SAI Bless</div>
-                <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">Kami percaya bahwa proses menuju kedewasaan adalah perjalanan dari dependent (bergantung), menuju independent (mandiri), hingga mencapai interdependent (saling bergantung dan memberi manfaat). Karena itu, pembelajaran di SAI Bless menumbuhkan iman, ilmu, dan amal secara seimbang: iman sebagai dasar nilai, ilmu sebagai bekal berpikir, dan amal sebagai kontribusi nyata bagi masyarakat dan lingkungan.</div>
+                <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
+                  Filosofi Kurikulum SAI Bless
+                </div>
+                <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
+                  Kami percaya bahwa proses menuju kedewasaan adalah perjalanan
+                  dari dependent (bergantung), menuju independent (mandiri),
+                  hingga mencapai interdependent (saling bergantung dan memberi
+                  manfaat). Karena itu, pembelajaran di SAI Bless menumbuhkan
+                  iman, ilmu, dan amal secara seimbang: iman sebagai dasar
+                  nilai, ilmu sebagai bekal berpikir, dan amal sebagai
+                  kontribusi nyata bagi masyarakat dan lingkungan.
+                </div>
               </div>
               <Image
                 width={1024}
@@ -1418,38 +1428,93 @@ export default function Page() {
               />
             </div>
           </div>
-          
+
           <div className="self-stretch px-56 py-16 bg-rose-50 inline-flex justify-start items-start gap-20">
             <div className="flex-1 self-stretch inline-flex flex-col justify-start items-start gap-6">
               <div className="self-stretch h-80 bg-black/20 rounded-2xl" />
-              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Pendekatan Belajar</div>
-              <div className="self-stretch text-justify justify-start text-neutral-600 text-base font-normal font-formata leading-6">Belajar di SAI Bless bukan sekadar aktivitas akademik, tetapi sebuah perjalanan personal untuk menemukan potensi terbaik dan meraih impian. Setiap siswa—disebut coachee—didampingi oleh seorang coach melalui pendekatan individual curriculum dan experience-designed learning. Mereka diajak merancang jalur belajar sesuai cita-cita, baik untuk melanjutkan pendidikan tinggi di universitas terbaik, membangun bisnis, maupun menekuni karya sosial.<br/><br/>Berbagai sarana mendukung perjalanan ini, seperti Personal Branding Canvas, Business Model Canvas, Social Impact Canvas, Discovering Me, MBTI dan Talent Mapping, serta personal assessment tools lainnya yang membantu siswa memahami diri, merancang portofolio, dan menapaki jalur impiannya.</div>
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                Pendekatan Belajar
+              </div>
+              <div className="self-stretch text-justify justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                Belajar di SAI Bless bukan sekadar aktivitas akademik, tetapi
+                sebuah perjalanan personal untuk menemukan potensi terbaik dan
+                meraih impian. Setiap siswa—disebut coachee—didampingi oleh
+                seorang coach melalui pendekatan individual curriculum dan
+                experience-designed learning. Mereka diajak merancang jalur
+                belajar sesuai cita-cita, baik untuk melanjutkan pendidikan
+                tinggi di universitas terbaik, membangun bisnis, maupun menekuni
+                karya sosial.
+                <br />
+                <br />
+                Berbagai sarana mendukung perjalanan ini, seperti Personal
+                Branding Canvas, Business Model Canvas, Social Impact Canvas,
+                Discovering Me, MBTI dan Talent Mapping, serta personal
+                assessment tools lainnya yang membantu siswa memahami diri,
+                merancang portofolio, dan menapaki jalur impiannya.
+              </div>
             </div>
             <div className="w-96 inline-flex flex-col justify-start items-start gap-6">
               <div className="self-stretch h-80 bg-black/20 rounded-2xl" />
-              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Kebijakan Mutu</div>
-              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Kebijakan mutu SAI Bless berfokus pada pengembangan siswa sebagai individu unik dan berkarakter mulia. Kami menerapkan sistem pembelajaran yang fleksibel dan berbasis pengalaman nyata, dengan pendampingan holistik, asesmen yang transparan, serta keterlibatan komunitas. Dengan cara ini, setiap siswa memiliki kesempatan untuk tumbuh, berkembang, dan mewujudkan mimpinya.</div>
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                Kebijakan Mutu
+              </div>
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                Kebijakan mutu SAI Bless berfokus pada pengembangan siswa
+                sebagai individu unik dan berkarakter mulia. Kami menerapkan
+                sistem pembelajaran yang fleksibel dan berbasis pengalaman
+                nyata, dengan pendampingan holistik, asesmen yang transparan,
+                serta keterlibatan komunitas. Dengan cara ini, setiap siswa
+                memiliki kesempatan untuk tumbuh, berkembang, dan mewujudkan
+                mimpinya.
+              </div>
             </div>
           </div>
-          
+
           <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
             <div className="self-stretch flex flex-col justify-start items-start gap-6">
-              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Puncak Perjalanan: I-Journey</div>
-              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Puncak dari seluruh proses ini adalah Individual Journey (I-Journey)—perjalanan belajar personal yang dirancang sesuai minat, cita-cita, dan tujuan hidup siswa. I-Journey menjadi ruang refleksi sekaligus lompatan, agar setiap anak benar-benar mampu menemukan versi terbaik dirinya (discover your best) sekaligus berani mewujudkan impian besarnya (reach your dream).</div>
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                Puncak Perjalanan: I-Journey
+              </div>
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                Puncak dari seluruh proses ini adalah Individual Journey
+                (I-Journey)—perjalanan belajar personal yang dirancang sesuai
+                minat, cita-cita, dan tujuan hidup siswa. I-Journey menjadi
+                ruang refleksi sekaligus lompatan, agar setiap anak benar-benar
+                mampu menemukan versi terbaik dirinya (discover your best)
+                sekaligus berani mewujudkan impian besarnya (reach your dream).
+              </div>
             </div>
             <div className="self-stretch inline-flex justify-start items-center gap-6">
               <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
-                <img className="self-stretch h-52 rounded-2xl" src="https://placehold.co/282x207" />
-                <img className="self-stretch h-52 rounded-2xl" src="https://placehold.co/282x207" />
+                <img
+                  className="self-stretch h-52 rounded-2xl"
+                  src="https://placehold.co/282x207"
+                />
+                <img
+                  className="self-stretch h-52 rounded-2xl"
+                  src="https://placehold.co/282x207"
+                />
               </div>
               <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
                 <div className="self-stretch inline-flex justify-start items-center gap-6">
-                  <img className="w-72 h-32 rounded-2xl" src="https://placehold.co/282x133" />
-                  <img className="w-44 h-32 rounded-2xl" src="https://placehold.co/180x133" />
+                  <img
+                    className="w-72 h-32 rounded-2xl"
+                    src="https://placehold.co/282x133"
+                  />
+                  <img
+                    className="w-44 h-32 rounded-2xl"
+                    src="https://placehold.co/180x133"
+                  />
                 </div>
-                <img className="self-stretch h-72 rounded-2xl" src="https://placehold.co/486x281" />
+                <img
+                  className="self-stretch h-72 rounded-2xl"
+                  src="https://placehold.co/486x281"
+                />
               </div>
-              <img className="size-96 rounded-2xl" src="https://placehold.co/384x438" />
+              <img
+                className="size-96 rounded-2xl"
+                src="https://placehold.co/384x438"
+              />
             </div>
           </div>
         </>
@@ -1457,21 +1522,122 @@ export default function Page() {
 
       {/* Inclusive Special Treatment Content */}
       {activeTab === "inclusive" && (
-        <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
-          <div className="self-stretch flex flex-col justify-start items-start gap-6">
-            <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-              Kurikulum Inclusive Special Treatment
-            </div>
-            <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-              Konten untuk kurikulum Inclusive Special Treatment akan
-              ditampilkan di sini.
-              <br />
-              <br />
-              Ini adalah halaman placeholder untuk konten Inclusive Special
-              Treatment.
+        <>
+          <div className="self-stretch px-56 py-16 flex justify-center items-center gap-14">
+            <div className="w-full max-w-[1400px] pr-6 bg-[#C72BE3] rounded-2xl flex justify-center items-center gap-6">
+              <Image
+                width={1024}
+                height={724}
+                alt="filosofi"
+                className="w-[866px] h-[353px] object-cover rounded-tl-2xl rounded-bl-2xl"
+                src="/filosofi-tk.png"
+              />
+              <div className="flex-1 inline-flex flex-col justify-center items-center gap-6">
+                <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
+                  Filosofi Dasar
+                </div>
+                <div className="self-stretch justify-start">
+                  <span className="text-white text-base font-normal font-formata leading-6">
+                    Setiap anak unik dan berhak tumbuh dengan martabat; fokus
+                    pada potensi, bukan keterbatasan.
+                    <br />
+                  </span>
+                  <span className="text-white text-base font-normal font-formata leading-6">
+                    <br />
+                  </span>
+                  <span className="text-white text-base font-normal font-formata leading-6">
+                    Perjalanan belajar: Dependent → Independent →
+                    Interdependent, sejalan dengan tumbuh menuju kedewasaan.
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+
+
+          <div className="self-stretch px-28 py-16 bg-fuchsia-100 flex justify-center items-center">
+            <div className="max-w-[1440px] w-full inline-flex justify-center items-center gap-14">
+              <div className="w-[574px] inline-flex flex-col justify-start items-center gap-10">
+                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                  Tujuan Kurikulum (3 Ranah SAI)
+                </div>
+                <div className="self-stretch inline-flex justify-start items-start gap-6">
+                  <div className="flex-1 self-stretch p-4 bg-[#EECAF7] rounded-2xl inline-flex flex-col justify-center items-start gap-6">
+                    <div className="self-stretch justify-start text-[#4B1C44] text-base font-medium font-formata leading-5">
+                      Ranah Karakter
+                    </div>
+                    <div className="self-stretch justify-start text-[#4B1C44] text-xs font-normal font-formata leading-4">
+                      Menguatkan nilai-nilai seperti jujur, tangguh, peduli, dan
+                      bertanggung jawab melalui praktik keseharian dan
+                      komunitas.
+                    </div>
+                  </div>
+                  <div className="flex-1 self-stretch p-4 bg-[#EECAF7] rounded-2xl inline-flex flex-col justify-center items-start gap-6">
+                    <div className="self-stretch justify-start text-[#4B1C44] text-base font-medium font-formata leading-5">
+                      Ranah Kepemimpinan
+                    </div>
+                    <div className="self-stretch justify-start text-[#4B1C44] text-xs font-normal font-formata leading-4">
+                      Memberi kesempatan anak untuk memimpin kelompok,
+                      menyelesaikan konflik, membuat keputusan, dan tampil
+                      sebagai kontributor aktif.
+                    </div>
+                  </div>
+                  <div className="flex-1 p-4 bg-[#EECAF7] rounded-2xl inline-flex flex-col justify-center items-start gap-6">
+                    <div className="self-stretch justify-start text-[#4B1C44] text-base font-medium font-formata leading-5">
+                      Ranah Keterampilan Berpikir
+                    </div>
+                    <div className="self-stretch justify-start text-[#4B1C44] text-xs font-normal font-formata leading-4">
+                      Melatih keterampilan berpikir kritis, kreatif, reflektif,
+                      dan sistematis melalui eksplorasi dan penyelesaian masalah
+                      nyata.
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <img
+                className="w-[700px] h-auto object-contain -mt-50"
+                src="/ist-bocah.png"
+              />
+            </div>
+          </div>
+
+          <div className="self-stretch h-[597px] pr-28 inline-flex justify-start items-center gap-14 overflow-hidden">
+            <img className="w-[45vw] block object-cover" src="/ist-body.png" />
+            <div className="flex-1 py-10 inline-flex flex-col justify-start items-start gap-8">
+              <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Prinsip Inklusif & Akses</div>
+                <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Zero-reject policy; lingkungan paling inklusif (Least Restrictive Environment).<br/>Universal Design for Learning (UDL) dan akomodasi wajar (waktu, materi, alat bantu).<br/>Anti-stigma, etika, dan keselamatan (safeguarding) sebagai standar mutu.</div>
+              </div>
+              <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Pendekatan Belajar</div>
+                <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Kurikulum reguler yang disesuaikan menjadi  Individual Educational Plan (IEP).<br/>Strategi aktif & berbasis pengalaman (projek, alam, komunitas) dengan penyesuaian kebutuhan.<br/>Guru, terapis, dan orang tua bekerja bersama sebagai tim pendamping holistik.<br/>Play-/Nature-based untuk dasar; project-based yang diadaptasi untuk level lanjut (tujuan kecil, tugas
+                    terstruktur).</div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="w-full max-w-[1440px] mx-auto px-8 md:px-16 lg:px-28 py-16 flex flex-col justify-start items-start gap-16">
+            <div className="self-stretch flex flex-col justify-start items-start gap-6">
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Kebijakan Mutu</div>
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Pembelajaran inklusif di SAI berfokus pada pengalaman nyata, asesmen transparan, dan keterlibatan komunitas. Tujuannya sederhana: memastikan setiap anak benar-benar berdaya dengan yang dimiliki dan memiliki kesempatan untuk tumbuh sesuai fitrahnya.</div>
+            </div>
+            <div className="self-stretch flex flex-col lg:flex-row justify-start items-center gap-6">
+              <div className="w-full lg:w-72 flex flex-col justify-start items-start gap-6">
+                <img className="self-stretch h-52 rounded-2xl object-cover" src="https://placehold.co/282x207" />
+                <img className="self-stretch h-52 rounded-2xl object-cover" src="https://placehold.co/282x207" />
+              </div>
+              <img className="w-full lg:w-96 h-96 rounded-2xl object-cover" src="https://placehold.co/384x438" />
+              <div className="w-full lg:w-[486px] flex flex-col justify-start items-start gap-6">
+                <img className="self-stretch h-72 rounded-2xl object-cover" src="https://placehold.co/486x281" />
+                <div className="self-stretch flex justify-start items-center gap-6">
+                  <img className="flex-1 lg:w-72 h-32 rounded-2xl object-cover" src="https://placehold.co/282x133" />
+                  <img className="w-32 lg:w-44 h-32 rounded-2xl object-cover" src="https://placehold.co/180x133" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </>
       )}
 
       <Footer />
