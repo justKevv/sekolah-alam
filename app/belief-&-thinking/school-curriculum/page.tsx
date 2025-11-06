@@ -414,6 +414,380 @@ export default function Page() {
             </div>
           </>
         )}
+
+        {activeTab === "secondary" && (
+          <>
+            <div className="w-[748px] inline-flex flex-col justify-start items-start gap-6 z-10 ml-48">
+              <div className="self-stretch flex flex-col justify-start items-start gap-2">
+                <div className="self-stretch justify-start text-white text-8xl font-bold font-triplex leading-[114.84px]">
+                  Kurikulum SL
+                </div>
+                <div className="self-stretch justify-start text-white text-3xl font-normal font-formata leading-10">
+                  Mengantarkan Anak Menuju Kedewasaan
+                </div>
+              </div>
+              <div className="self-stretch p-6 bg-white rounded-2xl outline-2 outline-offset-[-2px] inline-flex justify-center items-center gap-2.5">
+                <div className="flex-1 justify-start">
+                  <span className="text-custom-biru-SAI-950 text-base font-normal font-formata leading-6">
+                    Jenjang Sekolah Lanjutan Sekolah Alam Indonesia (SL SAI)
+                    setara dengan SMP adalah fase transisi penting, di mana
+                    anak-anak memasuki masa remaja dengan dinamika fisik, emosi,
+                    sosial, dan spiritual yang semakin kompleks. Kurikulum SMP
+                    SAI dirancang untuk{" "}
+                  </span>
+                  <span className="text-custom-biru-SAI-950 text-base font-medium font-formata leading-5">
+                    mengantarkan anak menuju kedewasaan
+                  </span>
+                  <span className="text-custom-biru-SAI-950 text-base font-normal font-formata leading-6">
+                    , agar mereka tidak hanya cakap secara akademis, tetapi juga
+                    matang dalam karakter, tangguh dalam menghadapi tantangan,
+                    dan mampu mengambil peran nyata di lingkungannya.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="w-[537.45px] h-[579.93px] absolute right-0 mr-48">
+              <Image
+                width={1024}
+                height={1024}
+                alt="header1"
+                className="w-80 h-96 left-[20.50px] top-[32.08px] absolute origin-top-left rotate-[-5.94deg] rounded-2xl border-[12px] object-cover border-white"
+                src="/sl-header1.png"
+              />
+              <Image
+                width={1024}
+                height={1024}
+                alt="header2"
+                className="w-72 h-96 left-[252.22px] top-[182.99px] absolute origin-top-left rotate-[9.28deg] rounded-2xl border-[12px] object-cover border-white"
+                src="/sl-header2.png"
+              />
+              <div className="size-52 left-0 top-[305.99px] absolute bg-custom-biru-SAI-50 rounded-full" />
+              <div
+                data-svg-wrapper
+                className="left-[45.59px] top-[360.57px] absolute"
+              >
+                <svg
+                  width="121"
+                  height="115"
+                  viewBox="0 0 121 115"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M18.154 57.1495C15.7419 43.254 29.0028 6.62058 63.7219 0.461357C98.4438 -5.69787 100.611 51.8586 100.611 51.8586C109.532 45.2287 123.757 50.4384 120.381 64.6477C117.008 78.8596 100.611 78.8596 100.611 78.8596C99.8866 92.3601 85.662 117.703 58.1791 113.913C30.6907 110.124 23.9391 85.9656 23.9391 85.9656C23.9391 85.9656 19.8419 90.94 9.71718 87.3884C-0.410264 83.8341 -2.09818 70.0955 2.24137 61.5694C6.58091 53.0433 17.1902 58.0151 17.1902 58.0151L18.154 57.1495Z"
+                    fill="#F79767"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[102.74px] top-[406.73px] absolute"
+              >
+                <svg
+                  width="9"
+                  height="25"
+                  viewBox="0 0 9 25"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M2.92461 0.0145416C2.92461 0.0145416 10.7684 21.1717 8.31757 22.9361C5.86945 24.7005 0.525635 24.479 0.0807703 22.9361C-0.364094 21.3932 1.09056 -0.647463 2.92461 0.0145416Z"
+                    fill="#F14A4E"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[78.56px] top-[424.31px] absolute"
+              >
+                <svg
+                  width="18"
+                  height="5"
+                  viewBox="0 0 18 5"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M17.5839 2.19692C17.5839 3.41216 13.6456 4.396 8.79196 4.396C3.93835 4.396 0 3.41216 0 2.19692C0 0.98167 3.93835 3.14713e-05 8.79196 3.14713e-05C13.6456 3.14713e-05 17.5839 0.98167 17.5839 2.19692Z"
+                    fill="#F14A4E"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[115.93px] top-[422.11px] absolute"
+              >
+                <svg
+                  width="18"
+                  height="5"
+                  viewBox="0 0 18 5"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M17.5839 2.19914C17.5839 3.41212 13.6477 4.396 8.79049 4.396C3.93611 4.396 0 3.41212 0 2.19914C0 0.983906 3.93611 3.14713e-05 8.79049 3.14713e-05C13.6477 3.14713e-05 17.5839 0.983906 17.5839 2.19914Z"
+                    fill="#F14A4E"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[144.50px] top-[408.93px] absolute"
+              >
+                <svg
+                  width="22"
+                  height="31"
+                  viewBox="0 0 22 31"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M0 3.09806V30.6472C0 30.6472 12.4278 32.43 19.0902 22.5055C25.7466 12.5838 21.511 -7.74549 0 3.09806Z"
+                    fill="#F14A4E"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[43.40px] top-[415.52px] absolute"
+              >
+                <svg
+                  width="27"
+                  height="36"
+                  viewBox="0 0 27 36"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M20.4213 1.78568L26.3758 32.0125C26.3758 32.0125 20.4638 39.1117 7.75835 32.0125C-4.9471 24.9134 0.32156 5.8006 6.83158 1.78568C13.3359 -2.23208 20.4213 1.78568 20.4213 1.78568Z"
+                    fill="#F14A4E"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[85.16px] top-[413.32px] absolute"
+              >
+                <svg
+                  width="7"
+                  height="7"
+                  viewBox="0 0 7 7"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6.59395 3.29702C6.59395 5.11814 5.11536 6.59399 3.29701 6.59399C1.47865 6.59399 0 5.11814 0 3.29702C0 1.47869 1.47865 4.72069e-05 3.29701 4.72069e-05C5.11536 4.72069e-05 6.59395 1.47869 6.59395 3.29702Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[120.33px] top-[408.93px] absolute"
+              >
+                <svg
+                  width="7"
+                  height="7"
+                  viewBox="0 0 7 7"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M6.59395 3.29559C6.59395 5.1175 5.11752 6.59399 3.2984 6.59399C1.47371 6.59399 0 5.1175 0 3.29559C0 1.47647 1.47371 4.673e-05 3.2984 4.673e-05C5.11752 4.673e-05 6.59395 1.47647 6.59395 3.29559Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[80.76px] top-[393.54px] absolute"
+              >
+                <svg
+                  width="9"
+                  height="5"
+                  viewBox="0 0 9 5"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8.79193 1.66343C8.79193 1.66343 6.50696 -0.46147 3.8839 0.0920281C1.26565 0.647647 -0.827484 4.9017 0.323398 4.34608C1.47428 3.79046 3.14546 1.20111 5.23862 1.75673C7.32939 2.31235 8.47783 2.49686 8.79193 1.66343Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[115.93px] top-[389.14px] absolute"
+              >
+                <svg
+                  width="9"
+                  height="7"
+                  viewBox="0 0 9 7"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8.79193 4.53987C8.79193 4.53987 4.98021 -0.95389 2.97124 0.145494C0.959835 1.24488 -0.413458 5.77789 0.113049 6.46461C0.641982 7.15133 2.99307 4.95254 3.8811 3.44364C4.76913 1.93159 6.67623 5.36519 7.73167 5.63925C8.79196 5.91646 8.79193 4.53987 8.79193 4.53987Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[87.35px] top-[437.50px] absolute"
+              >
+                <svg
+                  width="29"
+                  height="14"
+                  viewBox="0 0 29 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M0 0.0491943C0 0.0491943 0.821484 -0.354691 2.36553 1.15427C3.90705 2.66075 6.47538 9.6902 12.4361 10.2948C18.3993 10.8969 24.8747 7.78229 26.5176 7.78229C28.1605 7.78229 28.5738 8.18372 28.5738 8.18372C28.5738 8.18372 21.5837 14.3112 11.9214 13.0054C2.26157 11.6997 0 0.0491943 0 0.0491943Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[45.59px] top-[342.99px] absolute"
+              >
+                <svg
+                  width="113"
+                  height="86"
+                  viewBox="0 0 113 86"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12.7331 74.1695C12.7331 74.1695 17.3114 75.6497 17.5075 76.6658C17.7063 77.6791 18.9292 83.9404 18.9292 83.9404C18.9292 83.9404 23.1889 78.6018 23.0391 75.6937C22.892 72.78 19.779 64.363 19.779 64.363C19.779 64.363 23.1753 70.4979 24.7331 69.2155C26.2883 67.9303 21.6201 56.6573 21.6201 56.6573C21.6201 56.6573 24.5888 57.3713 28.1294 54.0897C31.6674 50.808 31.9506 39.395 31.9506 39.395C31.9506 39.395 69.4488 47.812 80.9123 48.526C92.3731 49.2372 93.2256 45.8155 93.2256 45.8155C93.2256 45.8155 92.9396 56.5145 93.2256 60.5129C93.5061 64.5058 97.8911 73.9636 97.8911 73.9636C97.8911 73.9636 95.7694 76.7482 96.1943 79.1895C96.6219 81.6281 97.5969 86.9062 98.877 85.4809C100.157 84.0529 100.566 69.4572 100.566 69.4572L103.897 68.1088C103.897 68.1088 107.516 61.6416 106.525 56.0834C105.533 50.5224 100.582 42.2455 100.582 42.2455C100.582 42.2455 103.556 43.1023 103.556 41.6771C103.556 40.2491 101.857 38.2526 101.857 38.2526C101.857 38.2526 113.742 25.4089 111.904 24.1265C110.063 22.844 97.3273 25.9829 93.7894 24.1265C90.2515 22.2728 85.0167 0.583702 71.5704 0.0125046C58.1296 -0.555946 46.1023 18.2771 39.4486 18.2771C39.4486 18.2771 44.4845 15.4239 43.6647 14.2815C42.8476 13.1418 39.4487 13.2819 31.5231 15.8523C23.6002 18.4199 -1.87071 34.1032 0.109326 49.3031C2.09209 64.5058 7.3268 73.9636 7.3268 73.9636H13.4113L12.7331 74.1695Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[39px] top-[406.73px] absolute"
+              >
+                <svg
+                  width="18"
+                  height="11"
+                  viewBox="0 0 18 11"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M17.5839 8.22127C17.5839 8.22127 9.46679 -0.214535 5.18419 0.00426102C0.901582 0.223058 0 1.60335 0 1.60335L1.91722 6.88419C1.91722 6.88419 6.87602 5.27428 10.0316 5.73618C13.1872 6.19539 15.1045 8.22127 15.1045 8.22127C15.1045 8.22127 10.371 7.49195 9.69219 8.22127C9.01599 8.94789 8.79062 9.98245 8.79062 9.98245L10.4639 10.99L17.5839 8.22127Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[87.35px] top-[345.18px] absolute"
+              >
+                <svg
+                  width="14"
+                  height="18"
+                  viewBox="0 0 14 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M0 17.5837C0 17.5837 5.20461 13.5376 5.89871 10.7366C6.59518 7.93557 6.73493 2.80088 7.77489 1.86633C8.81486 0.931784 11.5912 -0.000118256 11.5912 -0.000118256V2.56722C11.5912 2.56722 8.5377 3.50177 8.26054 4.43367C7.98337 5.36822 6.90314 11.8251 6.90314 11.8251C6.90314 11.8251 8.88593 6.847 9.7885 5.98944C10.6887 5.13454 13.1879 3.1885 13.1879 3.1885V4.90094C13.1879 4.90094 10.4115 7.23463 9.99693 7.85855C9.58 8.47982 8.32925 14.3951 8.32925 14.3951L0 17.5837Z"
+                    fill="#461B1B"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[47.79px] top-[428.71px] absolute"
+              >
+                <svg
+                  width="17"
+                  height="10"
+                  viewBox="0 0 17 10"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M3.50399 0.169008L15.4288 5.27673L0.0429688 8.96094"
+                    stroke="#461B1B"
+                    stroke-width="0.367472"
+                    stroke-miterlimit="10"
+                  />
+                </svg>
+              </div>
+              <div
+                data-svg-wrapper
+                className="left-[148.90px] top-[417.72px] absolute"
+              >
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 10 10"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9.37201 0.129946L0.580078 8.92188L9.37201 6.92394"
+                    stroke="#461B1B"
+                    stroke-width="0.367472"
+                    stroke-miterlimit="10"
+                  />
+                </svg>
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === "saibless" && (
+          <>
+            <div className="w-[812px] inline-flex flex-col justify-start items-start gap-6 z-10 ml-48">
+              <div className="self-stretch flex flex-col justify-start items-start gap-2">
+                <div className="self-stretch justify-start text-white text-8xl font-bold font-triplex leading-[114.84px]">
+                  Kurikulum SAI BLESS
+                </div>
+                <div className="self-stretch justify-start text-white text-3xl font-normal font-formata leading-10">
+                  Guidance to Discover Your Best
+                </div>
+              </div>
+              <div className="self-stretch p-6 bg-white rounded-2xl shadow-[10px_11px_0px_0px_rgba(208,75,77,0.40)] outline outline-2 outline-offset-[-2px] inline-flex justify-center items-center gap-2.5">
+                <div className="flex-1 justify-start text-custom-biru-SAI-950 text-base font-normal font-formata leading-6">
+                  SAI Bless adalah jenjang akhir dari perjalanan belajar di
+                  Sekolah Alam Indonesia, fase penting di mana remaja dipandu
+                  untuk menemukan jati dirinya dan menyiapkan langkah nyata
+                  menuju masa depan. Kurikulum SAI Bless dibangun dari
+                  pengalaman lebih dari 11 tahun dalam membentuk generasi muda
+                  yang berkarakter mulia, berjiwa kepemimpinan, dan memiliki
+                  wawasan bisnis yang relevan dengan tantangan abad ke-21.
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === "inclusive" && (
+          <>
+            <div className="w-[812px] inline-flex flex-col justify-start items-start gap-2 z-10 ml-48">
+              <div className="self-stretch justify-start text-[#343142] text-8xl font-bold font-triplex leading-[114.84px]">
+                Kurikulum Inclusive
+              </div>
+              <div className="self-stretch justify-start text-custom-hijau-SAI-950 text-3xl font-normal font-formata leading-10">
+                Berdaya dengan yang Dimiliki
+              </div>
+            </div>
+            <Image
+              width={1024}
+              height={1024}
+              alt="inclusive"
+              className="size-[465.90px] origin-top-left rotate-[5.33deg] rounded-2xl border-[12px] object-cover border-white absolute right-0 mr-48"
+              src="/inclusive-header.png"
+            />
+          </>
+        )}
       </PageHeaderCurriculum>
 
       {/* KB TK Content */}
@@ -749,12 +1123,12 @@ export default function Page() {
                   Membangun Tradisi Belajar (SD 3–4)
                 </div>
                 <div className="self-stretch justify-start">
-                  <span className="text-neutral-600 text-base font-normal font-['Formata'] leading-6">
+                  <span className="text-neutral-600 text-base font-normal font-formata leading-6">
                     Di fase ini, anak mulai mengembangkan kebiasaan belajar yang
                     lebih dalam dan terstruktur. Mereka mulai:
                     <br />
                   </span>
-                  <span className="text-neutral-600 text-base font-normal font-['Formata'] leading-6">
+                  <span className="text-neutral-600 text-base font-normal font-formata leading-6">
                     Mampu menyusun rencana sederhana untuk belajar dan bekerja
                     kelompok,
                     <br />
@@ -775,7 +1149,7 @@ export default function Page() {
                     <span className="text-white text-base font-medium font-['Formata-Medium'] leading-5">
                       Journey SD 3:
                     </span>
-                    <span className="text-white text-base font-normal font-['Formata'] leading-6">
+                    <span className="text-white text-base font-normal font-formata leading-6">
                       {" "}
                       petualangan tematik bermalam, mengeksplorasi tema
                       pembelajaran secara nyata
@@ -784,7 +1158,7 @@ export default function Page() {
                     <span className="text-white text-base font-medium font-['Formata-Medium'] leading-5">
                       Discovery SD 4:
                     </span>
-                    <span className="text-white text-base font-normal font-['Formata'] leading-6">
+                    <span className="text-white text-base font-normal font-formata leading-6">
                       {" "}
                       perjalanan eksploratif untuk bertemu langsung dengan
                       sumber pengetahuan (alam, tokoh, komunitas)
@@ -795,7 +1169,7 @@ export default function Page() {
                   <div className="self-stretch justify-start text-white text-lg font-medium font-['Formata-Medium'] leading-6">
                     Strategi Pembelajaran
                   </div>
-                  <div className="self-stretch justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
                     Project-Based Learning lintas mata pelajaran
                     <br />
                     Kolaborasi kelompok kecil
