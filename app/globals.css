@@ -96,9 +96,15 @@ html.lenis::-webkit-scrollbar {
 
     --color-custom-merah-SAI: #d9264c;
     --color-custom-merah-SAI-2: #bb2141;
+    --color-custom-merah-SAI-3: #D9264C;
+    --color-custom-merah-SAI-4: #CD2448;
+    --color-custom-merah-SAI-5: #AE1E3D;
 
     --color-custom-pink-SAI: #ebb3f5;
-    --color-custom-pink-SAI-2: #df85ef;
+    --color-custom-pink-SAI-2: #E87D93;
+    --color-custom-pink-SAI-3: #E56C85;
+    --color-custom-pink-SAI-4: #F5C7D0;
+    --color-custom-pink-SAI-5: #F1B1BE;
 
     --color-custom-biru-SAI-300: #7bc8fe;
     --color-custom-biru-SAI-400: #34acfc;
@@ -106,8 +112,8 @@ html.lenis::-webkit-scrollbar {
     --color-custom-biru-SAI-600: #0072cb;
     --color-custom-biru-SAI-700: #00579d;
     --color-custom-biru-SAI-950: #07294a;
-    
-    --color-custom-hijau-SAI-50: #F2FBEA;
+
+    --color-custom-hijau-SAI-50: #f2fbea;
     --color-custom-hijau-SAI-100: #e0f6d1;
     --color-custom-hijau-SAI-200: #c3eda9;
     --color-custom-hijau-SAI-300: #9de076;
@@ -127,6 +133,8 @@ html.lenis::-webkit-scrollbar {
     --color-custom-jingga-SAI-950: #431007;
 
     --color-custom-purple: #931cd8;
+    --color-custom-purple-2: #c72be3;
+    --color-custom-purple-3: #d358e9;
 }
 
 @theme {
@@ -136,8 +144,15 @@ html.lenis::-webkit-scrollbar {
 
     --color-custom-merah-SAI: #d9264c;
     --color-custom-merah-SAI-2: #bb2141;
+    --color-custom-merah-SAI-3: #D9264C;
+    --color-custom-merah-SAI-4: #CD2448;
+    --color-custom-merah-SAI-5: #AE1E3D;
 
     --color-custom-pink-SAI: #ebb3f5;
+    --color-custom-pink-SAI-2: #E87D93;
+    --color-custom-pink-SAI-3: #E56C85;
+    --color-custom-pink-SAI-4: #F5C7D0;
+    --color-custom-pink-SAI-5: #F1B1BE;
 
     --color-custom-biru-SAI-300: #7bc8fe;
     --color-custom-biru-SAI-400: #34acfc;
@@ -145,8 +160,8 @@ html.lenis::-webkit-scrollbar {
     --color-custom-biru-SAI-600: #0072cb;
     --color-custom-biru-SAI-700: #00579d;
     --color-custom-biru-SAI-950: #07294a;
-    
-    --color-custom-hijau-SAI-50: #F2FBEA;
+
+    --color-custom-hijau-SAI-50: #f2fbea;
     --color-custom-hijau-SAI-100: #e0f6d1;
     --color-custom-hijau-SAI-200: #c3eda9;
     --color-custom-hijau-SAI-300: #9de076;
@@ -166,6 +181,8 @@ html.lenis::-webkit-scrollbar {
     --color-custom-jingga-SAI-950: #431007;
 
     --color-custom-purple: #931cd8;
+    --color-custom-purple-2: #c72be3;
+    --color-custom-purple-3: #d358e9;
 
     --font-formata: "Formata", sans-serif;
 }

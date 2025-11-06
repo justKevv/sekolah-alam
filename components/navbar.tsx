@@ -109,19 +109,25 @@ const navItems: NavItem[] = [
   {
     name: "Collaborations",
     href: "#",
+    title: "Collaboration",
+    description: "Di Sekolah Alam Indonesia, kolaborasi bukan sekadar kerja sama—tapi perjalanan bersama untuk menebar manfaat. Kami membangun ekosistem yang saling menguatkan demi tumbuhnya pendidikan yang bermakna.",
     dropdownItems: [
-      { label: "Partnerships", href: "#" },
-      { label: "Alliances", href: "#" },
-      { label: "Support Us", href: "#" },
+      { label: "Lokus SAI", href: "/collaborations/lokus-sai" },
+      { label: "Sahabat SAI", href: "/collaborations/sahabat-sai" },
+      { label: "Alumni", href: "/collaborations/alumni" },
+      { label: "Unit Usaha", href: "/collaborations/unit-usaha"}
     ],
   },
   {
     name: "Lets Jump",
     href: "#",
+    title: "Lets Jump",
+    description: "Kami percaya bahwa pendidikan tidak bisa berjalan sendiri. Let’s Jump mengajak setiap hati yang peduli—guru, orang tua, relawan, dan siapa pun—untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
     dropdownItems: [
-      { label: "Admissions", href: "#" },
-      { label: "Campus Visit", href: "#" },
-      { label: "Contact", href: "#" },
+      { label: "Guru yang Menginspirasi", href: "/lets-jump/guru-yang-menginspirasi" },
+      { label: "Orang Tua Peduli", href: "#" },
+      { label: "Inklusi Pendidikan", href: "#" },
+      { label: "Relawan", href: "#"},
     ],
   },
 ];
