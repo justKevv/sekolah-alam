@@ -432,8 +432,8 @@ export default function Page() {
                     Jenjang Sekolah Lanjutan Sekolah Alam Indonesia (SL SAI)
                     setara dengan SMP adalah fase transisi penting, di mana
                     anak-anak memasuki masa remaja dengan dinamika fisik, emosi,
-                    sosial, dan spiritual yang semakin kompleks. Kurikulum SMP
-                    SAI dirancang untuk{" "}
+                    sosial, dan spiritual yang semakin kompleks. Kurikulum SAI
+                    SMP dirancang untuk{" "}
                   </span>
                   <span className="text-custom-biru-SAI-950 text-base font-medium font-formata leading-5">
                     mengantarkan anak menuju kedewasaan
@@ -1249,7 +1249,7 @@ export default function Page() {
             <div className="flex-1 pl-6 bg-custom-biru-SAI-500 rounded-2xl flex justify-start items-center gap-10">
               <div className="flex-1 py-10 inline-flex flex-col justify-center items-start gap-6">
                 <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
-                  Filosofi Kurikulum SMP SAI
+                  Filosofi Kurikulum SAI SMP
                 </div>
                 <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
                   Remaja dipandang sebagai pribadi yang sedang mencari jati
@@ -1267,8 +1267,8 @@ export default function Page() {
                 width={1024}
                 height={724}
                 alt="filosofi"
-                className="w-[843px] self-stretch rounded-tr-2xl rounded-br-2xl"
-                src="/filosofi-tk.png"
+                className="w-[843px] h-[456px] object-cover self-stretch rounded-tr-2xl rounded-br-2xl"
+                src="/filosofi-smp.png"
               />
             </div>
           </div>
@@ -1402,19 +1402,57 @@ export default function Page() {
 
       {/* SAI Bless Content */}
       {activeTab === "saibless" && (
-        <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
-          <div className="self-stretch flex flex-col justify-start items-start gap-6">
-            <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-              Kurikulum SAI Bless
-            </div>
-            <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-              Konten untuk kurikulum SAI Bless akan ditampilkan di sini.
-              <br />
-              <br />
-              Ini adalah halaman placeholder untuk konten SAI Bless.
+        <>
+          <div className="self-stretch px-56 py-16 inline-flex justify-start items-start gap-14">
+            <div className="flex-1 pl-6 bg-[#E04D6C] rounded-2xl flex justify-start items-center gap-10">
+              <div className="flex-1 py-10 inline-flex flex-col justify-center items-start gap-6">
+                <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">Filosofi Kurikulum SAI Bless</div>
+                <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">Kami percaya bahwa proses menuju kedewasaan adalah perjalanan dari dependent (bergantung), menuju independent (mandiri), hingga mencapai interdependent (saling bergantung dan memberi manfaat). Karena itu, pembelajaran di SAI Bless menumbuhkan iman, ilmu, dan amal secara seimbang: iman sebagai dasar nilai, ilmu sebagai bekal berpikir, dan amal sebagai kontribusi nyata bagi masyarakat dan lingkungan.</div>
+              </div>
+              <Image
+                width={1024}
+                height={724}
+                alt="filosofi"
+                className="w-[600px] h-[280px] object-cover self-stretch rounded-tr-2xl rounded-br-2xl"
+                src="/filosofi-tk.png"
+              />
             </div>
           </div>
-        </div>
+          
+          <div className="self-stretch px-56 py-16 bg-rose-50 inline-flex justify-start items-start gap-20">
+            <div className="flex-1 self-stretch inline-flex flex-col justify-start items-start gap-6">
+              <div className="self-stretch h-80 bg-black/20 rounded-2xl" />
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Pendekatan Belajar</div>
+              <div className="self-stretch text-justify justify-start text-neutral-600 text-base font-normal font-formata leading-6">Belajar di SAI Bless bukan sekadar aktivitas akademik, tetapi sebuah perjalanan personal untuk menemukan potensi terbaik dan meraih impian. Setiap siswa—disebut coachee—didampingi oleh seorang coach melalui pendekatan individual curriculum dan experience-designed learning. Mereka diajak merancang jalur belajar sesuai cita-cita, baik untuk melanjutkan pendidikan tinggi di universitas terbaik, membangun bisnis, maupun menekuni karya sosial.<br/><br/>Berbagai sarana mendukung perjalanan ini, seperti Personal Branding Canvas, Business Model Canvas, Social Impact Canvas, Discovering Me, MBTI dan Talent Mapping, serta personal assessment tools lainnya yang membantu siswa memahami diri, merancang portofolio, dan menapaki jalur impiannya.</div>
+            </div>
+            <div className="w-96 inline-flex flex-col justify-start items-start gap-6">
+              <div className="self-stretch h-80 bg-black/20 rounded-2xl" />
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Kebijakan Mutu</div>
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Kebijakan mutu SAI Bless berfokus pada pengembangan siswa sebagai individu unik dan berkarakter mulia. Kami menerapkan sistem pembelajaran yang fleksibel dan berbasis pengalaman nyata, dengan pendampingan holistik, asesmen yang transparan, serta keterlibatan komunitas. Dengan cara ini, setiap siswa memiliki kesempatan untuk tumbuh, berkembang, dan mewujudkan mimpinya.</div>
+            </div>
+          </div>
+          
+          <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
+            <div className="self-stretch flex flex-col justify-start items-start gap-6">
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Puncak Perjalanan: I-Journey</div>
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Puncak dari seluruh proses ini adalah Individual Journey (I-Journey)—perjalanan belajar personal yang dirancang sesuai minat, cita-cita, dan tujuan hidup siswa. I-Journey menjadi ruang refleksi sekaligus lompatan, agar setiap anak benar-benar mampu menemukan versi terbaik dirinya (discover your best) sekaligus berani mewujudkan impian besarnya (reach your dream).</div>
+            </div>
+            <div className="self-stretch inline-flex justify-start items-center gap-6">
+              <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
+                <img className="self-stretch h-52 rounded-2xl" src="https://placehold.co/282x207" />
+                <img className="self-stretch h-52 rounded-2xl" src="https://placehold.co/282x207" />
+              </div>
+              <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
+                <div className="self-stretch inline-flex justify-start items-center gap-6">
+                  <img className="w-72 h-32 rounded-2xl" src="https://placehold.co/282x133" />
+                  <img className="w-44 h-32 rounded-2xl" src="https://placehold.co/180x133" />
+                </div>
+                <img className="self-stretch h-72 rounded-2xl" src="https://placehold.co/486x281" />
+              </div>
+              <img className="size-96 rounded-2xl" src="https://placehold.co/384x438" />
+            </div>
+          </div>
+        </>
       )}
 
       {/* Inclusive Special Treatment Content */}
