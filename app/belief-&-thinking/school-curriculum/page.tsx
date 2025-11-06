@@ -1119,7 +1119,7 @@ export default function Page() {
           {/*<div className="self-stretch px-28 py-10 inline-flex justify-start items-start gap-14">
             <div className="w-[690px] p-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-8">
               <div className="self-stretch flex flex-col justify-start items-start gap-6">
-                <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-['Formata-Medium'] leading-7">
+                <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">
                   Membangun Tradisi Belajar (SD 3–4)
                 </div>
                 <div className="self-stretch justify-start">
@@ -1142,11 +1142,11 @@ export default function Page() {
               </div>
               <div className="self-stretch p-4 bg-Primary-Hijau-SAI-Hijau-SAI-500 rounded-lg flex flex-col justify-start items-start gap-4">
                 <div className="w-[588px] flex flex-col justify-start items-start gap-4">
-                  <div className="self-stretch justify-start text-white text-lg font-medium font-['Formata-Medium'] leading-6">
+                  <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
                     Program Unggulan
                   </div>
                   <div className="self-stretch justify-start">
-                    <span className="text-white text-base font-medium font-['Formata-Medium'] leading-5">
+                    <span className="text-white text-base font-medium font-formata leading-5">
                       Journey SD 3:
                     </span>
                     <span className="text-white text-base font-normal font-formata leading-6">
@@ -1155,7 +1155,7 @@ export default function Page() {
                       pembelajaran secara nyata
                       <br />
                     </span>
-                    <span className="text-white text-base font-medium font-['Formata-Medium'] leading-5">
+                    <span className="text-white text-base font-medium font-formata leading-5">
                       Discovery SD 4:
                     </span>
                     <span className="text-white text-base font-normal font-formata leading-6">
@@ -1166,7 +1166,7 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="w-[588px] flex flex-col justify-start items-start gap-4">
-                  <div className="self-stretch justify-start text-white text-lg font-medium font-['Formata-Medium'] leading-6">
+                  <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
                     Strategi Pembelajaran
                   </div>
                   <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
@@ -1184,7 +1184,7 @@ export default function Page() {
               src="https://placehold.co/454x543"
             />
             <div className="size-10 bg-Primary-Hijau-SAI-Hijau-SAI-300 rounded-full" />
-            <div className="justify-start text-Primary-Hijau-SAI-Hijau-SAI-900 text-2xl font-medium font-['Formata-Medium'] leading-7">
+            <div className="justify-start text-Primary-Hijau-SAI-Hijau-SAI-900 text-2xl font-medium font-formata leading-7">
               2
             </div>
           </div>*/}
@@ -1244,19 +1244,160 @@ export default function Page() {
 
       {/* Sekolah Lanjutan Content */}
       {activeTab === "secondary" && (
-        <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
-          <div className="self-stretch flex flex-col justify-start items-start gap-6">
-            <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-              Kurikulum Sekolah Lanjutan
-            </div>
-            <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-              Konten untuk kurikulum Sekolah Lanjutan akan ditampilkan di sini.
-              <br />
-              <br />
-              Ini adalah halaman placeholder untuk konten Sekolah Lanjutan SAI.
+        <>
+          <div className="self-stretch px-56 py-16 inline-flex justify-start items-start gap-14">
+            <div className="flex-1 pl-6 bg-custom-biru-SAI-500 rounded-2xl flex justify-start items-center gap-10">
+              <div className="flex-1 py-10 inline-flex flex-col justify-center items-start gap-6">
+                <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
+                  Filosofi Kurikulum SMP SAI
+                </div>
+                <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
+                  Remaja dipandang sebagai pribadi yang sedang mencari jati
+                  diri, sehingga pendidikan diarahkan untuk memberi ruang
+                  eksplorasi, refleksi, dan kontribusi nyata.
+                  <br />
+                  Belajar tidak sekadar menguasai pengetahuan, melainkan melatih
+                  kemandirian, kepemimpinan, dan tanggung jawab sosial.
+                  <br />
+                  Guru berperan sebagai mentor dan sahabat belajar yang
+                  mendampingi proses pencarian arah hidup anak.
+                </div>
+              </div>
+              <Image
+                width={1024}
+                height={724}
+                alt="filosofi"
+                className="w-[843px] self-stretch rounded-tr-2xl rounded-br-2xl"
+                src="/filosofi-tk.png"
+              />
             </div>
           </div>
-        </div>
+
+          <div className="self-stretch px-28 py-16 bg-custom-biru-SAI-50 flex justify-center items-center">
+            <div className="max-w-[1440px] w-full inline-flex flex-col justify-start items-start gap-10">
+              <div className="w-[690px] justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                Struktur Perkembangan Pembelajaran SL
+              </div>
+              <div className="self-stretch inline-flex justify-start items-center gap-20">
+                <div className="w-[573px] h-96 bg-black/20 rounded-2xl" />
+                <div className="flex-1 self-stretch inline-flex flex-col justify-between items-start">
+                  <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                    <Image
+                      width={500}
+                      height={500}
+                      alt="hand"
+                      className="w-24 h-28"
+                      src="/sl-hand.png"
+                    />
+                    <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                      <div className="self-stretch flex flex-col justify-start items-start gap-4">
+                        <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">
+                          Manage One Self
+                        </div>
+                        <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                          Anak dilatih membangun mimpi, mengenal potensi,
+                          mengelola emosi, dan membangun kemandirian.
+                        </div>
+                      </div>
+                      <div className="size- p-2 bg-white rounded-sm shadow-[0px_2px_2px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-neutral-200 inline-flex justify-start items-start gap-4">
+                        <div className="justify-start text-neutral-600 text-lg font-normal font-formata leading-7">
+                          {" "}
+                          👉 Signature Project:
+                        </div>
+                        <div className="w-44 self-stretch justify-center text-neutral-600 text-lg font-medium font-formata leading-6">
+                          Young Explorer (YE)
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="size- inline-flex justify-start items-center gap-4">
+                    <div data-svg-wrapper>
+                      <svg
+                        width="28"
+                        height="28"
+                        viewBox="0 0 28 28"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="14"
+                          cy="14"
+                          r="14"
+                          fill="var(--Primary-Biru-SAI-Biru-SAI-500, #0A92ED)"
+                        />
+                      </svg>
+                    </div>
+                    <div data-svg-wrapper>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle cx="7" cy="7" r="7" fill="#A8A8A8" />
+                      </svg>
+                    </div>
+                    <div data-svg-wrapper>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 14 14"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle cx="7" cy="7" r="7" fill="#A8A8A8" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="self-stretch px-28 py-16 flex justify-center items-center">
+            <div className="max-w-[1440px] w-full inline-flex flex-col justify-center items-center gap-10">
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                Melalui perjalanan ini, anak tidak hanya tumbuh cerdas secara
+                akademik, tetapi juga matang dalam karakter, tangguh menghadapi
+                tantangan, dan siap menapaki fase berikutnya sebagai generasi
+                pemimpin berkarakter mulia.
+              </div>
+              <div className="self-stretch inline-flex justify-center items-center gap-6">
+                <img
+                  className="size-96 rounded-2xl"
+                  src="https://placehold.co/384x438"
+                />
+                <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
+                  <img
+                    className="self-stretch h-72 rounded-2xl"
+                    src="https://placehold.co/486x281"
+                  />
+                  <div className="self-stretch inline-flex justify-start items-center gap-6">
+                    <img
+                      className="w-72 h-32 rounded-2xl"
+                      src="https://placehold.co/282x133"
+                    />
+                    <img
+                      className="w-44 h-32 rounded-2xl"
+                      src="https://placehold.co/180x133"
+                    />
+                  </div>
+                </div>
+                <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
+                  <img
+                    className="self-stretch h-52 rounded-2xl"
+                    src="https://placehold.co/282x207"
+                  />
+                  <img
+                    className="self-stretch h-52 rounded-2xl"
+                    src="https://placehold.co/282x207"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </>
       )}
 
       {/* SAI Bless Content */}
