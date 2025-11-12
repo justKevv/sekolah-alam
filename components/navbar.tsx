@@ -67,7 +67,7 @@ const navItems: NavItem[] = [
       "Sekolah bukan sekadar ruang kelas, tapi tempat anak belajar menjalani hidup. Di sini mereka menemukan kemandirian, karakter, dan kreativitas melalui pengalaman nyata yang penuh makna.",
     dropdownItems: [
       { label: "PSB", href: "#" },
-      { label: "Sekolah", href: "#" },
+      { label: "Sekolah", href: "/school-of-life/sekolah" },
     ],
   },
   {

@@ -60,7 +60,7 @@ export default function Third() {
           <CustomButton
             text="Selengkapnya"
             color="var(--color-custom-biru-SAI-500)"
-            href="/"
+            href="/belief-&-thinking/school-curriculum"
           />
         </div>
 
