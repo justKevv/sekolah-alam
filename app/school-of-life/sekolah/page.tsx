@@ -72,7 +72,7 @@ export default function Page() {
                 </defs>
               </svg>
             </div>
-            <div className="text-neutral-700 text-sm sm:text-base font-normal font-['Formata'] leading-6">
+            <div className="text-neutral-700 text-sm sm:text-base font-normal font-formata leading-6">
               24 Januari 2026, 13:02
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function Page() {
           <div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
             In-Situ
           </div>
-          <div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-['Formata'] leading-7">
+          <div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
             Pendekatan in-situ berarti setiap Sekolah Alam berkembang sesuai
             dengan konteks dan kebutuhan lingkungannya. Kami percaya, setiap
             daerah memiliki karakter unik yang menjadi sumber belajar — dari
@@ -95,7 +95,7 @@ export default function Page() {
           <div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
             Otonomi
           </div>
-          <div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-['Formata'] leading-7">
+          <div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
             Setiap unit Sekolah Alam memiliki kewenangan untuk mengembangkan
             kurikulum, program, dan budaya belajar sesuai nilai dasar Sekolah
             Alam Indonesia. Kemandirian ini memungkinkan setiap unit tumbuh
@@ -106,7 +106,7 @@ export default function Page() {
           <div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
             Otoritas Tertinggi: Dewan Sekolah
           </div>
-          <div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-['Formata'] leading-7">
+          <div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
             Kebijakan dan arah pengembangan Sekolah Alam Indonesia berada di
             bawah Dewan Sekolah, sebuah lembaga kolektif yang memastikan seluruh
             unit berjalan selaras dengan filosofi, visi, dan prinsip pendidikan
@@ -1329,22 +1329,18 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jl. Pembangunan No. 51 Cipedak - Jagakarsa - Jakarta Selatan
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI SL
-                    <br />
-                    SAI Bless
-                    <br />
-                    SAI IST
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI SL</li>
+                    <li>SAI Bless</li>
+                    <li>SAI IST</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1359,19 +1355,17 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jl. Cikaret, Kel. Harapan Jaya, Kec. Cibinong, Kab. Bogor,
                     Jawa Barat
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI IST
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI IST</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1386,7 +1380,7 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jl.Raden saleh No.78x. RT 01/09. Kec. Sukmajaya Kel.
                     Sukmajaya Kode pos 16412
                     <br />
@@ -1394,13 +1388,11 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI IST
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI IST</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1415,19 +1407,17 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jl. Meruyung Raya No.72, Rangkapan Jaya Baru, Kec. Pancoran
                     Mas, Kota Depok, Jawa Barat 16434
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI IST
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI IST</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1442,19 +1432,17 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jl. Suryakencana rt 18 rw 03 desa nagrak kec. Cisaat kab.
                     Sukabumi
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI SL
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI SL</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1469,19 +1457,17 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jl. Sukabangun 2 Lorong Masjid Kelurahan Sukajaya Kecamatan
                     Sukarami Kota Palembang{" "}
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI IST
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI IST</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1496,19 +1482,17 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jl. Timur Indah 5 RT 35 RW 02 Kel Sidomulyo kecamatan Gading
                     Cempaka kota Bengkulu{" "}
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI IST
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI IST</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1523,19 +1507,17 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Jalan Teuku Umar No.23, Kampus Rintis, Jalan Matoa No.23,
                     Kampus Tenayan, Sekolah Alam Indonesia Pekanbaru.
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    SAI SL
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>SAI SL</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1550,18 +1532,16 @@ export default function Page() {
                   </div>
                 </div>
                 <div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-normal font-['Formata'] leading-6">
+                  <div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
                     Kp. Ojar Desa Cilangkap Kec. Kalanganyar Kab. Lebak Banten
                   </div>
                 </div>
                 <div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-                  <div className="flex-1 justify-start text-white text-base font-medium font-formata leading-5">
-                    SAI KBTK
-                    <br />
-                    SAI SD
-                    <br />
-                    Kelas Jauh KBTK
-                  </div>
+                  <ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+                    <li>SAI KBTK</li>
+                    <li>SAI SD</li>
+                    <li>Kelas Jauh KBTK</li>
+                  </ul>
                 </div>
               </div>
             </div>
