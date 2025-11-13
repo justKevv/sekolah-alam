@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { JSX, useEffect, useRef, useState } from "react";
 
 type DropdownSubItem = {
   label: string;
@@ -67,14 +67,29 @@ const navItems: NavItem[] = [
       "Sekolah bukan sekadar ruang kelas, tapi tempat anak belajar menjalani hidup. Di sini mereka menemukan kemandirian, karakter, dan kreativitas melalui pengalaman nyata yang penuh makna.",
     dropdownItems: [
       { label: "PSB", href: "/school-of-life/psb" },
-      { label: "Sekolah", href: "/school-of-life/sekolah" },
+      {
+        label: "Sekolah",
+        href: "/school-of-life/sekolah",
+        subItems: [
+          { label: "SAI Cipedak" },
+          { label: "SAI Cibinong" },
+          { label: "SAI Studio Alam" },
+          { label: "SAI Meruyung" },
+          { label: "SAI Sukabumi" },
+          { label: "SAI Palembang" },
+          { label: "SAI Bengkulu" },
+          { label: "SAI Pekanbaru" },
+          { label: "SAI Edusport Rangkasbitung" },
+        ],
+      },
     ],
   },
   {
     name: "Impactful Action",
     href: "#",
     title: "Impactful Action",
-    description: "Wadah bagi berbagai program, kegiatan, dan karya nyata Sekolah Alam Indonesia dalam menciptakan perubahan positif. Melalui aksi nyata di bidang pendidikan, lingkungan, dan kemanusiaan, kami menumbuhkan generasi yang peduli, bertanggung jawab, dan berdampak bagi sesama serta alam.",
+    description:
+      "Wadah bagi berbagai program, kegiatan, dan karya nyata Sekolah Alam Indonesia dalam menciptakan perubahan positif. Melalui aksi nyata di bidang pendidikan, lingkungan, dan kemanusiaan, kami menumbuhkan generasi yang peduli, bertanggung jawab, dan berdampak bagi sesama serta alam.",
     dropdownItems: [
       { label: "Program", href: "/impactful-actions/program" },
       { label: "Kegiatan", href: "/impactful-actions/kegiatan" },
@@ -110,27 +125,95 @@ const navItems: NavItem[] = [
     name: "Collaborations",
     href: "#",
     title: "Collaboration",
-    description: "Di Sekolah Alam Indonesia, kolaborasi bukan sekadar kerja sama—tapi perjalanan bersama untuk menebar manfaat. Kami membangun ekosistem yang saling menguatkan demi tumbuhnya pendidikan yang bermakna.",
+    description:
+      "Di Sekolah Alam Indonesia, kolaborasi bukan sekadar kerja sama—tapi perjalanan bersama untuk menebar manfaat. Kami membangun ekosistem yang saling menguatkan demi tumbuhnya pendidikan yang bermakna.",
     dropdownItems: [
       { label: "Lokus SAI", href: "/collaborations/lokus-sai" },
       { label: "Sahabat SAI", href: "/collaborations/sahabat-sai" },
       { label: "Alumni", href: "/collaborations/alumni" },
-      { label: "Unit Usaha", href: "/collaborations/unit-usaha"}
+      { label: "Unit Usaha", href: "/collaborations/unit-usaha" },
     ],
   },
   {
     name: "Lets Jump",
     href: "#",
     title: "Lets Jump",
-    description: "Kami percaya bahwa pendidikan tidak bisa berjalan sendiri. Let’s Jump mengajak setiap hati yang peduli—guru, orang tua, relawan, dan siapa pun—untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
+    description:
+      "Kami percaya bahwa pendidikan tidak bisa berjalan sendiri. Let's Jump mengajak setiap hati yang peduli—guru, orang tua, relawan, dan siapa pun—untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
     dropdownItems: [
-      { label: "Guru yang Menginspirasi", href: "/lets-jump/guru-yang-menginspirasi" },
+      {
+        label: "Guru yang Menginspirasi",
+        href: "/lets-jump/guru-yang-menginspirasi",
+      },
       { label: "Orang Tua Peduli", href: "#" },
       { label: "Inklusi Pendidikan", href: "#" },
-      { label: "Relawan", href: "#"},
+      { label: "Relawan", href: "#" },
     ],
   },
 ];
+
+// Utility function to split subitems into columns
+function splitIntoColumns(
+  items: DropdownSubItem[],
+  itemsPerColumn: number = 5,
+): DropdownSubItem[][] {
+  if (items.length <= itemsPerColumn) {
+    return [items];
+  }
+
+  const columns: DropdownSubItem[][] = [];
+  const numColumns = Math.ceil(items.length / itemsPerColumn);
+
+  for (let i = 0; i < numColumns; i++) {
+    const start = i * itemsPerColumn;
+    const end = start + itemsPerColumn;
+    columns.push(items.slice(start, end));
+  }
+
+  return columns;
+}
+
+// Component to render subitems with responsive multi-column layout
+function SubItemsRenderer({
+  subItems,
+}: {
+  subItems: DropdownSubItem[];
+}): JSX.Element {
+  const columns = splitIntoColumns(subItems, 5);
+  const isMultiColumn = columns.length > 1;
+
+  if (!isMultiColumn) {
+    // Single column layout for ≤5 items
+    return (
+      <ul className="flex flex-col gap-2">
+        {subItems.map((subItem) => (
+          <li key={subItem.label} className="flex items-start">
+            <div className="text-sm text-custom-gray-2 font-normal font-formata whitespace-nowrap">
+              {subItem.label}
+            </div>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  // Multi-column layout for >5 items
+  return (
+    <div className="grid gap-8 auto-cols-max grid-flow-col">
+      {columns.map((column, columnIndex) => (
+        <ul key={columnIndex} className="flex flex-col gap-2">
+          {column.map((subItem) => (
+            <li key={subItem.label} className="flex items-start">
+              <div className="text-sm text-custom-gray-2 font-normal font-formata whitespace-nowrap">
+                {subItem.label}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [lang, setLang] = useState("ID");
@@ -255,7 +338,7 @@ export default function Navbar() {
                   />
                   <div className="flex justify-start w-full px-8 gap-16 max-w-7xl mx-auto">
                     {item.title && (
-                      <div className="w-80 inline-flex flex-col justify-center items-start gap-4">
+                      <div className="w-80 inline-flex flex-col justify-center items-start gap-4 flex-shrink-0">
                         <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-['Formata'] leading-10">
                           {item.title}
                         </div>
@@ -266,11 +349,11 @@ export default function Navbar() {
                         )}
                       </div>
                     )}
-                    <div className="flex flex-row flex-wrap gap-6 items-start px-4">
+                    <div className="flex flex-row gap-6 items-start px-4 flex-wrap lg:flex-nowrap">
                       {item.dropdownItems.map((dropdownItem) => (
                         <div
                           key={dropdownItem.label}
-                          className="flex flex-col gap-2"
+                          className="flex flex-col gap-2 flex-shrink-0"
                         >
                           <Link
                             href={dropdownItem.href}
@@ -280,18 +363,9 @@ export default function Navbar() {
                             <span className="ml-1">→</span>
                           </Link>
                           {dropdownItem.subItems && (
-                            <ul className="flex flex-col gap-2">
-                              {dropdownItem.subItems.map((subItem) => (
-                                <li
-                                  key={subItem.label}
-                                  className="flex items-start"
-                                >
-                                  <div className="text-sm text-custom-gray-2 font-normal font-formata">
-                                    {subItem.label}
-                                  </div>
-                                </li>
-                              ))}
-                            </ul>
+                            <SubItemsRenderer
+                              subItems={dropdownItem.subItems}
+                            />
                           )}
                         </div>
                       ))}
