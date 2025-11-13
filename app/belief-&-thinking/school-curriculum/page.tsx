@@ -996,18 +996,18 @@ export default function Page() {
             <div className="self-stretch inline-flex justify-center items-center gap-6">
               <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
                 <Image
-                  width={1024}
-                  height={1024}
+                  width={3000}
+                  height={4000}
                   alt="tkbawah1"
                   className="w-full h-52 object-cover rounded-2xl"
-                  src="/tkbawah1.png"
+                  src="/kurikulum/bottom-saitk-1.jpg"
                 />
                 <Image
-                  width={1024}
-                  height={1024}
+                  width={4096}
+                  height={2731}
                   alt="tkbawah2"
                   className="w-full object-cover h-52 rounded-2xl"
-                  src="/tkbawah2.png"
+                  src="/kurikulum/bottom-saitk-2.jpg"
                 />
               </div>
               <Image
@@ -1015,7 +1015,7 @@ export default function Page() {
                 height={1024}
                 alt="tkbawah3"
                 className="w-96 h-[28rem] object-cover rounded-2xl"
-                src="/tkbawah3.png"
+                src="/kurikulum/bottom-saitk-3.jpg"
               />
               <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
                 <Image
@@ -1023,7 +1023,7 @@ export default function Page() {
                   height={1024}
                   alt="tkbawah4"
                   className="w-full object-cover h-72 rounded-2xl"
-                  src="/tkbawah4.png"
+                  src="/kurikulum/bottom-saitk-4.jpg"
                 />
                 <div className="self-stretch inline-flex justify-start items-center gap-6">
                   <Image
@@ -1031,14 +1031,14 @@ export default function Page() {
                     height={1024}
                     alt="tkbawah5"
                     className="w-72 h-32 object-cover rounded-2xl"
-                    src="/tkbawah5.png"
+                    src="/kurikulum/bottom-saitk-4.jpg"
                   />
                   <Image
                     width={1024}
                     height={1024}
                     alt="tkbawah6"
-                    className="w-44 h-32 object-cover rounded-2xl"
-                    src="/tkbawah6.png"
+                    className="w-44 h-32 object-cover object-bottom rounded-2xl"
+                    src="/kurikulum/bottom-saitk-5.jpg"
                   />
                 </div>
               </div>
