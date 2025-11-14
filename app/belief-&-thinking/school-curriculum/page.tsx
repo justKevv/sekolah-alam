@@ -361,14 +361,14 @@ export default function Page() {
                 height={1024}
                 alt="Header 1"
                 className="w-80 h-96 object-cover left-[334.14px] top-0 absolute origin-top-left rotate-[9.88deg] rounded-2xl border-[12px] border-white"
-                src="/sd-header1.png"
+                src="/kurikulum/header-saisd-2.jpg"
               />
               <Image
                 width={1024}
                 height={1024}
                 alt="Header 2"
                 className="w-80 h-96 left-0 object-cover top-[162px] absolute origin-top-left rotate-[-14.59deg] rounded-2xl border-[12px] border-white"
-                src="/sd-header.png"
+                src="/kurikulum/header-saisd-1.png"
               />
               <div
                 data-svg-wrapper
@@ -1066,7 +1066,7 @@ export default function Page() {
           </div>
 
           <div className="self-stretch px-28 py-10 flex flex-col items-center gap-14 relative">
-            <div className="absolute left-[42%] rotate-9 transform -translate-x-1/2 top-6 size-10 bg-custom-hijau-SAI-300 rounded-full flex items-center justify-center">
+            <div className="absolute left-[44%] rotate-9 transform -translate-x-1/2 top-6 size-10 bg-custom-hijau-SAI-300 rounded-full flex items-center justify-center">
               <div className="text-custom-hijau-SAI-900 text-2xl font-medium font-formata leading-7">
                 1
               </div>
@@ -1076,8 +1076,8 @@ export default function Page() {
                 width={1024}
                 height={1024}
                 alt="3902873"
-                className="w-[637px] h-[478px] object-cover rounded-2xl"
-                src="/sd-second.png"
+                className="w-[637px] h-[478px] object-cover object-[center_75%] rounded-2xl"
+                src="/kurikulum/body-saisd-1.jpg"
               />
 
               <div className="flex-1 p-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-8">
@@ -1092,30 +1092,23 @@ export default function Page() {
                       relevan dengan kehidupan sehari-hari. Anak dibantu untuk:
                       <br />
                     </span>
-                    <span className="text-neutral-600 text-base font-normal font-formata leading-6">
-                      Mengenal rutinitas belajar dan cara berinteraksi di
-                      lingkungan sosial,
-                      <br />
-                      Membangun rasa ingin tahu dan kegembiraan dalam
-                      mengeksplorasi hal baru,
-                      <br />
-                      Memahami hubungan antara pengalaman dan makna.
-                    </span>
+                    <ul className="text-neutral-600 text-base font-normal font-formata leading-6 list-disc pl-5">
+                      <li>Mengenal rutinitas belajar dan cara berinteraksi di lingkungan sosial</li>
+                      <li>Membangun rasa ingin tahu dan kegembiraan dalam mengeksplorasi hal baru</li>
+                      <li>Memahami hubungan antara pengalaman dan makna</li>
+                    </ul>
                   </div>
                 </div>
                 <div className="self-stretch p-4 bg-custom-hijau-SAI-500 rounded-lg flex flex-col justify-start items-start gap-4">
                   <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
                     Metode Utama
                   </div>
-                  <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
-                    Pembelajaran tematik integratif
-                    <br />
-                    Outing dan observasi
-                    <br />
-                    Proyek-proyek sederhana
-                    <br />
-                    Permainan edukatif yang membangun logika, emosi, dan sosial
-                  </div>
+                  <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
+                    <li>Pembelajaran tematik integratif</li>
+                    <li>Outing dan observasi</li>
+                    <li>Proyek-proyek sederhana</li>
+                    <li>Permainan edukatif yang membangun logika, emosi, dan sosial</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1241,7 +1234,8 @@ export default function Page() {
               width={684}
               height={415}
               alt="keluarga"
-              src={"/Group 140.png"}
+              src={"/kurikulum/body-saisd-3.png"}
+              className="w-[566px] h-80 rounded-3xl"
             />
           </div>
         </>
@@ -1256,24 +1250,22 @@ export default function Page() {
                 <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
                   Filosofi Kurikulum SAI SMP
                 </div>
-                <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
-                  Remaja dipandang sebagai pribadi yang sedang mencari jati
+                <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
+                  <li>Remaja dipandang sebagai pribadi yang sedang mencari jati
                   diri, sehingga pendidikan diarahkan untuk memberi ruang
-                  eksplorasi, refleksi, dan kontribusi nyata.
-                  <br />
-                  Belajar tidak sekadar menguasai pengetahuan, melainkan melatih
-                  kemandirian, kepemimpinan, dan tanggung jawab sosial.
-                  <br />
-                  Guru berperan sebagai mentor dan sahabat belajar yang
-                  mendampingi proses pencarian arah hidup anak.
-                </div>
+                  eksplorasi, refleksi, dan kontribusi nyata.</li>
+                  <li>Belajar tidak sekadar menguasai pengetahuan, melainkan melatih
+                  kemandirian, kepemimpinan, dan tanggung jawab sosial.</li>
+                  <li>Guru berperan sebagai mentor dan sahabat belajar yang
+                  mendampingi proses pencarian arah hidup anak.</li>
+                </ul>
               </div>
               <Image
                 width={1024}
                 height={724}
                 alt="filosofi"
-                className="w-[843px] h-[456px] object-cover self-stretch rounded-tr-2xl rounded-br-2xl"
-                src="/filosofi-smp.png"
+                className="w-[843px] h-[456px] object-cover object-left self-stretch rounded-tr-2xl rounded-br-2xl"
+                src="/kurikulum/body-saismp-1.jpg"
               />
             </div>
           </div>
