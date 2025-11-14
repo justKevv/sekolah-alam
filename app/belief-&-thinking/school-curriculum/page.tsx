@@ -95,8 +95,8 @@ export default function Page() {
                 height={96}
                 alt="ki"
                 unoptimized
-                className="w-80 h-auto left-[365.14px] top-[5px] absolute origin-top-left rotate-[9.88deg] rounded-2xl border-[12px] border-white"
-                src="/kbtk-header2.png"
+                className="size-96 left-[365.14px] object-cover top-[5px] absolute origin-top-left rotate-[9.88deg] rounded-2xl border-[12px] border-white"
+                src="/kurikulum/header-saitk-2.jpg"
               />
               <div className="size-64 left-[159px] top-0 absolute bg-custom-jingga-SAI-100 rounded-full" />
               <Image
@@ -105,7 +105,6 @@ export default function Page() {
                 alt="8f=dfkjsh"
                 unoptimized
                 className="w-86 h-auto left-0 top-[231px] absolute origin-top-left rotate-[-14.59deg] rounded-2xl border-[12px] border-white"
-                src="/kbtk-header1.png"
               />
               <div
                 data-svg-wrapper
@@ -813,18 +812,23 @@ export default function Page() {
                     <br />
                     <br />
                   </span>
-                  <span className="text-white text-base font-normal font-formata leading-6">
-                    Anak adalah individu unik yang belajar melalui interaksi
-                    langsung dengan lingkungan.
-                    <br />
-                    Bermain adalah cara alami anak untuk memahami dunia.
-                    <br />
-                    Guru berperan sebagai pengamat aktif dan fasilitator
-                    pembelajaran, bukan pengisi pengetahuan semata.
-                    <br />
-                    Lingkungan belajar didesain sebagai ruang yang kaya
-                    stimulasi dan mendorong eksplorasi bebas namun terarah.
-                  </span>
+                  <ul className="text-white text-base font-normal font-formata leading-6 list-disc pl-6 space-y-2">
+                    <li>
+                      Anak adalah individu unik yang belajar melalui interaksi
+                      langsung dengan lingkungan.
+                    </li>
+                    <li>
+                      Bermain adalah cara alami anak untuk memahami dunia.
+                    </li>
+                    <li>
+                      Guru berperan sebagai pengamat aktif dan fasilitator
+                      pembelajaran, bukan pengisi pengetahuan semata.
+                    </li>
+                    <li>
+                      Lingkungan belajar didesain sebagai ruang yang kaya
+                      stimulasi dan mendorong eksplorasi bebas namun terarah.
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1023,7 +1027,7 @@ export default function Page() {
                   height={1024}
                   alt="tkbawah4"
                   className="w-full object-cover h-72 rounded-2xl"
-                  src="/kurikulum/bottom-saitk-4.jpg"
+                  src="/kurikulum/bottom-saitk-6.jpg"
                 />
                 <div className="self-stretch inline-flex justify-start items-center gap-6">
                   <Image
