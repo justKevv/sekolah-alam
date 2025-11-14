@@ -78,7 +78,7 @@ export default function SlCarousel() {
                 {slide.description}
               </div>
             </div>
-            <div className="size- p-2 bg-white rounded-sm shadow-[0px_2px_2px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-neutral-200 inline-flex justify-start items-start gap-4">
+            <div className="size- p-2 bg-white rounded-sm shadow-[0px_2px_2px_0px_rgba(0,0,0,0.25)] outline-1 outline-offset-[-1px] outline-neutral-200 inline-flex justify-start items-start gap-4">
               <div className="justify-start text-neutral-600 text-lg font-normal font-formata leading-7">
                 {" "}
                 👉 Signature Project:

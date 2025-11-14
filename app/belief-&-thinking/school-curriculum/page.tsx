@@ -755,7 +755,7 @@ export default function Page() {
                   Guidance to Discover Your Best
                 </div>
               </div>
-              <div className="self-stretch p-6 bg-white rounded-2xl shadow-[10px_11px_0px_0px_rgba(208,75,77,0.40)] outline outline-2 outline-offset-[-2px] inline-flex justify-center items-center gap-2.5">
+              <div className="self-stretch p-6 bg-white rounded-2xl shadow-[10px_11px_0px_0px_rgba(208,75,77,0.40)] outline-2 outline-offset-[-2px] inline-flex justify-center items-center gap-2.5">
                 <div className="flex-1 justify-start text-custom-biru-SAI-950 text-base font-normal font-formata leading-6">
                   SAI Bless adalah jenjang akhir dari perjalanan belajar di
                   Sekolah Alam Indonesia, fase penting di mana remaja dipandu
@@ -766,6 +766,29 @@ export default function Page() {
                   wawasan bisnis yang relevan dengan tantangan abad ke-21.
                 </div>
               </div>
+            </div>
+            <div className="w-[537.45px] h-[579.93px] absolute right-0 mr-48">
+              <Image
+                width={1024}
+                height={1024}
+                alt="header1"
+                className="w-80 h-96 left-[20.50px] top-[32.08px] absolute origin-top-left rotate-[-5.94deg] rounded-2xl border-[12px] object-cover border-white"
+                src="/kurikulum/header-saibless-1.jpg"
+              />
+              <Image
+                width={1024}
+                height={1024}
+                alt="header2"
+                className="w-72 h-96 left-[252.22px] top-[182.99px] absolute origin-top-left rotate-[9.28deg] rounded-2xl border-[12px] object-cover border-white"
+                src="/kurikulum/header-saismp-2.jpg"
+              />
+              <Image
+                width={205}
+                height={205}
+                src="/kurikulum/sai-bless-decoration.svg"
+                alt="SAI BLESS decoration"
+                className="w-[205px] h-[205px] left-0 top-[305.99px] absolute"
+              />
             </div>
           </>
         )}
@@ -1618,6 +1641,7 @@ export default function Page() {
                 src="https://placehold.co/384x438"
               />
             </div>
+            +
           </div>
         </>
       )}
@@ -1702,7 +1726,13 @@ export default function Page() {
           </div>
 
           <div className="self-stretch h-[597px] pr-28 inline-flex justify-start items-center gap-14 overflow-hidden">
-            <img className="w-[45vw] block object-cover" src="/ist-body.png" />
+            <Image
+              width={1024}
+              height={1024}
+              alt="ist-body"
+              className="w-[45vw] block object-cover"
+              src="/ist-body.png"
+            />
             <div className="flex-1 py-10 inline-flex flex-col justify-start items-start gap-8">
               <div className="self-stretch flex flex-col justify-start items-start gap-6">
                 <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
