@@ -105,6 +105,7 @@ export default function Page() {
                 alt="8f=dfkjsh"
                 unoptimized
                 className="w-86 h-auto left-0 top-[231px] absolute origin-top-left rotate-[-14.59deg] rounded-2xl border-[12px] border-white"
+                src="/kurikulum/header-saitk-1.jpg"
               />
               <div
                 data-svg-wrapper
