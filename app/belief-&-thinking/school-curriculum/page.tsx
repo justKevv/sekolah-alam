@@ -1055,7 +1055,7 @@ export default function Page() {
       {/* Sekolah Dasar Content */}
       {activeTab === "elementary" && (
         <>
-          <div className="self-stretch px-28 py-16 inline-flex flex-col justify-start items-start gap-6">
+          <div className="self-stretch px-56 py-16 inline-flex flex-col justify-start items-start gap-6">
             <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
               Struktur Perkembangan Pembelajaran SAI SD
             </div>
@@ -1065,7 +1065,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div className="self-stretch px-28 py-10 flex flex-col items-center gap-14 relative">
+          <div className="self-stretch px-56 py-10 flex flex-col items-center gap-14 relative">
             <div className="absolute left-[44%] rotate-9 transform -translate-x-1/2 top-6 size-10 bg-custom-hijau-SAI-300 rounded-full flex items-center justify-center">
               <div className="text-custom-hijau-SAI-900 text-2xl font-medium font-formata leading-7">
                 1
@@ -1093,8 +1093,14 @@ export default function Page() {
                       <br />
                     </span>
                     <ul className="text-neutral-600 text-base font-normal font-formata leading-6 list-disc pl-5">
-                      <li>Mengenal rutinitas belajar dan cara berinteraksi di lingkungan sosial</li>
-                      <li>Membangun rasa ingin tahu dan kegembiraan dalam mengeksplorasi hal baru</li>
+                      <li>
+                        Mengenal rutinitas belajar dan cara berinteraksi di
+                        lingkungan sosial
+                      </li>
+                      <li>
+                        Membangun rasa ingin tahu dan kegembiraan dalam
+                        mengeksplorasi hal baru
+                      </li>
                       <li>Memahami hubungan antara pengalaman dan makna</li>
                     </ul>
                   </div>
@@ -1107,85 +1113,150 @@ export default function Page() {
                     <li>Pembelajaran tematik integratif</li>
                     <li>Outing dan observasi</li>
                     <li>Proyek-proyek sederhana</li>
-                    <li>Permainan edukatif yang membangun logika, emosi, dan sosial</li>
+                    <li>
+                      Permainan edukatif yang membangun logika, emosi, dan
+                      sosial
+                    </li>
                   </ul>
                 </div>
               </div>
             </div>
           </div>
 
-          {/*<div className="self-stretch px-28 py-10 inline-flex justify-start items-start gap-14">
-            <div className="w-[690px] p-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-8">
-              <div className="self-stretch flex flex-col justify-start items-start gap-6">
-                <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">
-                  Membangun Tradisi Belajar (SD 3–4)
-                </div>
-                <div className="self-stretch justify-start">
-                  <span className="text-neutral-600 text-base font-normal font-formata leading-6">
-                    Di fase ini, anak mulai mengembangkan kebiasaan belajar yang
-                    lebih dalam dan terstruktur. Mereka mulai:
-                    <br />
-                  </span>
-                  <span className="text-neutral-600 text-base font-normal font-formata leading-6">
-                    Mampu menyusun rencana sederhana untuk belajar dan bekerja
-                    kelompok,
-                    <br />
-                    Mengembangkan keterampilan bertanya, berpikir kritis, dan
-                    refleksi,
-                    <br />
-                    Menyadari hubungan antara ilmu yang dipelajari dan realitas
-                    sekitarnya.
-                  </span>
-                </div>
+          <div className="self-stretch px-56 py-10 flex flex-col items-center gap-14 relative">
+            <div className="absolute left-[62%] rotate-9 transform -translate-x-1/2 top-6 size-10 bg-custom-hijau-SAI-300 rounded-full flex items-center justify-center">
+              <div className="text-custom-hijau-SAI-900 text-2xl font-medium font-formata leading-7">
+                2
               </div>
-              <div className="self-stretch p-4 bg-Primary-Hijau-SAI-Hijau-SAI-500 rounded-lg flex flex-col justify-start items-start gap-4">
-                <div className="w-[588px] flex flex-col justify-start items-start gap-4">
+            </div>
+            <div className="self-stretch inline-flex justify-start items-start gap-14">
+              <div className="flex-1 p-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-8">
+                <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                  <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">
+                    Membangun Tradisi Belajar (SD 3–4)
+                  </div>
+                  <div className="self-stretch justify-start">
+                    <span className="text-neutral-600 text-base font-normal font-formata leading-6">
+                      Di fase ini, anak mulai mengembangkan kebiasaan belajar
+                      yang lebih dalam dan terstruktur. Mereka mulai:
+                      <br />
+                    </span>
+                    <ul className="text-neutral-600 text-base font-normal font-formata leading-6 list-disc pl-5">
+                      <li>
+                        Mampu menyusun rencana sederhana untuk belajar dan
+                        bekerja kelompok
+                      </li>
+                      <li>
+                        Mengembangkan keterampilan bertanya, berpikir kritis,
+                        dan refleksi
+                      </li>
+                      <li>
+                        Menyadari hubungan antara ilmu yang dipelajari dan
+                        realitas sekitarnya
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="self-stretch p-4 bg-custom-hijau-SAI-500 rounded-lg flex flex-col justify-start items-start gap-4">
                   <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
                     Program Unggulan
                   </div>
-                  <div className="self-stretch justify-start">
-                    <span className="text-white text-base font-medium font-formata leading-5">
-                      Journey SD 3:
-                    </span>
-                    <span className="text-white text-base font-normal font-formata leading-6">
-                      {" "}
+                  <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
+                    <li>
+                      <span className="font-medium">Journey SD 3:</span>{" "}
                       petualangan tematik bermalam, mengeksplorasi tema
                       pembelajaran secara nyata
-                      <br />
-                    </span>
-                    <span className="text-white text-base font-medium font-formata leading-5">
-                      Discovery SD 4:
-                    </span>
-                    <span className="text-white text-base font-normal font-formata leading-6">
-                      {" "}
+                    </li>
+                    <li>
+                      <span className="font-medium">Discovery SD 4:</span>{" "}
                       perjalanan eksploratif untuk bertemu langsung dengan
                       sumber pengetahuan (alam, tokoh, komunitas)
-                    </span>
-                  </div>
-                </div>
-                <div className="w-[588px] flex flex-col justify-start items-start gap-4">
+                    </li>
+                  </ul>
                   <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
                     Strategi Pembelajaran
                   </div>
-                  <div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
-                    Project-Based Learning lintas mata pelajaran
-                    <br />
-                    Kolaborasi kelompok kecil
-                    <br />
-                    Refleksi pasca pengalaman
+                  <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
+                    <li>Project-Based Learning lintas mata pelajaran</li>
+                    <li>Kolaborasi kelompok kecil</li>
+                    <li>Refleksi pasca pengalaman</li>
+                  </ul>
+                </div>
+              </div>
+              <Image width={4096} height={2736} alt="body2"
+                className="w-[454px] h-[543px] object-cover rounded-2xl"
+                src="/kurikulum/body-saisd-2.jpg"
+              />
+            </div>
+          </div>
+
+          <div className="self-stretch px-56 py-10 flex flex-col items-center gap-14 relative">
+            <div className="absolute left-[35%] rotate-9 transform -translate-x-1/2 top-6 size-10 bg-custom-hijau-SAI-300 rounded-full flex items-center justify-center">
+              <div className="text-custom-hijau-SAI-900 text-2xl font-medium font-formata leading-7">
+                3
+              </div>
+            </div>
+            <div className="self-stretch inline-flex justify-start items-start gap-14">
+              <Image width={3456} height={1944} alt="body3"
+                className="w-96 h-[564px] object-cover rounded-2xl"
+                src="/kurikulum/body-saisd-3.jpg"
+              />
+
+              <div className="flex-1 p-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-8">
+                <div className="self-stretch flex flex-col justify-start items-start gap-6">
+                  <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">
+                    Membangun Kemandirian Belajar (SD 5–6)
                   </div>
+                  <div className="self-stretch justify-start">
+                    <span className="text-neutral-600 text-base font-normal font-formata leading-6">
+                      Fase ini menyiapkan anak untuk menjadi pembelajar mandiri
+                      yang mampu merancang, melaksanakan, dan merefleksikan
+                      pembelajarannya sendiri. Anak diberi ruang untuk:
+                      <br />
+                    </span>
+                    <ul className="text-neutral-600 text-base font-normal font-formata leading-6 list-disc pl-5">
+                      <li>
+                        Memilih minat dan mendalami tema secara lebih dalam
+                      </li>
+                      <li>
+                        Menyusun dan menjalankan proyek secara mandiri atau
+                        berkelompok
+                      </li>
+                      <li>
+                        Berlatih menyampaikan gagasan dan hasil pemikirannya
+                        kepada komunitas
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div className="self-stretch p-4 bg-custom-hijau-SAI-500 rounded-lg flex flex-col justify-start items-start gap-4">
+                  <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
+                    Program Unggulan
+                  </div>
+                  <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
+                    <li>
+                      <span className="font-medium">Ekspedisi SD 5:</span>{" "}
+                      perjalanan intensif 5 hari 4 malam ke taman nasional,
+                      belajar dari ekosistem dan budaya secara langsung
+                    </li>
+                    <li>
+                      <span className="font-medium">Simple Research SD 6:</span>{" "}
+                      proyek penelitian individu sebagai refleksi 6 tahun
+                      belajar di SD
+                    </li>
+                  </ul>
+                  <div className="self-stretch justify-start text-white text-lg font-medium font-formata leading-6">
+                    Fokus Pendekatan
+                  </div>
+                  <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
+                    <li>Manajemen diri dalam belajar</li>
+                    <li>Kemampuan presentasi dan komunikasi ide</li>
+                    <li>Penilaian berbasis portofolio dan proses</li>
+                  </ul>
                 </div>
               </div>
             </div>
-            <img
-              className="w-[454px] h-[543px] rounded-2xl"
-              src="https://placehold.co/454x543"
-            />
-            <div className="size-10 bg-Primary-Hijau-SAI-Hijau-SAI-300 rounded-full" />
-            <div className="justify-start text-Primary-Hijau-SAI-Hijau-SAI-900 text-2xl font-medium font-formata leading-7">
-              2
-            </div>
-          </div>*/}
+          </div>
 
           <div className="self-stretch px-28 py-16 flex justify-center bg-custom-hijau-SAI-50 items-center gap-48">
             <div className="w-[574px] inline-flex flex-col justify-start items-start gap-10">
@@ -1238,6 +1309,62 @@ export default function Page() {
               className="w-[566px] h-80 rounded-3xl"
             />
           </div>
+
+          <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
+            <div className="self-stretch flex flex-col justify-start items-start gap-6">
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                Penilaian yang Autentik
+              </div>
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                Penilaian di SAI tidak hanya berfokus pada angka, melainkan
+                mengapresiasi proses belajar dan pertumbuhan anak. Evaluasi
+                dilakukan melalui:
+                <br />
+                <br />
+                <ul className="list-disc pl-5">
+                  <li>Observasi terencana oleh guru</li>
+                  <li>Portofolio proyek dan catatan proses</li>
+                  <li>Refleksi siswa</li>
+                  <li>
+                    Selebrasi karya bersama komunitas (guru, teman, orang tua)
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="self-stretch inline-flex justify-start items-center gap-6">
+              <Image width={4096} height={2731} alt="bottom1"
+                className="size-96 h-[438px] object-cover rounded-2xl"
+                src="/kurikulum/bottom-saisd-1.jpg"
+              />
+              <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
+                <Image width={1616} height={1080} alt="bottom2"
+                  className="self-stretch h-72 object-cover rounded-2xl"
+                  src="/kurikulum/bottom-saisd-2.jpg"
+                />
+                <div className="self-stretch inline-flex justify-start items-center gap-6">
+                  <Image width={4000} height={3000} alt="bottom3"
+                    className="w-72 object-cover h-32 rounded-2xl"
+                    src="/kurikulum/bottom-saisd-3.jpg"
+                  />
+                  <Image width={4096} height={2731} alt="bottom4"
+                    className="w-44 h-32 object-cover rounded-2xl"
+                    src="/kurikulum/bottom-saisd-4.jpg"
+                  />
+                </div>
+              </div>
+              <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
+                <Image width={4096} height={2735} alt="bottom5"
+                  className="self-stretch object-cover h-52 rounded-2xl"
+                  src="/kurikulum/bottom-saisd-5.jpg"
+                />
+                <Image width={4096} height={2731} alt="bottom6"
+                  className="self-stretch object-cover h-52 rounded-2xl"
+                  src="/kurikulum/bottom-saisd-6.jpg"
+                />
+              </div>
+            </div>
+          </div>
         </>
       )}
 
@@ -1251,13 +1378,20 @@ export default function Page() {
                   Filosofi Kurikulum SAI SMP
                 </div>
                 <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
-                  <li>Remaja dipandang sebagai pribadi yang sedang mencari jati
-                  diri, sehingga pendidikan diarahkan untuk memberi ruang
-                  eksplorasi, refleksi, dan kontribusi nyata.</li>
-                  <li>Belajar tidak sekadar menguasai pengetahuan, melainkan melatih
-                  kemandirian, kepemimpinan, dan tanggung jawab sosial.</li>
-                  <li>Guru berperan sebagai mentor dan sahabat belajar yang
-                  mendampingi proses pencarian arah hidup anak.</li>
+                  <li>
+                    Remaja dipandang sebagai pribadi yang sedang mencari jati
+                    diri, sehingga pendidikan diarahkan untuk memberi ruang
+                    eksplorasi, refleksi, dan kontribusi nyata.
+                  </li>
+                  <li>
+                    Belajar tidak sekadar menguasai pengetahuan, melainkan
+                    melatih kemandirian, kepemimpinan, dan tanggung jawab
+                    sosial.
+                  </li>
+                  <li>
+                    Guru berperan sebagai mentor dan sahabat belajar yang
+                    mendampingi proses pencarian arah hidup anak.
+                  </li>
                 </ul>
               </div>
               <Image
@@ -1551,7 +1685,6 @@ export default function Page() {
             </div>
           </div>
 
-
           <div className="self-stretch px-28 py-16 bg-fuchsia-100 flex justify-center items-center">
             <div className="max-w-[1440px] w-full inline-flex justify-center items-center gap-14">
               <div className="w-[574px] inline-flex flex-col justify-start items-center gap-10">
@@ -1602,38 +1735,87 @@ export default function Page() {
             <img className="w-[45vw] block object-cover" src="/ist-body.png" />
             <div className="flex-1 py-10 inline-flex flex-col justify-start items-start gap-8">
               <div className="self-stretch flex flex-col justify-start items-start gap-6">
-                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Prinsip Inklusif & Akses</div>
-                <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Zero-reject policy; lingkungan paling inklusif (Least Restrictive Environment).<br/>Universal Design for Learning (UDL) dan akomodasi wajar (waktu, materi, alat bantu).<br/>Anti-stigma, etika, dan keselamatan (safeguarding) sebagai standar mutu.</div>
+                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                  Prinsip Inklusif & Akses
+                </div>
+                <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                  Zero-reject policy; lingkungan paling inklusif (Least
+                  Restrictive Environment).
+                  <br />
+                  Universal Design for Learning (UDL) dan akomodasi wajar
+                  (waktu, materi, alat bantu).
+                  <br />
+                  Anti-stigma, etika, dan keselamatan (safeguarding) sebagai
+                  standar mutu.
+                </div>
               </div>
               <div className="self-stretch flex flex-col justify-start items-start gap-6">
-                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Pendekatan Belajar</div>
-                <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Kurikulum reguler yang disesuaikan menjadi  Individual Educational Plan (IEP).<br/>Strategi aktif & berbasis pengalaman (projek, alam, komunitas) dengan penyesuaian kebutuhan.<br/>Guru, terapis, dan orang tua bekerja bersama sebagai tim pendamping holistik.<br/>Play-/Nature-based untuk dasar; project-based yang diadaptasi untuk level lanjut (tujuan kecil, tugas
-                    terstruktur).</div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="w-full max-w-[1440px] mx-auto px-8 md:px-16 lg:px-28 py-16 flex flex-col justify-start items-start gap-16">
-            <div className="self-stretch flex flex-col justify-start items-start gap-6">
-              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">Kebijakan Mutu</div>
-              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">Pembelajaran inklusif di SAI berfokus pada pengalaman nyata, asesmen transparan, dan keterlibatan komunitas. Tujuannya sederhana: memastikan setiap anak benar-benar berdaya dengan yang dimiliki dan memiliki kesempatan untuk tumbuh sesuai fitrahnya.</div>
-            </div>
-            <div className="self-stretch flex flex-col lg:flex-row justify-start items-center gap-6">
-              <div className="w-full lg:w-72 flex flex-col justify-start items-start gap-6">
-                <img className="self-stretch h-52 rounded-2xl object-cover" src="https://placehold.co/282x207" />
-                <img className="self-stretch h-52 rounded-2xl object-cover" src="https://placehold.co/282x207" />
-              </div>
-              <img className="w-full lg:w-96 h-96 rounded-2xl object-cover" src="https://placehold.co/384x438" />
-              <div className="w-full lg:w-[486px] flex flex-col justify-start items-start gap-6">
-                <img className="self-stretch h-72 rounded-2xl object-cover" src="https://placehold.co/486x281" />
-                <div className="self-stretch flex justify-start items-center gap-6">
-                  <img className="flex-1 lg:w-72 h-32 rounded-2xl object-cover" src="https://placehold.co/282x133" />
-                  <img className="w-32 lg:w-44 h-32 rounded-2xl object-cover" src="https://placehold.co/180x133" />
+                <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                  Pendekatan Belajar
+                </div>
+                <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                  Kurikulum reguler yang disesuaikan menjadi Individual
+                  Educational Plan (IEP).
+                  <br />
+                  Strategi aktif & berbasis pengalaman (projek, alam, komunitas)
+                  dengan penyesuaian kebutuhan.
+                  <br />
+                  Guru, terapis, dan orang tua bekerja bersama sebagai tim
+                  pendamping holistik.
+                  <br />
+                  Play-/Nature-based untuk dasar; project-based yang diadaptasi
+                  untuk level lanjut (tujuan kecil, tugas terstruktur).
                 </div>
               </div>
             </div>
           </div>
 
+          <div className="w-full max-w-[1440px] mx-auto px-8 md:px-16 lg:px-28 py-16 flex flex-col justify-start items-start gap-16">
+            <div className="self-stretch flex flex-col justify-start items-start gap-6">
+              <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
+                Kebijakan Mutu
+              </div>
+              <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+                Pembelajaran inklusif di SAI berfokus pada pengalaman nyata,
+                asesmen transparan, dan keterlibatan komunitas. Tujuannya
+                sederhana: memastikan setiap anak benar-benar berdaya dengan
+                yang dimiliki dan memiliki kesempatan untuk tumbuh sesuai
+                fitrahnya.
+              </div>
+            </div>
+            <div className="self-stretch flex flex-col lg:flex-row justify-start items-center gap-6">
+              <div className="w-full lg:w-72 flex flex-col justify-start items-start gap-6">
+                <img
+                  className="self-stretch h-52 rounded-2xl object-cover"
+                  src="https://placehold.co/282x207"
+                />
+                <img
+                  className="self-stretch h-52 rounded-2xl object-cover"
+                  src="https://placehold.co/282x207"
+                />
+              </div>
+              <img
+                className="w-full lg:w-96 h-96 rounded-2xl object-cover"
+                src="https://placehold.co/384x438"
+              />
+              <div className="w-full lg:w-[486px] flex flex-col justify-start items-start gap-6">
+                <img
+                  className="self-stretch h-72 rounded-2xl object-cover"
+                  src="https://placehold.co/486x281"
+                />
+                <div className="self-stretch flex justify-start items-center gap-6">
+                  <img
+                    className="flex-1 lg:w-72 h-32 rounded-2xl object-cover"
+                    src="https://placehold.co/282x133"
+                  />
+                  <img
+                    className="w-32 lg:w-44 h-32 rounded-2xl object-cover"
+                    src="https://placehold.co/180x133"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </>
       )}
 
