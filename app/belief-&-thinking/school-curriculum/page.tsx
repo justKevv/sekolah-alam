@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar";
 import PageHeaderCurriculum from "@/components/page-header/PageHeaderCurriculum";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import SlCarousel from "@/components/carousel/SlCarousel";
 
 export default function Page() {
   const [activeTab, setActiveTab] = useState("kbtk");
@@ -453,14 +454,14 @@ export default function Page() {
                 height={1024}
                 alt="header1"
                 className="w-80 h-96 left-[20.50px] top-[32.08px] absolute origin-top-left rotate-[-5.94deg] rounded-2xl border-[12px] object-cover border-white"
-                src="/sl-header1.png"
+                src="/kurikulum/header-saismp-1.jpg"
               />
               <Image
                 width={1024}
                 height={1024}
                 alt="header2"
                 className="w-72 h-96 left-[252.22px] top-[182.99px] absolute origin-top-left rotate-[9.28deg] rounded-2xl border-[12px] object-cover border-white"
-                src="/sl-header2.png"
+                src="/kurikulum/header-saismp-2.jpg"
               />
               <div className="size-52 left-0 top-[305.99px] absolute bg-custom-biru-SAI-50 rounded-full" />
               <div
@@ -1183,7 +1184,10 @@ export default function Page() {
                   </ul>
                 </div>
               </div>
-              <Image width={4096} height={2736} alt="body2"
+              <Image
+                width={4096}
+                height={2736}
+                alt="body2"
                 className="w-[454px] h-[543px] object-cover rounded-2xl"
                 src="/kurikulum/body-saisd-2.jpg"
               />
@@ -1197,7 +1201,10 @@ export default function Page() {
               </div>
             </div>
             <div className="self-stretch inline-flex justify-start items-start gap-14">
-              <Image width={3456} height={1944} alt="body3"
+              <Image
+                width={3456}
+                height={1944}
+                alt="body3"
                 className="w-96 h-[564px] object-cover rounded-2xl"
                 src="/kurikulum/body-saisd-3.jpg"
               />
@@ -1333,32 +1340,50 @@ export default function Page() {
             </div>
 
             <div className="self-stretch inline-flex justify-start items-center gap-6">
-              <Image width={4096} height={2731} alt="bottom1"
+              <Image
+                width={4096}
+                height={2731}
+                alt="bottom1"
                 className="size-96 h-[438px] object-cover rounded-2xl"
                 src="/kurikulum/bottom-saisd-1.jpg"
               />
               <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
-                <Image width={1616} height={1080} alt="bottom2"
+                <Image
+                  width={1616}
+                  height={1080}
+                  alt="bottom2"
                   className="self-stretch h-72 object-cover rounded-2xl"
                   src="/kurikulum/bottom-saisd-2.jpg"
                 />
                 <div className="self-stretch inline-flex justify-start items-center gap-6">
-                  <Image width={4000} height={3000} alt="bottom3"
+                  <Image
+                    width={4000}
+                    height={3000}
+                    alt="bottom3"
                     className="w-72 object-cover h-32 rounded-2xl"
                     src="/kurikulum/bottom-saisd-3.jpg"
                   />
-                  <Image width={4096} height={2731} alt="bottom4"
+                  <Image
+                    width={4096}
+                    height={2731}
+                    alt="bottom4"
                     className="w-44 h-32 object-cover rounded-2xl"
                     src="/kurikulum/bottom-saisd-4.jpg"
                   />
                 </div>
               </div>
               <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
-                <Image width={4096} height={2735} alt="bottom5"
+                <Image
+                  width={4096}
+                  height={2735}
+                  alt="bottom5"
                   className="self-stretch object-cover h-52 rounded-2xl"
                   src="/kurikulum/bottom-saisd-5.jpg"
                 />
-                <Image width={4096} height={2731} alt="bottom6"
+                <Image
+                  width={4096}
+                  height={2731}
+                  alt="bottom6"
                   className="self-stretch object-cover h-52 rounded-2xl"
                   src="/kurikulum/bottom-saisd-6.jpg"
                 />
@@ -1409,122 +1434,68 @@ export default function Page() {
               <div className="w-[690px] justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
                 Struktur Perkembangan Pembelajaran SL
               </div>
-              <div className="self-stretch inline-flex justify-start items-center gap-20">
-                <div className="w-[573px] h-96 bg-black/20 rounded-2xl" />
-                <div className="flex-1 self-stretch inline-flex flex-col justify-between items-start">
-                  <div className="self-stretch flex flex-col justify-start items-start gap-6">
-                    <Image
-                      width={500}
-                      height={500}
-                      alt="hand"
-                      className="w-24 h-28"
-                      src="/sl-hand.png"
-                    />
-                    <div className="self-stretch flex flex-col justify-start items-start gap-6">
-                      <div className="self-stretch flex flex-col justify-start items-start gap-4">
-                        <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">
-                          Manage One Self
-                        </div>
-                        <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-                          Anak dilatih membangun mimpi, mengenal potensi,
-                          mengelola emosi, dan membangun kemandirian.
-                        </div>
-                      </div>
-                      <div className="size- p-2 bg-white rounded-sm shadow-[0px_2px_2px_0px_rgba(0,0,0,0.25)] outline outline-1 outline-offset-[-1px] outline-neutral-200 inline-flex justify-start items-start gap-4">
-                        <div className="justify-start text-neutral-600 text-lg font-normal font-formata leading-7">
-                          {" "}
-                          👉 Signature Project:
-                        </div>
-                        <div className="w-44 self-stretch justify-center text-neutral-600 text-lg font-medium font-formata leading-6">
-                          Young Explorer (YE)
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="size- inline-flex justify-start items-center gap-4">
-                    <div data-svg-wrapper>
-                      <svg
-                        width="28"
-                        height="28"
-                        viewBox="0 0 28 28"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <circle
-                          cx="14"
-                          cy="14"
-                          r="14"
-                          fill="var(--Primary-Biru-SAI-Biru-SAI-500, #0A92ED)"
-                        />
-                      </svg>
-                    </div>
-                    <div data-svg-wrapper>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 14 14"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <circle cx="7" cy="7" r="7" fill="#A8A8A8" />
-                      </svg>
-                    </div>
-                    <div data-svg-wrapper>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 14 14"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <circle cx="7" cy="7" r="7" fill="#A8A8A8" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <SlCarousel />
             </div>
           </div>
 
-          <div className="self-stretch px-28 py-16 flex justify-center items-center">
-            <div className="max-w-[1440px] w-full inline-flex flex-col justify-center items-center gap-10">
+          <div className="max-w-[1440px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
+            <div className="self-stretch flex flex-col justify-start items-start gap-6">
               <div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
                 Melalui perjalanan ini, anak tidak hanya tumbuh cerdas secara
                 akademik, tetapi juga matang dalam karakter, tangguh menghadapi
                 tantangan, dan siap menapaki fase berikutnya sebagai generasi
                 pemimpin berkarakter mulia.
               </div>
-              <div className="self-stretch inline-flex justify-center items-center gap-6">
-                <img
-                  className="size-96 rounded-2xl"
-                  src="https://placehold.co/384x438"
+            </div>
+
+            <div className="self-stretch inline-flex justify-start items-center gap-6">
+              <Image
+                width={4096}
+                height={2731}
+                alt="bottom1"
+                className="size-96 h-[438px] object-cover rounded-2xl"
+                src="/kurikulum/bottom-saismp-1.jpg"
+              />
+              <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
+                <Image
+                  width={1616}
+                  height={1080}
+                  alt="bottom2"
+                  className="self-stretch h-72 object-cover rounded-2xl"
+                  src="/kurikulum/bottom-saismp-2.jpg"
                 />
-                <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
-                  <img
-                    className="self-stretch h-72 rounded-2xl"
-                    src="https://placehold.co/486x281"
+                <div className="self-stretch inline-flex justify-start items-center gap-6">
+                  <Image
+                    width={4000}
+                    height={3000}
+                    alt="bottom3"
+                    className="w-72 object-cover object-[center_57%] h-32 rounded-2xl"
+                    src="/kurikulum/bottom-saismp-3.jpg"
                   />
-                  <div className="self-stretch inline-flex justify-start items-center gap-6">
-                    <img
-                      className="w-72 h-32 rounded-2xl"
-                      src="https://placehold.co/282x133"
-                    />
-                    <img
-                      className="w-44 h-32 rounded-2xl"
-                      src="https://placehold.co/180x133"
-                    />
-                  </div>
-                </div>
-                <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
-                  <img
-                    className="self-stretch h-52 rounded-2xl"
-                    src="https://placehold.co/282x207"
-                  />
-                  <img
-                    className="self-stretch h-52 rounded-2xl"
-                    src="https://placehold.co/282x207"
+                  <Image
+                    width={4096}
+                    height={2731}
+                    alt="bottom4"
+                    className="w-44 h-32 object-cover rounded-2xl"
+                    src="/kurikulum/bottom-saismp-4.jpg"
                   />
                 </div>
+              </div>
+              <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
+                <Image
+                  width={4096}
+                  height={2735}
+                  alt="bottom5"
+                  className="self-stretch object-cover h-52 rounded-2xl"
+                  src="/kurikulum/bottom-saismp-5.jpg"
+                />
+                <Image
+                  width={4096}
+                  height={2731}
+                  alt="bottom6"
+                  className="self-stretch object-cover h-52 rounded-2xl"
+                  src="/kurikulum/bottom-saismp-6.jpg"
+                />
               </div>
             </div>
           </div>
