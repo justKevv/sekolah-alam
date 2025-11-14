@@ -785,7 +785,7 @@ export default function Page() {
               height={1024}
               alt="inclusive"
               className="size-[465.90px] origin-top-left rotate-[5.33deg] rounded-2xl border-[12px] object-cover border-white absolute right-0 mr-48"
-              src="/inclusive-header.png"
+              src="/kurikulum/header-inclusive.jpg"
             />
           </>
         )}
@@ -1631,27 +1631,23 @@ export default function Page() {
                 width={1024}
                 height={724}
                 alt="filosofi"
-                className="w-[866px] h-[353px] object-cover rounded-tl-2xl rounded-bl-2xl"
-                src="/filosofi-tk.png"
+                className="w-[866px] h-[353px] object-cover object-[center_37%] rounded-tl-2xl rounded-bl-2xl"
+                src="/kurikulum/body-inclusive-1.jpg"
               />
               <div className="flex-1 inline-flex flex-col justify-center items-center gap-6">
                 <div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
                   Filosofi Dasar
                 </div>
-                <div className="self-stretch justify-start">
-                  <span className="text-white text-base font-normal font-formata leading-6">
+                <ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
+                  <li>
                     Setiap anak unik dan berhak tumbuh dengan martabat; fokus
                     pada potensi, bukan keterbatasan.
-                    <br />
-                  </span>
-                  <span className="text-white text-base font-normal font-formata leading-6">
-                    <br />
-                  </span>
-                  <span className="text-white text-base font-normal font-formata leading-6">
+                  </li>
+                  <li>
                     Perjalanan belajar: Dependent → Independent →
                     Interdependent, sejalan dengan tumbuh menuju kedewasaan.
-                  </span>
-                </div>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -1695,7 +1691,10 @@ export default function Page() {
                   </div>
                 </div>
               </div>
-              <img
+              <Image
+                width={500}
+                height={500}
+                alt="bocah"
                 className="w-[700px] h-auto object-contain -mt-50"
                 src="/ist-bocah.png"
               />
@@ -1754,34 +1753,52 @@ export default function Page() {
                 fitrahnya.
               </div>
             </div>
-            <div className="self-stretch flex flex-col lg:flex-row justify-start items-center gap-6">
-              <div className="w-full lg:w-72 flex flex-col justify-start items-start gap-6">
-                <img
+            <div className="self-stretch inline-flex justify-start items-center gap-6">
+              <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
+                <Image
+                  width={4096}
+                  height={2735}
+                  alt="inclusive1"
                   className="self-stretch h-52 rounded-2xl object-cover"
-                  src="https://placehold.co/282x207"
+                  src="/kurikulum/bottom-inclusive-1.png"
                 />
-                <img
+                <Image
+                  width={4096}
+                  height={2731}
+                  alt="inclusive2"
                   className="self-stretch h-52 rounded-2xl object-cover"
-                  src="https://placehold.co/282x207"
+                  src="/kurikulum/bottom-inclusive-2.png"
                 />
               </div>
-              <img
-                className="w-full lg:w-96 h-96 rounded-2xl object-cover"
-                src="https://placehold.co/384x438"
+              <Image
+                width={4096}
+                height={2731}
+                alt="inclusive3"
+                className="size-96 h-[438px] object-cover rounded-2xl"
+                src="/kurikulum/bottom-inclusive-3.jpg"
               />
-              <div className="w-full lg:w-[486px] flex flex-col justify-start items-start gap-6">
-                <img
-                  className="self-stretch h-72 rounded-2xl object-cover"
-                  src="https://placehold.co/486x281"
+              <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
+                <Image
+                  width={1616}
+                  height={1080}
+                  alt="inclusive4"
+                  className="self-stretch h-72 object-cover rounded-2xl"
+                  src="/kurikulum/bottom-inclusive-4.png"
                 />
-                <div className="self-stretch flex justify-start items-center gap-6">
-                  <img
-                    className="flex-1 lg:w-72 h-32 rounded-2xl object-cover"
-                    src="https://placehold.co/282x133"
+                <div className="self-stretch inline-flex justify-start items-center gap-6">
+                  <Image
+                    width={4000}
+                    height={3000}
+                    alt="inclusive5"
+                    className="w-72 object-cover h-32 rounded-2xl"
+                    src="/kurikulum/bottom-inclusive-5.png"
                   />
-                  <img
-                    className="w-32 lg:w-44 h-32 rounded-2xl object-cover"
-                    src="https://placehold.co/180x133"
+                  <Image
+                    width={4096}
+                    height={2731}
+                    alt="inclusive6"
+                    className="w-44 h-32 object-cover rounded-2xl"
+                    src="/kurikulum/bottom-inclusive-6.png"
                   />
                 </div>
               </div>
