@@ -101,45 +101,17 @@ export default function Second({
       }}
     >
       <motion.div
-        className="absolute z-30 left-24 bottom-0 md:left-40 opacity-100 select-none"
+        className="absolute z-30 left-18 bottom-0 md:left-23 opacity-100 select-none"
         style={{ y: kidsY }}
       >
         <Image
-          src="/figma/second/group_67_kids.png"
+          src="/Objects.png"
           alt="kids"
-          width={360}
+          width={500}
           height={300}
           draggable={false}
         />
       </motion.div>
-      {/* Background gradient from Figma */}
-      {/* <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(180deg, rgba(37,149,254,1) 11%, rgba(135,231,247,1) 100%)",
-        }}
-      /> */}
-
-      {/* Decorative assets from Figma */}
-      {/* <div className="absolute -top-40 -left-72 opacity-50 pointer-events-none select-none">
-        <Image
-          src="/figma/second/group_49_blur.png"
-          alt="blur decor left"
-          width={1200}
-          height={540}
-          draggable={false}
-        />
-      </div> */}
-      {/* <div className="absolute -top-28 -right-96 opacity-55 pointer-events-none select-none">
-        <Image
-          src="/figma/second/group_48_blur.png"
-          alt="blur decor right"
-          width={1200}
-          height={680}
-          draggable={false}
-        />
-      </div> */}
 
       <div className="absolute -top-20 right-32 pointer-events-none select-none z-1">
         <Image
@@ -293,19 +265,7 @@ export default function Second({
           height={193}
           draggable={false}
         />
-      </motion.div>
-
-      {/* Kids composition and supporting blur */}
-
-      {/* <div className="absolute left-20 bottom-16 opacity-60 pointer-events-none select-none">
-        <Image
-          src="/figma/second/group_77_blur.png"
-          alt="kids blur"
-          width={300}
-          height={200}
-          draggable={false}
-        />
-      </div> */}
+    </motion.div>
 
       <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
         <div className="w-full flex flex-col items-center gap-8">

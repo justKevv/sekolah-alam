@@ -375,7 +375,21 @@ export default function Third() {
         className="relative w-full bg-[#754324] pt-36 pb-78 md:pt-40 md:pb-94 -mb-28 md:-mb-32 flex items-center justify-center"
         style={{ marginTop: "-2px" }}
       >
-        <div className="w-full max-w-6xl px-6" aria-hidden="true" />
+        <Image width={500} height={500}
+          src="/Group 168.svg"
+          alt="Decorative group element"
+          className="absolute w-screen h-auto"
+          style={{
+            top: "-100px",
+            left: 0,
+            pointerEvents: "none",
+            transform: "scale(1.1)",
+          }}
+        />
+        <div
+          className="w-full max-w-6xl px-6 relative z-10"
+          aria-hidden="true"
+        />
       </div>
     </>
   );
