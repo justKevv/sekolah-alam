@@ -61,6 +61,12 @@ export default function Page() {
               </div>
             </button>
           </div>
+          
+          <div className="self-stretch inline-flex flex-col justify-start items-start gap-6">
+            <div className="self-stretch justify-start text-neutral-600 text-2xl font-medium font-formata leading-7">Beyond Borders Journey</div>
+            <div className="self-stretch justify-start text-neutral-600 text-lg font-normal font-formata leading-7">Our alumni are now shining on the world stage - this is the journey.</div>
+            <div className="self-stretch justify-start text-neutral-400 text-lg font-normal font-formata leading-7">[Tabel foto - nama alumni - journey]<br/>Contoh:<br/>[Foto - Aisha Nurra Datau - Aktris Film]</div>
+          </div>
         </div>
       </div>
 
