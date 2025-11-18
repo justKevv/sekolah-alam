@@ -28,9 +28,9 @@ export default function Page() {
           </div>
 
           <div className="w-full pt-6 relative flex flex-col justify-center items-start gap-4 md:gap-6">
-            <img
+            <Image width={1024} height={684}
               className="w-full h-auto max-h-[644px] rounded-2xl object-cover"
-              src="https://placehold.co/1200x644"
+              src="/alumni.png"
               alt="Lokus SAI Main"
             />
 
