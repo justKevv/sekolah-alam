@@ -7,8 +7,6 @@ import Second from "@/components/sections/Second";
 import Third from "@/components/sections/Third";
 import LoadingScreen from "@/components/LoadingScreen";
 import useSmoothScroll from "@/components/useSmoothScroll";
-import Fourth from "@/components/sections/Fourth";
-import Fifth from "@/components/sections/Fifth";
 import Sixth from "@/components/sections/Sixth";
 import Sixthwo from "@/components/sections/Sixthwo";
 import {
