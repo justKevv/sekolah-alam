@@ -51,9 +51,9 @@ export default function Footer() {
           </div>
 
           {/* Right Section Container - Navigation, Social Media, and Copyright */}
-          <div className="flex-1 flex justify-end">
+          <div className="relative w-full flex-1">
             {/* Navigation Menu */}
-            <div className="w-[925px] left-[436px] top-[216px] absolute inline-flex justify-start items-start gap-6 flex-wrap content-start">
+            <div className="w-[925px] right-[81px] top-[216px] absolute inline-flex justify-start items-start gap-6 flex-wrap content-start">
               <div className="justify-center text-white text-base font-medium font-formata leading-5">
                 About
               </div>
@@ -165,7 +165,7 @@ export default function Footer() {
             </div>
 
             {/* Social Media */}
-            <div className="left-[438px] top-[404px] absolute inline-flex flex-col justify-start items-start gap-2">
+            <div className="right-[738px] top-[404px] absolute inline-flex flex-col justify-start items-start gap-2">
               <div className="justify-center text-white text-xs font-normal font-formata leading-4">
                 FOLLOW US
               </div>
@@ -255,7 +255,7 @@ export default function Footer() {
             </div>
 
             {/* Copyright */}
-            <div className="left-[993px] top-[449px] absolute justify-center text-white text-base font-normal font-formata leading-6">
+            <div className="right-[81px] top-[449px] absolute justify-center text-white text-base font-normal font-formata leading-6">
               © 2025 Sekolah Alam Indonesia. All Right Reserved
             </div>
           </div>
