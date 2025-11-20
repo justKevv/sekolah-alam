@@ -145,9 +145,9 @@ const navItems: NavItem[] = [
         label: "Guru yang Menginspirasi",
         href: "/lets-jump/guru-yang-menginspirasi",
       },
-      { label: "Orang Tua Peduli", href: "#" },
-      { label: "Inklusi Pendidikan", href: "#" },
-      { label: "Relawan", href: "#" },
+      { label: "Orang Tua Peduli", href: "/lets-jump/orang-tua-peduli" },
+      { label: "Inklusi Pendidikan", href: "/lets-jump/inklusi-pendidikan" },
+      { label: "Relawan", href: "/lets-jump/relawan" },
     ],
   },
 ];
