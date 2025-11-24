@@ -29,7 +29,7 @@ const navItems: NavItem[] = [
     href: "#",
     title: "Belief & Thinking",
     description:
-      "Kami percaya bahwa setiap anak adalah pribadi unik dengan potensi luar biasa. Di sinilah fondasi berpikir dan filosofi pendidikan SAI tumbuh—menjadi panduan dalam setiap langkah pembelajaran.",
+      "Sekolah Alam Indonesia percaya bahwa setiap anak adalah pribadi unik dengan potensi luar biasa. Di sinilah fondasi berpikir dan filosofi pendidikan SAI tumbuh—menjadi panduan dalam setiap langkah pembelajaran.",
     dropdownItems: [
       {
         label: "Fundamental Concept",
@@ -89,12 +89,12 @@ const navItems: NavItem[] = [
     href: "#",
     title: "Impactful Action",
     description:
-      "Wadah bagi berbagai program, kegiatan, dan karya nyata Sekolah Alam Indonesia dalam menciptakan perubahan positif. Melalui aksi nyata di bidang pendidikan, lingkungan, dan kemanusiaan, kami menumbuhkan generasi yang peduli, bertanggung jawab, dan berdampak bagi sesama serta alam.",
+      "Wadah bagi berbagai program, kegiatan, dan karya nyata Sekolah Alam Indonesia dalam menciptakan perubahan positif. Melalui aksi nyata di bidang pendidikan, lingkungan, dan kemanusiaan, Sekolah Alam Indonesia menumbuhkan generasi yang peduli, bertanggung jawab, dan berdampak bagi sesama serta alam.",
     dropdownItems: [
       { label: "Program", href: "/impactful-actions/program" },
       { label: "Kegiatan", href: "/impactful-actions/kegiatan" },
       { label: "Karya", href: "/impactful-actions/karya" },
-      { label: "Wakaf", href: "/impactful-actions/wakaf" },
+      { label: "Wakaf", href: "https://www.wakafsai.org/" },
     ],
   },
   {
@@ -117,7 +117,19 @@ const navItems: NavItem[] = [
       {
         label: "Layanan",
         href: "#",
-        subItems: [{ label: "SAI EDU" }, { label: "SAI CREATIVE" }],
+        subItems: [
+          { label: "SAI EDU" },
+          { label: "SAI CREATIVE" },
+          { label: "SAI PUBLISHING" },
+          { label: "SAI MART" },
+          { label: "SAI “HEALTHY FOOD”" },
+          { label: "SAI TRANS" },
+          { label: "SAI FARM" },
+          { label: "SAI WASTE MANAGEMENT" },
+          { label: "SAI WAREHOUSE" },
+          { label: "SAI CARBON TRADE" },
+          { label: "SAI RESEARCH CENTER" },
+        ],
       },
     ],
   },
@@ -135,11 +147,11 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    name: "Lets Jump",
+    name: "Let's Jump",
     href: "#",
-    title: "Lets Jump",
+    title: "Let's Jump",
     description:
-      "Kami percaya bahwa pendidikan tidak bisa berjalan sendiri. Let's Jump mengajak setiap hati yang peduli—guru, orang tua, relawan, dan siapa pun—untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
+      "Sekolah Alam Indonesia percaya bahwa pendidikan tidak bisa berjalan sendiri. Let's Jump mengajak setiap hati yang peduli—guru, orang tua, relawan, dan siapa pun—untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
     dropdownItems: [
       {
         label: "Guru yang Menginspirasi",

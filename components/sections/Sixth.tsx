@@ -37,7 +37,7 @@ export default function Sixth() {
           <p className="font-formata mt-6 text-base md:text-xl pointer-events-auto">
             Ruang tumbuh bersama bagi anak, orang tua, guru, dan alam. Setiap
             langkah adalah kolaborasi, setiap kegiatan adalah pengalaman, dan
-            setiap interaksi menumbuhkan kepedulian. Kami percaya pendidikan
+            setiap interaksi menumbuhkan kepedulian. Sekolah Alam Indonesia percaya pendidikan
             sejati lahir dari kebersamaan, dari tangan-tangan yang saling
             menguatkan, hingga terwujud generasi yang berkarakter, peduli, dan
             siap memberi arti.
@@ -49,7 +49,7 @@ export default function Sixth() {
           <CustomButton
             text="Selengkapnya"
             color="var(--color-custom-purple)"
-            href="/"
+            href="/collaborations/lokus-sai"
           />
         </div>
 

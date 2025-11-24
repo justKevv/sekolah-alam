@@ -57,7 +57,7 @@ export default function Third() {
         </div>
 
         <div className="absolute bottom-[53%] left-1/2 -translate-x-1/20 transform z-20 pointer-events-auto">
-          <CustomButton
+        <CustomButton
             text="Selengkapnya"
             color="var(--color-custom-biru-SAI-500)"
             href="/belief-&-thinking/school-curriculum"
@@ -347,7 +347,7 @@ export default function Third() {
           alt="Cacing"
           width={993 / 4}
           height={413 / 4}
-          className="absolute top-200 left-60 h-auto z-30 pointer-events-none"
+          className="absolute top-20 right-40 h-auto z-30 pointer-events-none"
           priority={false}
         />
         <Image
@@ -373,14 +373,13 @@ export default function Third() {
 
       <div
         className="relative w-full bg-[#754324] pt-36 pb-78 md:pt-40 md:pb-94 -mb-28 md:-mb-32 flex items-center justify-center"
-        style={{ marginTop: "-2px" }}
       >
         <Image width={500} height={500}
           src="/Group 168.svg"
           alt="Decorative group element"
           className="absolute w-screen h-auto"
           style={{
-            top: "-100px",
+            top: "-220px",
             left: 0,
             pointerEvents: "none",
             transform: "scale(1.1)",
@@ -504,6 +503,7 @@ function AnimatedFrames() {
         inset: 0,
         pointerEvents: "none",
         overflow: "hidden",
+        zIndex: 60
       }}
     >
       <div style={style}>

@@ -98,6 +98,45 @@ const sectionContent: Record<string, JSX.Element> = {
         tematik, terintegrasi, dan beragam metode—mulai dari permainan, proyek,
         petualangan, magang, hingga riset.
       </div>
+      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+        Sekolah Berbasis Komunitas
+      </div>
+      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+        Anak dalam tumbuh kembangnya akan meniru dan meneladani orang dewasa di
+        sekitarnya. Ketika atmosfer lingkungan sekolah dan rumah selaras, maka
+        akan berdampak langsung pada keyakinan dan sikap si anak. Nilai
+        kehidupan akan terbangun lebih kokoh pada dirinya. Maka sangat
+        diperlukan, sinergi antara orang tua dan guru. Menjadi landasan Sekolah
+        Alam Indonesia yang merupakan sekolah komunitas. Seperti dalam sebuah
+        ungkapan, <i>“It takes a village to raise a child.”</i>
+      </div>
+      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+        Kurikulum Inti (3 Ranah) Sekolah Alam Indonesia
+      </div>
+      <div className="relative w-full max-w-2xl mx-auto">
+        <Image
+          alt="Sinergi Guru dan Orang Tua"
+          width={1920}
+          height={1080}
+          className="w-full h-auto"
+          src="/Segitiga rev.png"
+        />
+      </div>
+      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+        Terdapat 3 (tiga) ranah yang menjadi fokus Sekolah Alam Indonesia.
+        Secara mendasar terbagi menjadi: Akhlak (menjadi pondasi), selanjutnya
+        Leadership (bagian tengah) dan Thinking Skill (pada bagian puncak). Pada
+        beberapa jenjang, seperti KBTK, terdapat penyesuaian yakni Motorik yang
+        menjadi puncak pada bagan piramida tersebut. Penuntasan motorik di usia
+        KBTK sebenarnya dalam rangka menyiapkan anak untuk belajar di jenjang
+        berikutnya.
+        <br />
+        <br />
+        Kurikulum Inti dirancang dalam rangka mewujudkan Leading Generation yang
+        memiliki akhlak yang mulia, leadership yang kokoh dan thinking skill
+        yang matang, terasah dari real life experience within community di
+        Sekolah Alam Indonesia.
+      </div>
     </div>
   ),
   prinsip: (
@@ -401,7 +440,7 @@ export default function FundamentalConceptPage() {
           {sectionContent[activeSection]}
         </div>
       </div>
-      <Footer  />
+      <Footer />
     </div>
   );
 }

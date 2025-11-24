@@ -145,7 +145,7 @@ export default function Footer() {
 
               <div className="inline-flex flex-col justify-start items-start gap-6">
                 <div className="justify-center text-white text-base font-medium font-formata leading-5">
-                  Lets Jump
+                  Let&apos;s Jump
                 </div>
                 <div className="flex flex-col justify-start items-start gap-4">
                   <div className="justify-center text-white text-xs font-normal font-formata leading-4">
@@ -165,7 +165,7 @@ export default function Footer() {
             </div>
 
             {/* Social Media */}
-            <div className="right-[738px] top-[404px] absolute inline-flex flex-col justify-start items-start gap-2">
+            <div className="right-[758px] top-[404px] absolute inline-flex flex-col justify-start items-start gap-2">
               <div className="justify-center text-white text-xs font-normal font-formata leading-4">
                 FOLLOW US
               </div>

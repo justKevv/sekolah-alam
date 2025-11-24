@@ -106,7 +106,7 @@ export default function HomeCardsSection() {
             text="Selengkapnya"
             className="-mt-2"
             color="var(--color-custom-hijau-SAI-500)"
-            href="/"
+            href="/insight-&-solution/inspirasi"
           />
         </motion.div>
       </motion.div>

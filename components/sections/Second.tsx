@@ -269,7 +269,7 @@ export default function Second({
 
       <div className="relative container mx-auto px-6 md:px-10 py-24 md:py-36 flex flex-col gap-10">
         <div className="w-full flex flex-col items-center gap-8">
-          <div className="relative w-full max-w-[920px] md:max-w-[1120px] aspect-[3/1] transform translate-y-32 translate-x-16">
+          <div className="relative w-full max-w-[920px] md:max-w-[1120px] aspect-[3/1] transform translate-y-32 translate-x-0">
             <Image
               src="/Group 153.png"
               alt="Why SAI heading"
@@ -279,11 +279,11 @@ export default function Second({
               sizes="(min-width: 1024px) 1120px, (min-width: 768px) 920px, 94vw"
             />
           </div>
-          <div className="transform mr-110 translate-y-32">
+          <div className="transform mr-105 translate-y-32">
             <CustomButton
               text="Selengkapnya"
               color="var(--color-custom-jingga-SAI-500)"
-              href="/"
+              href="/about"
             />
           </div>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
+import Image from "next/image";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,23 @@ export default function RootLayout({
         suppressHydrationWarning={true}
       >
         {children}
+        <div className="fixed bottom-6 right-6 z-50">
+          <a
+            href="https://wa.me/XXXXXXXXXXX"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+          >
+            <Image
+              src="/whatsapp.gif"
+              alt="WhatsApp"
+              width={80}
+              height={80}
+              className=" drop-shadow-lg"
+              priority={false}
+            />
+          </a>
+        </div>
         <Analytics />
       </body>
     </html>

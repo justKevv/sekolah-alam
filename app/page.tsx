@@ -280,7 +280,7 @@ export default function Home() {
 
   return (
     <>
-     <LoadingScreen />
+     {/*<LoadingScreen />*/}
 
       <div className="relative overflow-x-hidden overflow-y-hidden">
         <div className="fixed top-0 left-0 right-0 z-50">
@@ -370,7 +370,7 @@ export default function Home() {
                     transition={{ duration: 0.3, ease: "linear" }}
                     className="flex flex-col justify-center items-center"
                   >
-                    <h1 className="font-bold font-triplex-bold text-[clamp(2.75rem,8vw,8.9375rem)] leading-tight flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center">
+                    <h1 className="font-bold font-triplex-bold text-[clamp(2.75rem,8vw,8.9375rem)] leading-tight flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
                       <span
                         className={`${cyclingTexts[cycleIndex]?.mainColor} whitespace-nowrap`}
                       >
@@ -554,24 +554,7 @@ export default function Home() {
 
         <Sixthwo />
 
-        {/* WhatsApp floating button */}
-        <div className="fixed bottom-6 right-6 z-50">
-          <a
-            href="https://wa.me/XXXXXXXXXXX"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-          >
-            <Image
-              src="/whatsapp.gif"
-              alt="WhatsApp"
-              width={80}
-              height={80}
-              className=" drop-shadow-lg"
-              priority={false}
-            />
-          </a>
-        </div>
+        
       </div>
     </>
   );
