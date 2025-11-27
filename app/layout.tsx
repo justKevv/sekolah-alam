@@ -39,6 +39,7 @@ export default function RootLayout({
             aria-label="Chat on WhatsApp"
           >
             <Image
+              unoptimized
               src="/whatsapp.gif"
               alt="WhatsApp"
               width={80}

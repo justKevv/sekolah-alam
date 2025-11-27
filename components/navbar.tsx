@@ -271,6 +271,7 @@ export default function Navbar() {
             width={492}
             height={94}
             draggable={false}
+            unoptimized
             src="/logo.gif"
             alt="Logo"
             className="object-contain object-center h-full w-auto"

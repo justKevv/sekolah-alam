@@ -50,6 +50,26 @@ export default function Page() {
                     ? "custom-pink-SAI-2"
                     : ""
         }
+        children2={
+          activeTab === "kbtk" && (
+            <>
+              <Image
+                width={160}
+                height={100}
+                className="absolute w-30 h-auto -bottom-20 left-30 -rotate-20"
+                src={"/backpack.png"}
+                alt="backpack"
+              />
+              <Image
+                width={500}
+                height={500}
+                className="absolute w-40 h-auto -bottom-13 right-1/4 rotate-14"
+                src={"/book.png"}
+                alt="backpack"
+              />
+            </>
+          )
+        }
       >
         {activeTab === "kbtk" && (
           <>
