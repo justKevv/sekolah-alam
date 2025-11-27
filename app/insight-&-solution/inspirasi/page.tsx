@@ -1,37 +1,80 @@
+"use client";
+
+import { useState } from "react";
 import Navbar from "@/components/navbar";
 import PageHeader from "@/components/page-header/PageHeader";
 import Footer from "@/components/footer";
 import Image from "next/image";
 
 export default function Page() {
-  const articles = [
-    {
-      title: "Mengajar Tanpa Dinding: Ruang Kelas yang Hidup di Alam Terbuka",
-      date: "24 Januari 2026, 13:02",
-      image: "https://placehold.co/262x179",
-    },
-    {
-      title: "Mendidik Anak Berkarakter Luhur Sejak Dini di Sekolah Alam",
-      date: "24 Januari 2026, 13:02",
-      image: "https://placehold.co/262x179",
-    },
-    {
-      title: "Menanam Nilai Tanggung Jawab dan Empati Lewat Kegiatan Harian",
-      date: "24 Januari 2026, 13:02",
-      image: "https://placehold.co/262x179",
-    },
-    {
-      title: "Cerita dari Orang Tua: Kenapa Kami Memilih Sekolah Alam",
-      date: "24 Januari 2026, 13:02",
-      image: "https://placehold.co/262x179",
-    },
-  ];
+  const [activeTab, setActiveTab] = useState("Artikel");
+
+  const articlesByCategory = {
+    Berita: [
+      {
+        title: "Sekolah Alam Raih Penghargaan Pendidikan Terbaik 2025",
+        date: "25 Januari 2026, 10:30",
+        image: "https://placehold.co/262x179",
+      },
+      {
+        title: "Program Magang Siswa di Sekolah Alam Dimulai Semester Depan",
+        date: "24 Januari 2026, 14:15",
+        image: "https://placehold.co/262x179",
+      },
+    ],
+    Artikel: [
+      {
+        title: "Mengajar Tanpa Dinding: Ruang Kelas yang Hidup di Alam Terbuka",
+        date: "24 Januari 2026, 13:02",
+        image: "https://placehold.co/262x179",
+      },
+      {
+        title: "Mendidik Anak Berkarakter Luhur Sejak Dini di Sekolah Alam",
+        date: "24 Januari 2026, 13:02",
+        image: "https://placehold.co/262x179",
+      },
+      {
+        title: "Menanam Nilai Tanggung Jawab dan Empati Lewat Kegiatan Harian",
+        date: "24 Januari 2026, 13:02",
+        image: "https://placehold.co/262x179",
+      },
+    ],
+    Opini: [
+      {
+        title: "Pentingnya Pendidikan Karakter di Era Digital",
+        date: "23 Januari 2026, 11:45",
+        image: "https://placehold.co/262x179",
+      },
+      {
+        title: "Mengapa Alam adalah Guru Terbaik Anak-Anak",
+        date: "22 Januari 2026, 09:20",
+        image: "https://placehold.co/262x179",
+      },
+    ],
+    Blog: [
+      {
+        title: "Catatan Harian Kegiatan Belajar di Sekolah Alam",
+        date: "21 Januari 2026, 16:00",
+        image: "https://placehold.co/262x179",
+      },
+      {
+        title: "Tips Mendampingi Anak Belajar di Rumah",
+        date: "20 Januari 2026, 15:30",
+        image: "https://placehold.co/262x179",
+      },
+      {
+        title: "Testimonial Orang Tua Siswa Sekolah Alam",
+        date: "19 Januari 2026, 13:00",
+        image: "https://placehold.co/262x179",
+      },
+    ],
+  };
 
   const tabs = [
-    { name: "Berita", active: false },
-    { name: "Artikel", active: true },
-    { name: "Opini", active: false },
-    { name: "Blog", active: false },
+    { name: "Berita" },
+    { name: "Artikel" },
+    { name: "Opini" },
+    { name: "Blog" },
   ];
 
   const ArticleCard = ({
@@ -45,7 +88,7 @@ export default function Page() {
   }) => (
     <div
       data-state="Default"
-      className="flex-1 px-2.5 pt-2.5 pb-4 bg-white rounded-2xl outline outline-1 outline-offset-[-1px] outline-stone-300 inline-flex flex-col justify-start items-start gap-1"
+      className="w-80 h-82 px-2.5 pt-2.5 pb-4 bg-white rounded-2xl outline-1 outline-offset-[-1px] outline-stone-300 inline-flex flex-col justify-start items-start gap-1"
     >
       <Image
         width={262}
@@ -98,6 +141,9 @@ export default function Page() {
     </div>
   );
 
+  const articles =
+    articlesByCategory[activeTab as keyof typeof articlesByCategory] || [];
+
   return (
     <div className="w-full min-h-screen flex flex-col">
       <Navbar />
@@ -110,43 +156,39 @@ export default function Page() {
 
       <div className="w-full px-60 pt-10 pb-20 inline-flex flex-col justify-center items-start gap-6">
         <div className="size- inline-flex justify-start items-start gap-2">
-          {tabs.map((tab, index) => (
-            <div
-              key={index}
+          {tabs.map((tab) => (
+            <button
+              key={tab.name}
+              onClick={() => setActiveTab(tab.name)}
               className={`${
-                tab.active
+                activeTab === tab.name
                   ? "self-stretch px-10 py-2.5 bg-custom-hijau-SAI-400 rounded-3xl outline outline-1 outline-offset-[-1px] outline-custom-hijau-SAI-900"
                   : "size- px-10 py-2.5 bg-white rounded-3xl outline outline-1 outline-offset-[-1px] outline-neutral-500"
-              } flex justify-center items-center gap-2.5`}
+              } flex justify-center items-center gap-2.5 cursor-pointer transition-all duration-200`}
             >
               <div
                 className={`justify-center ${
-                  tab.active
+                  activeTab === tab.name
                     ? "text-custom-hijau-SAI-950 text-base font-medium font-formata leading-5"
                     : "text-neutral-500 text-base font-normal font-formata leading-6"
                 }`}
               >
                 {tab.name}
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
-        {[...Array(3)].map((_, rowIndex) => (
-          <div
-            key={rowIndex}
-            className="self-stretch inline-flex justify-start items-center gap-6"
-          >
-            {articles.map((article, colIndex) => (
-              <ArticleCard
-                key={`${rowIndex}-${colIndex}`}
-                title={article.title}
-                date={article.date}
-                image={article.image}
-              />
-            ))}
-          </div>
-        ))}
+        <div className="self-stretch inline-flex flex-wrap justify-start items-start gap-6">
+          {articles.map((article, colIndex) => (
+            <ArticleCard
+              key={colIndex}
+              title={article.title}
+              date={article.date}
+              image={article.image}
+            />
+          ))}
+        </div>
 
         <div className="self-stretch flex flex-col justify-start items-center gap-2.5">
           <div className="size- px-8 py-3.5 bg-orange-500 rounded-3xl shadow-[0px_2px_10px_0px_rgba(0,0,0,0.12)] shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] inline-flex justify-center items-center gap-2.5 overflow-hidden">
@@ -157,7 +199,7 @@ export default function Page() {
         </div>
       </div>
 
-      <Footer  />
+      <Footer />
     </div>
   );
 }
