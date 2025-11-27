@@ -275,7 +275,6 @@ export default function Navbar() {
             src="/logo.gif"
             alt="Logo"
             className="object-contain object-center h-full w-auto"
-            unoptimized={false}
           />
         </Link>
         <nav className="flex-1 flex items-center justify-center min-w-0 relative">
