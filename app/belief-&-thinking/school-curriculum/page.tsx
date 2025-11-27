@@ -1556,7 +1556,13 @@ export default function Page() {
 
           <div className="self-stretch px-56 py-16 bg-rose-50 inline-flex justify-start items-start gap-20">
             <div className="flex-1 self-stretch inline-flex flex-col justify-start items-start gap-6">
-              <div className="self-stretch h-80 bg-black/20 rounded-2xl" />
+              <Image
+                width={4000}
+                height={3000}
+                src={"/kurikulum/body-saibless-1.jpg"}
+                alt="saibless"
+                className="self-stretch h-80 object-cover rounded-2xl"
+              />
               <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
                 Pendekatan Belajar
               </div>
@@ -1579,7 +1585,13 @@ export default function Page() {
               </div>
             </div>
             <div className="w-96 inline-flex flex-col justify-start items-start gap-6">
-              <div className="self-stretch h-80 bg-black/20 rounded-2xl" />
+              <Image
+                width={4000}
+                height={3000}
+                src={"/kurikulum/body-saibless-2.jpg"}
+                alt="saibless"
+                className="self-stretch h-80 object-cover rounded-2xl"
+              />
               <div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
                 Kebijakan Mutu
               </div>
@@ -1611,34 +1623,52 @@ export default function Page() {
             </div>
             <div className="self-stretch inline-flex justify-start items-center gap-6">
               <div className="w-72 inline-flex flex-col justify-start items-start gap-6">
-                <img
-                  className="self-stretch h-52 rounded-2xl"
-                  src="https://placehold.co/282x207"
+                <Image
+                  width={4032}
+                  height={3024}
+                  alt="bottom1"
+                  className="self-stretch object-cover h-52 rounded-2xl"
+                  src="/kurikulum/bottom-saibless-1.jpg"
                 />
-                <img
-                  className="self-stretch h-52 rounded-2xl"
-                  src="https://placehold.co/282x207"
+                <Image
+                  width={4032}
+                  height={3024}
+                  alt="bottom2"
+                  className="self-stretch object-cover h-52 rounded-2xl"
+                  src="/kurikulum/bottom-saibless-2.png"
                 />
               </div>
               <div className="w-[486px] inline-flex flex-col justify-start items-start gap-6">
                 <div className="self-stretch inline-flex justify-start items-center gap-6">
-                  <img
-                    className="w-72 h-32 rounded-2xl"
-                    src="https://placehold.co/282x133"
+                  <Image
+                    width={4032}
+                    height={3024}
+                    alt="bottom3"
+                    className="w-72 h-32 object-cover rounded-2xl"
+                    src="/kurikulum/bottom-saibless-3.jpg"
                   />
-                  <img
-                    className="w-44 h-32 rounded-2xl"
-                    src="https://placehold.co/180x133"
+                  <Image
+                    width={3024}
+                    height={4032}
+                    alt="bottom4"
+                    className="w-44 h-32 object-cover rounded-2xl"
+                    src="/kurikulum/bottom-saibless-4.jpg"
                   />
                 </div>
-                <img
-                  className="self-stretch h-72 rounded-2xl"
-                  src="https://placehold.co/486x281"
+                <Image
+                  width={4096}
+                  height={2299}
+                  alt="bottom5"
+                  className="self-stretch h-72 object-cover rounded-2xl"
+                  src="/kurikulum/bottom-saibless-5.jpg"
                 />
               </div>
-              <img
-                className="size-96 rounded-2xl"
-                src="https://placehold.co/384x438"
+              <Image
+                width={3024}
+                height={4032}
+                alt="bottom6"
+                className="w-96 h-[28rem] object-cover rounded-2xl"
+                src="/kurikulum/bottom-saibless-6.jpg"
               />
             </div>
             +
