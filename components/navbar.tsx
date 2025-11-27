@@ -11,6 +11,7 @@ type DropdownSubItem = {
 type DropdownItem = {
   label: string;
   href: string;
+  target?: string;
   subItems?: DropdownSubItem[];
 };
 
@@ -94,7 +95,7 @@ const navItems: NavItem[] = [
       { label: "Program", href: "/impactful-actions/program" },
       { label: "Kegiatan", href: "/impactful-actions/kegiatan" },
       { label: "Karya", href: "/impactful-actions/karya" },
-      { label: "Wakaf", href: "https://www.wakafsai.org/" },
+      { label: "Wakaf", href: "https://www.wakafsai.org/", target: '_blank' },
     ],
   },
   {
@@ -369,6 +370,7 @@ export default function Navbar() {
                         >
                           <Link
                             href={dropdownItem.href}
+                            target={dropdownItem.target}
                             className="py-2 text-sm text-neutral-700 font-formata transition-colors duration-200 hover:text-custom-jingga-SAI-500 flex items-center font-medium"
                           >
                             {dropdownItem.label}
