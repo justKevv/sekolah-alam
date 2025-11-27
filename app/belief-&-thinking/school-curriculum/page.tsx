@@ -54,8 +54,8 @@ export default function Page() {
           activeTab === "kbtk" && (
             <>
               <Image
-                width={160}
-                height={100}
+                width={1024}
+                height={1536}
                 className="absolute w-30 h-auto -bottom-20 left-30 -rotate-20"
                 src={"/backpack.png"}
                 alt="backpack"
@@ -65,6 +65,23 @@ export default function Page() {
                 height={500}
                 className="absolute w-40 h-auto -bottom-13 right-1/4 rotate-14"
                 src={"/book.png"}
+                alt="backpack"
+              />
+            </>
+          ) || activeTab === "elementary" && (
+            <>
+              <Image
+                width={500}
+                height={500}
+                className="absolute w-38 h-auto -bottom-10 right-1/6 -rotate-0"
+                src={"/magnifying_glass.png"}
+                alt="backpack"
+              />
+              <Image
+                width={500}
+                height={500}
+                className="absolute w-40 h-auto top-1/4 -right-10 -rotate-18"
+                src={"/hat.png"}
                 alt="backpack"
               />
             </>
