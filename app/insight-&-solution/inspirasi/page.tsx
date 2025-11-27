@@ -162,8 +162,8 @@ export default function Page() {
               onClick={() => setActiveTab(tab.name)}
               className={`${
                 activeTab === tab.name
-                  ? "self-stretch px-10 py-2.5 bg-custom-hijau-SAI-400 rounded-3xl outline outline-1 outline-offset-[-1px] outline-custom-hijau-SAI-900"
-                  : "size- px-10 py-2.5 bg-white rounded-3xl outline outline-1 outline-offset-[-1px] outline-neutral-500"
+                  ? "self-stretch px-10 py-2.5 bg-custom-hijau-SAI-400 rounded-3xl outline-1 outline-offset-[-1px] outline-custom-hijau-SAI-900"
+                  : "size- px-10 py-2.5 bg-white rounded-3xl outline-1 outline-offset-[-1px] outline-neutral-500"
               } flex justify-center items-center gap-2.5 cursor-pointer transition-all duration-200`}
             >
               <div
@@ -191,7 +191,7 @@ export default function Page() {
         </div>
 
         <div className="self-stretch flex flex-col justify-start items-center gap-2.5">
-          <div className="size- px-8 py-3.5 bg-orange-500 rounded-3xl shadow-[0px_2px_10px_0px_rgba(0,0,0,0.12)] shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] inline-flex justify-center items-center gap-2.5 overflow-hidden">
+          <div className="size- px-8 py-3.5 bg-orange-500 rounded-3xl shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] inline-flex justify-center items-center gap-2.5 overflow-hidden">
             <div className="w-40 h-3.5 text-center justify-center text-white text-xs font-medium font-formata leading-4">
               Lebih Banyak
             </div>
