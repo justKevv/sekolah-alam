@@ -183,7 +183,7 @@ export default function Page() {
                   <br />
                 </span>
                 <span>
-                  "Bu, kapan kita ke kebun lagi?" — kalimat sederhana ini sering
+                  `&quot;`Bu, kapan kita ke kebun lagi?`&quot;` — kalimat sederhana ini sering
                   terdengar di antara tawa anak-anak. Bagi mereka, belajar bukan
                   beban, tapi petualangan. Setiap kegiatan, mulai dari menanam
                   sayur, mengamati serangga, hingga membuat kompos, menjadi
