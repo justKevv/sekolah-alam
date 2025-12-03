@@ -46,7 +46,7 @@ export default function Page() {
   const [title, setTitle] = useState<string | null>(null);
   const [body, setBody] = useState<PortableTextBlock[] | null>(null);
   const [date, setDate] = useState<string | null>(null);
-  const [image, setImage] = useState<string>("");
+  const [image, setImage] = useState<string | null>(null);
 
   useEffect(() => {
     const storedTitle = localStorage.getItem("articleTitle");
@@ -73,7 +73,7 @@ export default function Page() {
     <>
       <Navbar />
 
-      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-56 pt-8 sm:pt-16 md:pt-24 lg:pt-32 flex flex-col justify-center items-center gap-10 overflow-hidden">
+      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-60 pt-8 sm:pt-16 md:pt-24 lg:pt-32 flex flex-col justify-center items-center gap-10 overflow-hidden">
         <button
           onClick={previous}
           data-property-1="Frame 19967"
@@ -153,14 +153,21 @@ export default function Page() {
           </div>
         </div>
         <div className="w-full h-auto sm:h-64 md:h-80 lg:h-[456px] py-4 sm:py-6 md:py-8 lg:py-10 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-2xl inline-flex justify-center items-center gap-10 overflow-hidden">
-          <Image width={1600} height={1200} alt="prop"
-            className="w-full h-full object-cover rounded-lg"
-            src={image}
-          />
+          {image ? (
+            <Image width={1600} height={1200} alt="prop"
+              className="w-full h-full object-cover rounded-lg"
+              src={image}
+            />
+          ) : (
+            <div className="w-full h-full bg-neutral-200 rounded-lg flex items-center justify-center">
+              <span className="text-neutral-500">Loading image...</span>
+            </div>
+          )}
+
         </div>
       </div>
 
-      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-56 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
+      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-60 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
         <div className="w-full justify-start">
           <div className="text-neutral-600 text-base sm:text-lg font-normal font-formata leading-6 sm:leading-7 whitespace-pre-line">
             {body ? (
@@ -172,7 +179,7 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-56 pb-10 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-4 sm:gap-6">
+      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-60 pb-10 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-4 sm:gap-6">
         <div className="justify-start text-neutral-600 text-base sm:text-lg font-normal font-formata leading-6 sm:leading-7">
           Bagikan artikel ini:
         </div>
