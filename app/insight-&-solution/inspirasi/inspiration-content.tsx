@@ -10,7 +10,7 @@ interface Article {
   title: string;
   date: string;
   image: string;
-  body: any[];
+  body: Record<string, unknown>[];
 }
 
 interface ArticlesByCategoryProps {
@@ -57,7 +57,7 @@ export default function InspirationContent({
     date: string;
     image: string;
     link: string;
-    content: string;
+    content: Record<string, unknown>[];
   }) => {
     const handleCardClick = () => {
       localStorage.setItem("articleTitle", title);

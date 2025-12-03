@@ -5,24 +5,37 @@ import Navbar from "@/components/navbar";
 import { PortableText } from "next-sanity";
 import { useEffect, useState } from "react";
 
+type PortableTextBlock = {
+  _type: string;
+  _key: string;
+  style?: string;
+  children?: Array<{
+    _type: string;
+    _key: string;
+    text: string;
+    marks: string[];
+  }>;
+  markDefs: Array<{ _type: string; _key: string; [key: string]: unknown }>;
+};
+
 const portableTextComponents = {
   block: {
-    normal: ({ children }: { children: React.ReactNode }) => (
+    normal: ({ children }: { children?: React.ReactNode }) => (
       <p className="text-neutral-700 text-base sm:text-lg font-normal font-formata leading-7 sm:leading-8 mb-4 last:mb-0">
         {children}
       </p>
     ),
-    blockquote: ({ children }: { children: React.ReactNode }) => (
+    blockquote: ({ children }: { children?: React.ReactNode }) => (
       <blockquote className="border-l-4 border-custom-jingga-SAI-500 bg-orange-50 px-4 py-3 my-6 italic text-neutral-600">
         {children}
       </blockquote>
     ),
   },
   marks: {
-    em: ({ children }: { children: React.ReactNode }) => (
+    em: ({ children }: { children?: React.ReactNode }) => (
       <em className="italic">{children}</em>
     ),
-    strong: ({ children }: { children: React.ReactNode }) => (
+    strong: ({ children }: { children?: React.ReactNode }) => (
       <strong className="font-bold">{children}</strong>
     ),
   },
@@ -30,7 +43,7 @@ const portableTextComponents = {
 
 export default function Page() {
   const [title, setTitle] = useState<string | null>(null);
-  const [body, setBody] = useState<string | null>(null);
+  const [body, setBody] = useState<PortableTextBlock[] | null>(null);
   const [date, setDate] = useState<string | null>(null);
 
   useEffect(() => {
