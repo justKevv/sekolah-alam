@@ -2,17 +2,48 @@
 
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
+import { PortableText } from "next-sanity";
 import { useEffect, useState } from "react";
+
+const portableTextComponents = {
+  block: {
+    normal: ({ children }: { children: React.ReactNode }) => (
+      <p className="text-neutral-700 text-base sm:text-lg font-normal font-formata leading-7 sm:leading-8 mb-4 last:mb-0">
+        {children}
+      </p>
+    ),
+    blockquote: ({ children }: { children: React.ReactNode }) => (
+      <blockquote className="border-l-4 border-custom-jingga-SAI-500 bg-orange-50 px-4 py-3 my-6 italic text-neutral-600">
+        {children}
+      </blockquote>
+    ),
+  },
+  marks: {
+    em: ({ children }: { children: React.ReactNode }) => (
+      <em className="italic">{children}</em>
+    ),
+    strong: ({ children }: { children: React.ReactNode }) => (
+      <strong className="font-bold">{children}</strong>
+    ),
+  },
+};
 
 export default function Page() {
   const [title, setTitle] = useState<string | null>(null);
-  const [content, setContent] = useState<string | null>(null);
+  const [body, setBody] = useState<string | null>(null);
+  const [date, setDate] = useState<string | null>(null);
 
   useEffect(() => {
     const storedTitle = localStorage.getItem("articleTitle");
-    const storedContent = localStorage.getItem("articleContent");
+    const storedBody = localStorage.getItem("articleBody");
+    const storedDate = localStorage.getItem("articleDate");
     setTitle(storedTitle);
-    setContent(storedContent);
+    if (storedBody) {
+      setBody(JSON.parse(storedBody));
+    }
+    if (storedDate) {
+      setDate(storedDate);
+    }
   }, []);
 
   function previous() {
@@ -98,7 +129,7 @@ export default function Page() {
               </svg>
             </div>
             <div className="justify-start text-neutral-700 text-base font-normal font-formata leading-6">
-              24 Januari 2026, 13:02
+              {date}
             </div>
           </div>
         </div>
@@ -113,102 +144,10 @@ export default function Page() {
       <div className="w-full px-4 sm:px-8 md:px-16 lg:px-56 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
         <div className="w-full justify-start">
           <div className="text-neutral-600 text-base sm:text-lg font-normal font-formata leading-6 sm:leading-7 whitespace-pre-line">
-            {content || (
-              <>
-                <span>
-                  Siang tadi, saya mendapat pesan melalui WhatsApp dari Sanchia,
-                  salah satu lulusan pertama SAI Studio Alam yang kini belajar
-                  di University of British Columbia, Kanada. Dia mengingatkan
-                  kita pada satu hal penting:
-                  <br />
-                  <br />
-                  🌳{" "}
-                </span>
-                <span className="font-medium">
-                  Belajar Langsung dari Kehidupan
-                  <br />
-                </span>
-                <span>
-                  Bayangkan anak-anak duduk melingkar di bawah pohon rindang,
-                  mencatat bentuk daun sambil mendengarkan burung bernyanyi. Di
-                  sana mereka bukan hanya belajar tentang biologi, tetapi juga
-                  tentang rasa ingin tahu, ketekunan, dan rasa hormat terhadap
-                  ciptaan Tuhan.
-                  <br />
-                  Ketika pelajaran matematika dibawa ke kebun sekolah, angka
-                  bukan lagi sekadar simbol di buku — melainkan jumlah biji yang
-                  mereka tanam, panjang bedeng yang mereka ukur, dan hasil panen
-                  yang mereka hitung bersama. Setiap konsep menjadi pengalaman
-                  nyata, bukan hafalan semata.
-                  <br />
-                  <br />
-                  ☀️{" "}
-                </span>
-                <span className="font-medium">
-                  Ruang Kelas yang Bernapas
-                  <br />
-                </span>
-                <span>
-                  Di ruang kelas alam terbuka, udara segar dan sinar matahari
-                  menggantikan lampu neon dan pendingin ruangan. Anak-anak bebas
-                  bergerak, berlari, berdiskusi, atau bahkan diam merenung. Guru
-                  tidak hanya menjadi pengajar, tetapi juga fasilitator
-                  perjalanan belajar — menemani anak memahami dunia lewat
-                  pengamatan langsung. Penelitian menunjukkan, belajar di alam
-                  meningkatkan fokus, kreativitas, dan keseimbangan emosional
-                  anak. Di Sekolah Alam, ini bukan teori — ini adalah realitas
-                  harian.
-                  <br />
-                  <br />
-                  🌱{" "}
-                </span>
-                <span className="font-medium">
-                  Membentuk Karakter Lewat Alam
-                  <br />
-                </span>
-                <span>
-                  Setiap hujan yang turun mengajarkan kesabaran. Setiap benih
-                  yang tumbuh memberi pelajaran tentang harapan. Setiap hewan
-                  kecil yang ditemukan menumbuhkan empati dan rasa peduli.
-                  <br />
-                  Di alam terbuka, anak-anak belajar nilai kehidupan tanpa perlu
-                  diceramahi. Mereka tumbuh menjadi pribadi yang tangguh, rendah
-                  hati, dan sadar akan keterhubungan dengan lingkungan.
-                  <br />
-                  <br />
-                  🌈{" "}
-                </span>
-                <span className="font-medium">
-                  Menumbuhkan Cinta Belajar
-                  <br />
-                </span>
-                <span>
-                  `&quot;`Bu, kapan kita ke kebun lagi?`&quot;` — kalimat sederhana ini sering
-                  terdengar di antara tawa anak-anak. Bagi mereka, belajar bukan
-                  beban, tapi petualangan. Setiap kegiatan, mulai dari menanam
-                  sayur, mengamati serangga, hingga membuat kompos, menjadi
-                  pengalaman belajar yang menyenangkan dan bermakna.
-                  <br />
-                  Kami ingin setiap anak menemukan kegembiraan belajar, bukan
-                  karena nilai, tetapi karena rasa ingin tahu yang tumbuh dari
-                  hati.
-                  <br />
-                  <br />
-                  🌻{" "}
-                </span>
-                <span className="font-medium">
-                  Penutup: Alam, Guru Terbaik Kita
-                  <br />
-                </span>
-                <span>
-                  Sekolah Alam Indonesia percaya bahwa pendidikan terbaik adalah
-                  yang dekat dengan kehidupan. Dengan mengajar tanpa dinding,
-                  kami tidak hanya membuka ruang belajar — kami membuka hati,
-                  membuka pikiran, dan membuka masa depan. Karena sejatinya,
-                  alam tidak hanya menjadi tempat kita belajar, tapi juga guru
-                  yang mengajarkan makna menjadi manusia.
-                </span>
-              </>
+            {body ? (
+              <PortableText value={body} components={portableTextComponents} />
+            ) : (
+              <span>Loading...</span>
             )}
           </div>
         </div>
