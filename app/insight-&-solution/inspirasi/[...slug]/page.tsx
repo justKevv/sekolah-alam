@@ -3,6 +3,7 @@
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
 import { PortableText } from "next-sanity";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 type PortableTextBlock = {
@@ -45,17 +46,22 @@ export default function Page() {
   const [title, setTitle] = useState<string | null>(null);
   const [body, setBody] = useState<PortableTextBlock[] | null>(null);
   const [date, setDate] = useState<string | null>(null);
+  const [image, setImage] = useState<string>("");
 
   useEffect(() => {
     const storedTitle = localStorage.getItem("articleTitle");
     const storedBody = localStorage.getItem("articleBody");
     const storedDate = localStorage.getItem("articleDate");
+    const storedImage= localStorage.getItem("articleImage");
     setTitle(storedTitle);
     if (storedBody) {
       setBody(JSON.parse(storedBody));
     }
     if (storedDate) {
       setDate(storedDate);
+    }
+    if (storedImage) {
+      setImage(storedImage);
     }
   }, []);
 
@@ -147,9 +153,9 @@ export default function Page() {
           </div>
         </div>
         <div className="w-full h-auto sm:h-64 md:h-80 lg:h-[456px] py-4 sm:py-6 md:py-8 lg:py-10 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-2xl inline-flex justify-center items-center gap-10 overflow-hidden">
-          <img
+          <Image width={1600} height={1200} alt="prop"
             className="w-full h-full object-cover rounded-lg"
-            src="https://placehold.co/1200x456"
+            src={image}
           />
         </div>
       </div>

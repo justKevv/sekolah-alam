@@ -15,7 +15,7 @@ export default function FundamentalConceptPage() {
         decorationColor="custom-hijau-SAI-400"
       />
 
-      <div className="w-full max-w-[1440px] mx-auto px-4 pt-10 pb-20 flex justify-start items-start gap-14">
+      <div className="w-full px-60 mx-auto pt-10 pb-20 flex justify-start items-start gap-14">
         <div className="flex-1 flex flex-col justify-start items-start gap-6">
           <div className="self-stretch text-neutral-400 text-lg font-medium font-formata leading-6">
             Konsep Dasar

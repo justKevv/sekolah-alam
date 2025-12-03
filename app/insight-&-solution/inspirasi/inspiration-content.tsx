@@ -63,6 +63,7 @@ export default function InspirationContent({
       localStorage.setItem("articleTitle", title);
       localStorage.setItem("articleBody", JSON.stringify(content));
       localStorage.setItem("articleDate", date);
+      localStorage.setItem("articleImage", image);
     };
 
     return (

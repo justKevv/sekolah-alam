@@ -1,5 +1,10 @@
+import Footer from "@/components/footer";
+import Navbar from "@/components/navbar";
+
 export default function AboutPage() {
     return (
-        <div className="text-black">About Page</div>
+        <>
+          <Navbar/>
+        </>
     )
 }
