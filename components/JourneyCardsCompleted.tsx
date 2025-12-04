@@ -332,7 +332,7 @@ function JourneyKbtk({
                 router.push("/belief-&-thinking/school-curriculum");
                 onActivate();
               }}
-              className="bg-[#f76418] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#e55a15] transition-colors mt-2"
+              className="bg-[#f76418] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#e55a15] transition-colors mt-2 cursor-pointer"
             >
               <p className="font-formata leading-[1.16] not-italic text-[16px] text-center text-nowrap text-white whitespace-pre">
                 Selengkapnya
@@ -342,7 +342,7 @@ function JourneyKbtk({
         </div>
       ) : (
         <button
-          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)]"
+          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)] cursor-pointer"
           onClick={() => onActivate()}
           onMouseEnter={() => !isActive && setState("Hover")}
           onMouseLeave={() => !isActive && setState("Default")}
@@ -666,7 +666,7 @@ function JourneySd({
                 router.push("/belief-&-thinking/school-curriculum");
                 onActivate();
               }}
-              className="bg-[#52a228] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#458a1f] transition-colors mt-2"
+              className="bg-[#52a228] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#458a23] transition-colors mt-2 cursor-pointer"
             >
               <p className="font-formata leading-[1.16] not-italic text-[16px] text-center text-nowrap text-white whitespace-pre">
                 Selengkapnya
@@ -676,7 +676,7 @@ function JourneySd({
         </div>
       ) : (
         <button
-          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)]"
+          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)] cursor-pointer"
           onClick={() => onActivate()}
           onMouseEnter={() => !isActive && setState("Hover")}
           onMouseLeave={() => !isActive && setState("Default")}
@@ -1166,7 +1166,7 @@ function JourneyIst({
                   router.push("/belief-&-thinking/school-curriculum");
                   onActivate();
                 }}
-                className="bg-[#931cd8] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip px-[16px] py-[12px] relative rounded-[56px] shrink-0 hover:bg-[#7a17b5] transition-colors"
+                className="bg-[#931cd8] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#7d16ba] transition-colors mt-2 cursor-pointer"
               >
                 <p className="font-formata leading-[1.16] not-italic relative shrink-0 text-[14px] text-center text-nowrap text-white whitespace-pre">
                   Selengkapnya
@@ -1177,7 +1177,7 @@ function JourneyIst({
         </div>
       ) : (
         <button
-          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)]"
+          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)] cursor-pointer"
           onClick={() => onActivate()}
           onMouseEnter={() => setState("Hover")}
           onMouseLeave={() => setState("Default")}
@@ -1284,7 +1284,7 @@ function JourneySl({
                 router.push("/belief-&-thinking/school-curriculum");
                 onActivate();
               }}
-              className="bg-[#0a92ed] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#0880d4] transition-colors mt-2"
+              className="bg-[#0a92ed] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#0878c3] transition-colors mt-2 cursor-pointer"
             >
               <p className="font-formata leading-[1.16] not-italic text-[16px] text-center text-nowrap text-white whitespace-pre">
                 Selengkapnya
@@ -1294,7 +1294,7 @@ function JourneySl({
         </div>
       ) : (
         <button
-          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)]"
+          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)] cursor-pointer"
           onClick={() => onActivate()}
           onMouseEnter={() => !isActive && setState("Hover")}
           onMouseLeave={() => !isActive && setState("Default")}
@@ -1390,7 +1390,7 @@ function JourneyBless({
                 router.push("/belief-&-thinking/school-curriculum");
                 onActivate();
               }}
-              className="bg-[#ae1e3d] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#951935] transition-colors mt-2"
+              className="bg-[#ae1e3d] box-border content-stretch flex gap-[10px] items-center justify-center overflow-clip p-[16px] relative rounded-[56px] shrink-0 hover:bg-[#931a35] transition-colors mt-2 cursor-pointer"
             >
               <p className="font-formata leading-[1.16] not-italic text-[16px] text-center text-nowrap text-white whitespace-pre">
                 Selengkapnya
@@ -1400,7 +1400,7 @@ function JourneyBless({
         </div>
       ) : (
         <button
-          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)]"
+          className="absolute inset-0 w-full h-full transition-all duration-300 hover:shadow-[10px_10px_0.4px_0px_rgba(0,0,0,0.3)] cursor-pointer"
           onClick={() => onActivate()}
           onMouseEnter={() => !isActive && setState("Hover")}
           onMouseLeave={() => !isActive && setState("Default")}
