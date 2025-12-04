@@ -60,6 +60,14 @@ export default function Page() {
               </div>
             </button>
           </div>
+          <div className="w-full sm:px-6 md:px-8 lg:px-16 xl:px-20 pt-6 pb-16 flex flex-col justify-center items-center gap-8 md:gap-16">
+            <div className="w-full text-neutral-600 text-2xl md:text-3xl font-medium font-formata leading-8 text-start">Partner Kami</div>
+            <div className="w-full flex flex-col sm:flex-row justify-between items-center flex-wrap gap-6 md:gap-8">
+              <Image width={400} height={140} className="w-56 sm:w-64 md:w-80 h-auto" src="/antam.png" alt="Partner 1" />
+              <Image width={1280} height={374} className="w-56 sm:w-64 md:w-80 h-auto" src="/mandiri.png" alt="Partner 2" />
+              <Image width={329} height={93} className="w-56 sm:w-64 md:w-80 h-auto" src="/emob.png" alt="Partner 3" />
+            </div>
+          </div>
         </div>
       </div>
 
