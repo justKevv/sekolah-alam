@@ -101,7 +101,7 @@ export default function Second({
       }}
     >
       <motion.div
-        className="absolute z-30 left-18 bottom-0 md:left-23 opacity-100 select-none"
+        className="absolute z-30 left-10 bottom-0 md:left-13 opacity-100 select-none"
         style={{ y: kidsY }}
       >
         <Image
