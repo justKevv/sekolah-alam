@@ -53,6 +53,7 @@ export default function HomeCardsSection() {
               remove: /[*+~.()'"!:@]/g,
             }),
           })) || [];
+        
         setFeaturedPosts(transformedPosts);
       } catch (error) {
         console.error("Error fetching featured posts: ", error);

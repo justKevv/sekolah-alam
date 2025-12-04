@@ -271,12 +271,13 @@ export default function Home() {
   // Kids image: simple upward motion only (no opacity/scale changes)
   // Starts lower (positive translateY) and settles at 0 in its current absolute position
   // Increased starting offset so it begins further down (larger positive translateY)
-  const kidsYRaw = useTransform(smoothScrollY, [200, 680], [500, -400]);
-  const kidsY = useSpring(kidsYRaw, {
-    stiffness: 180,
-    damping: 24,
-    mass: 0.55,
-  });
+  const kidsYRaw = useTransform(smoothScrollY, [200, 680], [400, -400]);
+    const kidsY = useSpring(kidsYRaw, {
+      stiffness: 180,
+      damping: 24,
+      mass: 0.55,
+    });
+
 
   return (
     <>
