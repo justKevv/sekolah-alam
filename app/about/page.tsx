@@ -3,7 +3,7 @@
 import Navbar from "@/components/navbar";
 import useSmoothScroll from "@/components/useSmoothScroll";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useScroll, useTransform } from "framer-motion";
 
@@ -12,6 +12,25 @@ export default function AboutPage() {
   const [showNewCards, setShowNewCards] = useState(true);
   const [windowWidth, setWindowWidth] = useState(0);
   const { scrollY } = useScroll();
+  const timelineScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollTimelineLeft = () => {
+    if (timelineScrollRef.current) {
+      timelineScrollRef.current.scrollBy({
+        left: -400,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const scrollTimelineRight = () => {
+    if (timelineScrollRef.current) {
+      timelineScrollRef.current.scrollBy({
+        left: 400,
+        behavior: "smooth",
+      });
+    }
+  };
   
   // IMAN/IHSAN text toggle - when showNewCards is false, show IHSAN
   const imanText = !showNewCards ? "IHSAN" : "IMAN";
@@ -49,10 +68,10 @@ export default function AboutPage() {
 
   
   // Fade out first mountain when entering third section
-  const mountainOpacity = useTransform(scrollY, [1655, 1700], [1, 0.1]);
+  const mountainOpacity = useTransform(scrollY, [1700, 1800], [1, 0.1]);
   
   // Scale up first mountain while fading out
-  const mountainScaleTransform = useTransform(scrollY, [1400, 1700], [1.7, 2]);
+  const mountainScaleTransform = useTransform(scrollY, [1400, 1700], [1.7, 1.7]);
   
   // Scale up mountain2 while fading in
   const mountain2Scale = useTransform(scrollY, [1500, 1700], [0.3, 1.5]);
@@ -246,7 +265,7 @@ export default function AboutPage() {
         <div
           className="absolute size-auto inline-flex flex-col justify-start items-end gap-4 lg:gap-6 pointer-events-auto"
           style={{
-            right: "clamp(20px, 28vw, 500px)",
+            right: "clamp(20px, 35vw, 500px)",
             top: "clamp(500px, 65vh, 700px)",
           }}
         >
@@ -262,7 +281,7 @@ export default function AboutPage() {
         <div
           className="absolute size-auto inline-flex flex-col justify-start items-end gap-4 lg:gap-6 pointer-events-auto"
           style={{
-            right: "clamp(20px, 33vw, 400px)",
+            right: "clamp(20px, 40vw, 400px)",
             top: "clamp(250px, 35vh, 350px)",
           }}
         >
@@ -389,7 +408,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(150px, 25vw, 400px)",
+                  right: "clamp(150px, 35vw, 500px)",
                   top: "clamp(-50px, 0vh, 50px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -408,7 +427,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(60px, 24vw, 490px)",
+                  right: "clamp(60px, 35vw, 590px)",
                   top: "clamp(100px, 18vh, 250px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -427,7 +446,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(150px, 33vw, 630px)",
+                  right: "clamp(150px, 43vw, 730px)",
                   top: "clamp(180px, 30vh, 380px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -446,7 +465,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(170px, 38vw, 680px)",
+                  right: "clamp(170px, 48vw, 780px)",
                   top: "clamp(300px, 45vh, 500px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -465,7 +484,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(300px, 45vw, 700px)",
+                  right: "clamp(300px, 55vw, 800px)",
                   top: "clamp(460px, 62vh, 610px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -493,7 +512,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(150px, 25vw, 400px)",
+                  right: "clamp(150px, 35vw, 500px)",
                   top: "clamp(50px, 10vh, 150px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -515,7 +534,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(120px, 32vw, 570px)",
+                  right: "clamp(120px, 42vw, 670px)",
                   top: "clamp(200px, 28vh, 350px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -537,7 +556,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(220px, 45vw, 700px)",
+                  right: "clamp(220px, 55vw, 800px)",
                   top: "clamp(380px, 50vh, 580px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -559,7 +578,7 @@ export default function AboutPage() {
               <div
                 className="absolute size-auto inline-flex flex-col justify-start items-end pointer-events-auto"
                 style={{
-                  right: "clamp(240px, 50vw, 750px)",
+                  right: "clamp(240px, 60vw, 850px)",
                   top: "clamp(550px, 70vh, 750px)",
                   gap: "clamp(8px, 1.5vw, 12px)",
                 }}
@@ -612,6 +631,7 @@ export default function AboutPage() {
           style={{
             left: "clamp(100px, 15vw, 200px)",
             top: "clamp(120px, 15vh, 200px)",
+            zIndex: 20,
           }}
         >
           <div className="left-0 top-0 absolute justify-start text-white text-6xl font-medium font-formata leading-[66.12px]">
@@ -620,7 +640,8 @@ export default function AboutPage() {
         </div>
 
         {/* Timeline Image - Scrollable Horizontally */}
-        <div className="absolute inset-0 w-full h-full overflow-x-auto overflow-y-auto pointer-events-auto pt-48 pl-48">
+        {/* Timeline Scroll Container */}
+        <div className="absolute inset-0 w-full h-full overflow-x-auto overflow-y-auto pointer-events-auto pt-48 pl-48" ref={timelineScrollRef} style={{ zIndex: 20 }}>
           <div className="inline-block scale-100 origin-left min-w-max">
             <Image
               src="/about/Frame 139.png"
@@ -631,6 +652,56 @@ export default function AboutPage() {
             />
           </div>
         </div>
+
+        {/* Left Scroll Button */}
+        <button
+          onClick={scrollTimelineLeft}
+          className="absolute left-8 top-1/2 -translate-y-1/2 z-50 size-12 sm:size-16 flex-shrink-0 bg-white/70 rounded-full inline-flex justify-center items-center cursor-pointer hover:bg-white transition-colors shadow-md pointer-events-auto"
+        >
+          <div className="flex justify-center items-center">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-6 h-6 sm:w-8 sm:h-8 rotate-180"
+            >
+              <path
+                d="M24 48L40 32L24 16"
+                stroke="#07294A"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        </button>
+
+        {/* Right Scroll Button */}
+        <button
+          onClick={scrollTimelineRight}
+          className="absolute right-8 top-1/2 -translate-y-1/2 z-50 size-12 sm:size-16 flex-shrink-0 bg-white/70 rounded-full inline-flex justify-center items-center cursor-pointer hover:bg-white transition-colors shadow-md pointer-events-auto"
+        >
+          <div className="flex justify-center items-center">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-6 h-6 sm:w-8 sm:h-8"
+            >
+              <path
+                d="M24 48L40 32L24 16"
+                stroke="#07294A"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+        </button>
       </div>
 
       {/* Fourth Section - Dark Background */}

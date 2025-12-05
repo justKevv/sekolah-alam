@@ -174,7 +174,7 @@ export default function Page() {
             ref={scrollContainerRef}
             className="w-full px-14 sm:px-20 p-4 bg-neutral-50 rounded-2xl outline outline-1 outline-offset-[-1px] outline-zinc-300 flex justify-start items-start gap-4 overflow-x-auto scroll-smooth"
           >
-            <Link href="https://www.sai-cipedak.sch.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="https://www.sai-cipedak.sch.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -197,7 +197,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="https://saicibinong.org/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="https://saicibinong.org/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -219,7 +219,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="https://www.saistudioalam.sch.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="https://www.saistudioalam.sch.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -243,7 +243,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="https://www.saimeruyung.sch.id/en" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="https://www.saimeruyung.sch.id/en" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -265,7 +265,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="https://saisukabumi.sch.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="https://saisukabumi.sch.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -287,7 +287,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="#" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="#" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -309,7 +309,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="#" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="#" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -331,7 +331,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="https://saipekanbaru.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="https://saipekanbaru.id/" target="_blank" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
@@ -353,7 +353,7 @@ export default function Page() {
                 </div>
               </div>
             </Link>
-            <Link href="https://saiedusport.org/" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity" data-property-1="Frame 6573">
+            <Link href="https://saiedusport.org/" className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer" data-property-1="Frame 6573">
               <div className="size- inline-flex flex-col justify-start items-start gap-4">
                 <div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
                   <div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
