@@ -717,7 +717,7 @@ export default function AboutPage() {
           <div className="self-stretch flex flex-col justify-start items-start gap-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 w-full">
               <div className="flex flex-col justify-start items-start gap-3.5">
-                <Image width={1400} height={1400} alt="Profile" className="w-full h-60 rounded-2xl object-cover object-top" src="/about/profile/1.png" />
+                <Image width={1400} height={1400} alt="Profile" className="w-full h-60 rounded-2xl object-cover object-top bg-white" src="/about/profile/1.png" />
                 <div className="self-stretch flex flex-col justify-start items-start gap-2">
                   <div className="self-stretch justify-start text-custom-biru-SAI-300 text-2xl font-medium font-formata leading-7">Tri Puji Hindarsih<br/>(Bu Cache)</div>
                   <div className="self-stretch justify-start text-neutral-200 text-base font-normal font-formata leading-6">President Director of Sekolah Alam Indonesia</div>
