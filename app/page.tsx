@@ -23,29 +23,29 @@ import useParallaxAnimation from "@/components/useParallaxAnimation";
 
 export default function Home() {
   // // State to track if loading screen should be shown
-  // const [showLoadingScreen, setShowLoadingScreen] = useState(true);
+  const [showLoadingScreen, setShowLoadingScreen] = useState(true);
 
   // Initialize smooth scrolling
   useSmoothScroll();
 
-  // useEffect(() => {
-  //   // Check if user has already seen the loading screen in this session
-  //   const hasSeenLoadingScreen = sessionStorage.getItem("hasSeenLoadingScreen");
+  useEffect(() => {
+    // Check if user has already seen the loading screen in this session
+    const hasSeenLoadingScreen = sessionStorage.getItem("hasSeenLoadingScreen");
 
-  //   if (hasSeenLoadingScreen) {
-  //     // User has already seen the loading screen, don't show it again
-  //     setShowLoadingScreen(false);
-  //   } else {
-  //     // First time visiting, mark that they've seen it
-  //     sessionStorage.setItem("hasSeenLoadingScreen", "true");
-  //     // Show loading screen briefly, then hide it
-  //     const timer = setTimeout(() => {
-  //       setShowLoadingScreen(false);
-  //     }, 3000); // Adjust timing based on your LoadingScreen duration
+    if (hasSeenLoadingScreen) {
+      // User has already seen the loading screen, don't show it again
+      setShowLoadingScreen(false);
+    } else {
+      // First time visiting, mark that they've seen it
+      sessionStorage.setItem("hasSeenLoadingScreen", "true");
+      // Show loading screen briefly, then hide it
+      const timer = setTimeout(() => {
+        setShowLoadingScreen(false);
+      }, 3000); // Adjust timing based on your LoadingScreen duration
 
-  //     return () => clearTimeout(timer);
-  //   }
-  // }, []);
+      return () => clearTimeout(timer);
+    }
+  }, []);
 
   const { scrollY } = useScroll();
   const [isMuted, setIsMuted] = useState(true);
@@ -281,7 +281,7 @@ export default function Home() {
 
   return (
     <>
-     {/*<LoadingScreen />*/}
+     {showLoadingScreen && <LoadingScreen />}
 
       <div className="relative overflow-x-hidden overflow-y-hidden">
         <div className="fixed top-0 left-0 right-0 z-50">
