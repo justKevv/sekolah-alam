@@ -875,7 +875,7 @@ export default function AboutPage() {
                 </div>
               </div>
               <div className="flex flex-col justify-start items-start gap-3.5">
-                <div className="w-full h-60 bg-neutral-400 rounded-2xl" />
+                <Image width={1400} height={1400} alt="Profile" className="w-full h-60 rounded-2xl object-cover object-center" src="/about/profile/leader.jpeg" />
                 <div className="self-stretch flex flex-col justify-start items-start gap-2">
                   <div className="self-stretch justify-start text-custom-biru-SAI-300 text-2xl font-medium font-formata leading-7">Rahmat Taufik</div>
                   <div className="self-stretch justify-start text-neutral-200 text-base font-normal font-formata leading-6">Principal SAI Sukabumi</div>
