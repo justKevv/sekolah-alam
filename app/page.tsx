@@ -504,11 +504,12 @@ export default function Home() {
 
         {/* Home Cards Section with Parallax - positioned below the hero section */}
         <div
-          className="relative z-30 pt-94 md:pt-[26rem] xl:pt-[30rem]"
+          className="relative z-30 pt-94 md:pt-104 xl:pt-120"
           data-section="cards"
         >
           <HomeCardsSection />
         </div>
+        
 
         <div className="fixed top-[80px] -left-24 pointer-events-none select-none -z-1">
           <Image
