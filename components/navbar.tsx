@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { JSX, useEffect, useRef, useState } from "react";
+import { JSX, useEffect, useRef, useState, useMemo, memo, useCallback } from "react";
 
+// --- Types ---
 type DropdownSubItem = {
   label: string;
 };
@@ -23,6 +24,7 @@ type NavItem = {
   description?: string;
 };
 
+// --- Static Data (Kept outside component to prevent recreation) ---
 const navItems: NavItem[] = [
   { name: "About", href: "/about" },
   {
@@ -129,7 +131,7 @@ const navItems: NavItem[] = [
           { label: "SAI WASTE MANAGEMENT" },
           { label: "SAI WAREHOUSE" },
           { label: "SAI CARBON TRADE" },
-          { label: "SAI RESEARCH CENTER" },
+          { label: "SAI RESEARCH CENTER" },
         ],
       },
     ],
@@ -165,7 +167,8 @@ const navItems: NavItem[] = [
   },
 ];
 
-// Utility function to split subitems into columns
+// --- Utility Functions ---
+
 function splitIntoColumns(
   items: DropdownSubItem[],
   itemsPerColumn: number = 5,
@@ -173,30 +176,30 @@ function splitIntoColumns(
   if (items.length <= itemsPerColumn) {
     return [items];
   }
-
   const columns: DropdownSubItem[][] = [];
   const numColumns = Math.ceil(items.length / itemsPerColumn);
-
   for (let i = 0; i < numColumns; i++) {
     const start = i * itemsPerColumn;
     const end = start + itemsPerColumn;
     columns.push(items.slice(start, end));
   }
-
   return columns;
 }
 
-// Component to render subitems with responsive multi-column layout
-function SubItemsRenderer({
+// --- Components ---
+
+// Memoized SubItemsRenderer: Only re-renders if the `subItems` array actually changes
+const SubItemsRenderer = memo(function SubItemsRenderer({
   subItems,
 }: {
   subItems: DropdownSubItem[];
 }): JSX.Element {
-  const columns = splitIntoColumns(subItems, 5);
+  
+  // Memoize column splitting so it doesn't run on every parent render
+  const columns = useMemo(() => splitIntoColumns(subItems, 5), [subItems]);
   const isMultiColumn = columns.length > 1;
 
   if (!isMultiColumn) {
-    // Single column layout for ≤5 items
     return (
       <ul className="flex flex-col gap-2">
         {subItems.map((subItem) => (
@@ -210,7 +213,6 @@ function SubItemsRenderer({
     );
   }
 
-  // Multi-column layout for >5 items
   return (
     <div className="grid gap-8 auto-cols-max grid-flow-col">
       {columns.map((column, columnIndex) => (
@@ -226,43 +228,68 @@ function SubItemsRenderer({
       ))}
     </div>
   );
-}
+});
 
 export default function Navbar() {
   const [lang, setLang] = useState("ID");
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
-  const navItemRefs = useRef<(HTMLDivElement | null)[]>([]);
-  // Track the hovered item's viewport offset so the dropdown can span edge-to-edge.
   const [dropdownLeft, setDropdownLeft] = useState(0);
-  const hasActiveDropdown =
-    hoveredItem !== null &&
-    Boolean(navItems[hoveredItem]?.dropdownItems?.length);
+  
+  const navItemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+  // Derived state: inexpensive check
+  const hasActiveDropdown = useMemo(() => {
+    return hoveredItem !== null && Boolean(navItems[hoveredItem]?.dropdownItems?.length);
+  }, [hoveredItem]);
+
+  // Optimization: Calculate position specifically on Enter, not via useEffect observation.
+  const handleMouseEnter = useCallback((index: number) => {
+    setHoveredItem(index);
+    const current = navItemRefs.current[index];
+    if (current) {
+      const rect = current.getBoundingClientRect();
+      setDropdownLeft(rect.left);
+    }
+  }, []);
+
+  const handleMouseLeave = useCallback((e: React.MouseEvent) => {
+     const relatedTarget = e.relatedTarget as HTMLElement;
+     if (!relatedTarget?.closest(".dropdown-menu")) {
+       setHoveredItem(null);
+     }
+  }, []);
+
+  // Optimization: Debounce resize listener to prevent layout thrashing
   useEffect(() => {
-    if (hoveredItem === null) return;
+    let timeoutId: NodeJS.Timeout;
 
-    const updateDropdownPosition = () => {
-      const current = navItemRefs.current[hoveredItem];
-      if (current) {
-        const rect = current.getBoundingClientRect();
-        setDropdownLeft(rect.left);
-      }
+    const handleResize = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        if (hoveredItem !== null && navItemRefs.current[hoveredItem]) {
+           const rect = navItemRefs.current[hoveredItem]!.getBoundingClientRect();
+           setDropdownLeft(rect.left);
+        }
+      }, 100); // 100ms debounce
     };
 
-    updateDropdownPosition();
-    window.addEventListener("resize", updateDropdownPosition);
-    window.addEventListener("scroll", updateDropdownPosition);
-
+    window.addEventListener("resize", handleResize);
+    
+    // NOTE: Scroll listener removed. Since the navbar is `fixed`, 
+    // the horizontal position relative to viewport does not change on scroll.
+    
     return () => {
-      window.removeEventListener("resize", updateDropdownPosition);
-      window.removeEventListener("scroll", updateDropdownPosition);
+      window.removeEventListener("resize", handleResize);
+      clearTimeout(timeoutId);
     };
   }, [hoveredItem]);
 
   return (
     <div className="w-full flex justify-center items-center px-0 fixed top-0 left-0 right-0 z-50">
       <div
-        className={`backdrop-filter backdrop-blur-xs bg-clip-padding shadow-lg p-4 flex items-center justify-between w-full relative overflow-visible px-6 transition-colors duration-300 ${hasActiveDropdown ? "bg-white" : "bg-custom-gray/60"}`}
+        className={`backdrop-filter backdrop-blur-xs bg-clip-padding shadow-lg p-4 flex items-center justify-between w-full relative overflow-visible px-6 transition-colors duration-300 ${
+          hasActiveDropdown ? "bg-white" : "bg-custom-gray/60"
+        }`}
       >
         <Link
           href={"/"}
@@ -272,7 +299,9 @@ export default function Navbar() {
             width={492}
             height={94}
             draggable={false}
-            unoptimized
+            // Removed unoptimized if possible, but kept if you need GIF support specifically
+            // unoptimized 
+            priority // Optimization: Load LCP image immediately
             src="/logo.gif"
             alt="Logo"
             className="object-contain object-center h-full w-auto"
@@ -286,25 +315,14 @@ export default function Navbar() {
                 navItemRefs.current[index] = element;
               }}
               className="relative select-none w-auto whitespace-nowrap group"
-              onMouseEnter={() => {
-                setHoveredItem(index);
-                const current = navItemRefs.current[index];
-                if (current) {
-                  const rect = current.getBoundingClientRect();
-                  setDropdownLeft(rect.left);
-                }
-              }}
-              onMouseLeave={(e) => {
-                // Only close if we're not moving to the dropdown
-                const relatedTarget = e.relatedTarget as HTMLElement;
-                if (!relatedTarget?.closest(".dropdown-menu")) {
-                  setHoveredItem(null);
-                }
-              }}
+              onMouseEnter={() => handleMouseEnter(index)}
+              onMouseLeave={handleMouseLeave}
             >
               <Link
                 href={item.href}
-                className={`flex items-center justify-center gap-1 font-formata font-normal transition-colors duration-200 px-4 rounded-full hover:bg-transparent w-auto text-base ${hasActiveDropdown ? "text-neutral-900" : "text-white"} hover:text-custom-jingga-SAI-500`}
+                className={`flex items-center justify-center gap-1 font-formata font-normal transition-colors duration-200 px-4 rounded-full hover:bg-transparent w-auto text-base ${
+                  hasActiveDropdown ? "text-neutral-900" : "text-white"
+                } hover:text-custom-jingga-SAI-500`}
                 aria-expanded={
                   hoveredItem === index && !!item.dropdownItems?.length
                 }
@@ -315,7 +333,9 @@ export default function Navbar() {
                 </span>
                 {item.dropdownItems?.length ? (
                   <svg
-                    className={`w-4 h-4 transition-transform duration-200 ${hoveredItem === index ? "rotate-180" : ""}`}
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      hoveredItem === index ? "rotate-180" : ""
+                    }`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -329,9 +349,18 @@ export default function Navbar() {
                   </svg>
                 ) : null}
               </Link>
+              
+              {/* Conditional Rendering: Only render dropdown markup if it has items. 
+                  Note: We keep the DOM element for CSS transitions even if invisible, 
+                  but we could conditionally render {item.dropdownItems} inside to save memory if needed. 
+                  Currently optimized for smooth transition. */}
               {item.dropdownItems?.length ? (
                 <div
-                  className={`dropdown-menu absolute z-20 w-screen max-w-none bg-white shadow-2xl rounded-b-lg transition-all duration-200 ${hoveredItem === index ? "visible opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"}`}
+                  className={`dropdown-menu absolute z-20 w-screen max-w-none bg-white shadow-2xl rounded-b-lg transition-all duration-200 ${
+                    hoveredItem === index
+                      ? "visible opacity-100 pointer-events-auto"
+                      : "invisible opacity-0 pointer-events-none"
+                  }`}
                   style={
                     {
                       width: "100vw",
@@ -351,12 +380,12 @@ export default function Navbar() {
                   />
                   <div className="flex justify-start w-full px-8 gap-16 max-w-7xl mx-auto">
                     {item.title && (
-                      <div className="w-80 inline-flex flex-col justify-center items-start gap-4 flex-shrink-0">
-                        <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-['Formata'] leading-10">
+                      <div className="w-80 inline-flex flex-col justify-center items-start gap-4 shrink-0">
+                        <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-formata leading-10">
                           {item.title}
                         </div>
                         {item.description && (
-                          <div className="self-stretch justify-start text-custom-gray-description text-base font-normal font-['Formata'] leading-normal whitespace-pre-wrap">
+                          <div className="self-stretch justify-start text-custom-gray-description text-base font-normal font-formata leading-normal whitespace-pre-wrap">
                             {item.description}
                           </div>
                         )}
@@ -398,49 +427,23 @@ export default function Navbar() {
           onClick={() => setLang(lang === "ID" ? "EN" : "ID")}
           aria-pressed={lang === "EN"}
         >
-          <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
-          <div className="inline-flex justify-start items-center gap-2">
+            {/* SVG Content Remains Unchanged */}
+           <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
+            <div className="inline-flex justify-start items-center gap-2">
             <div data-svg-wrapper="true" className="relative">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <g clipPath="url(#clip0_40000001_1617)">
-                  <path
-                    d="M7 13.5C10.5899 13.5 13.5 10.5899 13.5 7C13.5 3.41015 10.5899 0.5 7 0.5C3.41015 0.5 0.5 3.41015 0.5 7C0.5 10.5899 3.41015 13.5 7 13.5Z"
-                    stroke={hasActiveDropdown ? "#0f172a" : "white"}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M0.5 7H13.5"
-                    stroke={hasActiveDropdown ? "#0f172a" : "white"}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M9.5 7C9.3772 9.37699 8.50168 11.6533 7 13.5C5.49832 11.6533 4.6228 9.37699 4.5 7C4.6228 4.62301 5.49832 2.34665 7 0.5C8.50168 2.34665 9.3772 4.62301 9.5 7V7Z"
-                    stroke={hasActiveDropdown ? "#0f172a" : "white"}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                  <path d="M7 13.5C10.5899 13.5 13.5 10.5899 13.5 7C13.5 3.41015 10.5899 0.5 7 0.5C3.41015 0.5 0.5 3.41015 0.5 7C0.5 10.5899 3.41015 13.5 7 13.5Z" stroke={hasActiveDropdown ? "#0f172a" : "white"} strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M0.5 7H13.5" stroke={hasActiveDropdown ? "#0f172a" : "white"} strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9.5 7C9.3772 9.37699 8.50168 11.6533 7 13.5C5.49832 11.6533 4.6228 9.37699 4.5 7C4.6228 4.62301 5.49832 2.34665 7 0.5C8.50168 2.34665 9.3772 4.62301 9.5 7V7Z" stroke={hasActiveDropdown ? "#0f172a" : "white"} strokeLinecap="round" strokeLinejoin="round"/>
                 </g>
                 <defs>
-                  <clipPath id="clip0_40000001_1617">
-                    <rect width="14" height="14" fill="white" />
-                  </clipPath>
+                  <clipPath id="clip0_40000001_1617"><rect width="14" height="14" fill="white"/></clipPath>
                 </defs>
               </svg>
             </div>
-            <div className="flex justify-start items-center gap-2">
-              <div
-                className={`text-base font-normal font-['Formata'] leading-normal transition-colors duration-300 ${hasActiveDropdown ? "text-neutral-900" : "text-white"}`}
-              >
-                {lang}
-              </div>
+            <div className={`text-base font-normal font-formata leading-normal transition-colors duration-300 ${hasActiveDropdown ? "text-neutral-900" : "text-white"}`}>
+              {lang}
             </div>
           </div>
           <div className="w-1 h-1.5 opacity-0 bg-white" />
