@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#04262A] text-white px-8 py-16 lg:px-20 lg:py-24 font-formata">
+    <footer className="w-full bg-[#04262A] text-white px-8 py-16 lg:px-20 lg:py-24 font-formata relative z-20">
       <div className="max-w-[1440px] mx-auto">
         
         {/* Main Links Grid */}
