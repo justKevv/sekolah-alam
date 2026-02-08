@@ -14,19 +14,23 @@ export default function PageHeader({
   textColor = "text-white",
 }: PageHeaderProps) {
   return (
-    <div
-      className={`w-full px-20 pt-32 pb-6 ${backgroundColor} flex justify-start items-center gap-10 overflow-hidden flex-1`}
+    <header
+      className={`w-full h-auto ${backgroundColor} pt-16 sm:pt-24 md:pt-32 lg:pt-36 px-4 sm:px-6 md:px-12 lg:px-20 pb-4 sm:pb-5 md:pb-6 mx-auto flex justify-center items-center relative overflow-hidden`}
     >
       <div
-        className={`flex-1 p-10 relative ${backgroundColor} rounded-2xl flex justify-start items-center gap-10`}
+        className={`relative w-full max-w-[1440px] p-4 sm:p-6 md:p-8 lg:p-10 rounded-lg sm:rounded-xl md:rounded-2xl flex flex-col sm:flex-col md:flex-row lg:flex-row justify-between items-start md:items-end gap-4 md:gap-0`}
       >
+        {/* Title Container */}
         <div
-          className={`w-[1176px] ml-32 justify-start ${textColor} text-4xl font-medium font-formata leading-10`}
+          className={`relative z-10 w-full ${textColor} text-2xl sm:text-3xl md:text-4xl font-medium font-formata leading-tight max-w-[70%] md:max-w-[65%]`}
         >
           {title}
         </div>
+
+      </div>
+        {/* Decoration Container */}
         {showDecoration && (
-          <div data-svg-wrapper className="-right-20 -bottom-10 absolute">
+          <div data-svg-wrapper className="absolute right-0 bottom-0 pointer-events-none">
             <svg
               width="740"
               height="304"
@@ -42,7 +46,6 @@ export default function PageHeader({
             </svg>
           </div>
         )}
-      </div>
-    </div>
+    </header>
   );
 }
