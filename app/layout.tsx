@@ -45,7 +45,7 @@ export default function RootLayout({
               width={80}
               height={80}
               className=" drop-shadow-lg"
-              priority={false}
+              priority
             />
           </a>
         </div>
