@@ -6,7 +6,7 @@ import Image from "next/image";
 export default function Page() {
   return (
     <div className="w-full min-h-screen flex flex-col">
-      <Navbar />
+    <Navbar />
 
       <PageHeader
         title="Orang Tua Peduli"
@@ -14,8 +14,8 @@ export default function Page() {
         decorationColor="custom-purple-3"
       />
 
-      <div className="w-full flex justify-center px-32">
-        <div className="w-full max-w-full px-4 sm:px-8 text-black font-formata font-medium md:px-16 lg:px-28 pt-10 pb-20 flex flex-col justify-start items-start gap-6">Waiting...</div>
+      <div className="w-full flex justify-center px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="w-full max-w-[1440px] text-black font-formata font-medium px-4 sm:px-6 md:px-8 lg:px-10 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-4 sm:gap-5 md:gap-6">Waiting...</div>
         {/*<div className="w-full justify-start text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
           Di Sekolah Alam Indonesia, kami meyakini bahwa peran orang tua sangat
           penting dalam mendukung proses belajar anak-anak. Komunitas SAI
