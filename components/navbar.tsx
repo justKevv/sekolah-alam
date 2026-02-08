@@ -243,6 +243,7 @@ export default function Navbar() {
   const [dropdownLeft, setDropdownLeft] = useState(0);
 
   const navItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Derived state: inexpensive check
   const hasActiveDropdown = useMemo(() => {
@@ -254,6 +255,9 @@ export default function Navbar() {
 
   // Optimization: Calculate position specifically on Enter, not via useEffect observation.
   const handleMouseEnter = useCallback((index: number) => {
+    if (leaveTimeoutRef.current) {
+      clearTimeout(leaveTimeoutRef.current);
+    }
     setHoveredItem(index);
     const current = navItemRefs.current[index];
     if (current) {
@@ -265,7 +269,12 @@ export default function Navbar() {
   const handleMouseLeave = useCallback((e: React.MouseEvent) => {
     const relatedTarget = e.relatedTarget as HTMLElement;
     if (!relatedTarget?.closest(".dropdown-menu")) {
-      setHoveredItem(null);
+      if (leaveTimeoutRef.current) {
+        clearTimeout(leaveTimeoutRef.current);
+      }
+      leaveTimeoutRef.current = setTimeout(() => {
+        setHoveredItem(null);
+      }, 150);
     }
   }, []);
 
@@ -377,8 +386,20 @@ export default function Navbar() {
                           height: "20px",
                         } as React.CSSProperties
                       }
-                      onMouseEnter={() => setHoveredItem(index)}
-                      onMouseLeave={() => setHoveredItem(null)}
+                      onMouseEnter={() => {
+                        if (leaveTimeoutRef.current) {
+                          clearTimeout(leaveTimeoutRef.current);
+                        }
+                        setHoveredItem(index);
+                      }}
+                      onMouseLeave={() => {
+                        if (leaveTimeoutRef.current) {
+                          clearTimeout(leaveTimeoutRef.current);
+                        }
+                        leaveTimeoutRef.current = setTimeout(() => {
+                          setHoveredItem(null);
+                        }, 150);
+                      }}
                     />
                     <div
                       className={`dropdown-menu fixed left-0 right-0 z-20 bg-white shadow-2xl rounded-b-lg transition-all duration-200 ${
@@ -393,8 +414,20 @@ export default function Navbar() {
                           paddingBottom: "1.5rem",
                         } as React.CSSProperties
                       }
-                      onMouseEnter={() => setHoveredItem(index)}
-                      onMouseLeave={() => setHoveredItem(null)}
+                      onMouseEnter={() => {
+                        if (leaveTimeoutRef.current) {
+                          clearTimeout(leaveTimeoutRef.current);
+                        }
+                        setHoveredItem(index);
+                      }}
+                      onMouseLeave={() => {
+                        if (leaveTimeoutRef.current) {
+                          clearTimeout(leaveTimeoutRef.current);
+                        }
+                        leaveTimeoutRef.current = setTimeout(() => {
+                          setHoveredItem(null);
+                        }, 150);
+                      }}
                     >
                     <div
                       className="flex justify-center w-screen"
