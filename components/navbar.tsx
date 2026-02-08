@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { JSX, useEffect, useRef, useState, useMemo, memo, useCallback } from "react";
+import {
+  JSX,
+  useEffect,
+  useRef,
+  useState,
+  useMemo,
+  memo,
+  useCallback,
+} from "react";
 
 // --- Types ---
 type DropdownSubItem = {
@@ -97,7 +105,7 @@ const navItems: NavItem[] = [
       { label: "Program", href: "/impactful-actions/program" },
       { label: "Kegiatan", href: "/impactful-actions/kegiatan" },
       { label: "Karya", href: "/impactful-actions/karya" },
-      { label: "Wakaf", href: "https://www.wakafsai.org/", target: '_blank' },
+      { label: "Wakaf", href: "https://www.wakafsai.org/", target: "_blank" },
     ],
   },
   {
@@ -194,7 +202,6 @@ const SubItemsRenderer = memo(function SubItemsRenderer({
 }: {
   subItems: DropdownSubItem[];
 }): JSX.Element {
-  
   // Memoize column splitting so it doesn't run on every parent render
   const columns = useMemo(() => splitIntoColumns(subItems, 5), [subItems]);
   const isMultiColumn = columns.length > 1;
@@ -234,12 +241,15 @@ export default function Navbar() {
   const [lang, setLang] = useState("ID");
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
   const [dropdownLeft, setDropdownLeft] = useState(0);
-  
+
   const navItemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Derived state: inexpensive check
   const hasActiveDropdown = useMemo(() => {
-    return hoveredItem !== null && Boolean(navItems[hoveredItem]?.dropdownItems?.length);
+    return (
+      hoveredItem !== null &&
+      Boolean(navItems[hoveredItem]?.dropdownItems?.length)
+    );
   }, [hoveredItem]);
 
   // Optimization: Calculate position specifically on Enter, not via useEffect observation.
@@ -253,10 +263,10 @@ export default function Navbar() {
   }, []);
 
   const handleMouseLeave = useCallback((e: React.MouseEvent) => {
-     const relatedTarget = e.relatedTarget as HTMLElement;
-     if (!relatedTarget?.closest(".dropdown-menu")) {
-       setHoveredItem(null);
-     }
+    const relatedTarget = e.relatedTarget as HTMLElement;
+    if (!relatedTarget?.closest(".dropdown-menu")) {
+      setHoveredItem(null);
+    }
   }, []);
 
   // Optimization: Debounce resize listener to prevent layout thrashing
@@ -267,17 +277,18 @@ export default function Navbar() {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
         if (hoveredItem !== null && navItemRefs.current[hoveredItem]) {
-           const rect = navItemRefs.current[hoveredItem]!.getBoundingClientRect();
-           setDropdownLeft(rect.left);
+          const rect =
+            navItemRefs.current[hoveredItem]!.getBoundingClientRect();
+          setDropdownLeft(rect.left);
         }
       }, 100); // 100ms debounce
     };
 
     window.addEventListener("resize", handleResize);
-    
-    // NOTE: Scroll listener removed. Since the navbar is `fixed`, 
+
+    // NOTE: Scroll listener removed. Since the navbar is `fixed`,
     // the horizontal position relative to viewport does not change on scroll.
-    
+
     return () => {
       window.removeEventListener("resize", handleResize);
       clearTimeout(timeoutId);
@@ -285,170 +296,212 @@ export default function Navbar() {
   }, [hoveredItem]);
 
   return (
-    <div className="w-full flex justify-center items-center px-0 fixed top-0 left-0 right-0 z-50">
+    <nav className="w-full fixed top-0 left-0 right-0 z-50">
       <div
-        className={`backdrop-filter backdrop-blur-xs bg-clip-padding shadow-lg p-4 flex items-center justify-between w-full relative overflow-visible px-6 transition-colors duration-300 ${
+        className={`w-full flex justify-center backdrop-filter backdrop-blur-xs bg-clip-padding shadow-lg transition-colors duration-300 ${
           hasActiveDropdown ? "bg-white" : "bg-custom-gray/60"
         }`}
       >
-        <Link
-          href={"/"}
-          className="flex items-center overflow-hidden w-auto h-16 flex-shrink-0"
-        >
-          <Image
-            width={492}
-            height={94}
-            draggable={false}
-            // Removed unoptimized if possible, but kept if you need GIF support specifically
-            // unoptimized 
-            priority // Optimization: Load LCP image immediately
-            src="/logo.gif"
-            alt="Logo"
-            className="object-contain object-center h-full w-auto"
-          />
-        </Link>
-        <nav className="flex-1 flex items-center justify-center min-w-0 relative">
-          {navItems.map((item, index) => (
-            <div
-              key={index}
-              ref={(element) => {
-                navItemRefs.current[index] = element;
-              }}
-              className="relative select-none w-auto whitespace-nowrap group"
-              onMouseEnter={() => handleMouseEnter(index)}
-              onMouseLeave={handleMouseLeave}
-            >
-              <Link
-                href={item.href}
-                className={`flex items-center justify-center gap-1 font-formata font-normal transition-colors duration-200 px-4 rounded-full hover:bg-transparent w-auto text-base ${
-                  hasActiveDropdown ? "text-neutral-900" : "text-white"
-                } hover:text-custom-jingga-SAI-500`}
-                aria-expanded={
-                  hoveredItem === index && !!item.dropdownItems?.length
-                }
+        <div className="w-full max-w-[1440px] px-6 py-4 flex items-center justify-between relative overflow-visible group/navbar">
+          <Link
+            href={"/"}
+            className="flex items-center overflow-hidden shrink-0"
+            style={{ width: "189px", height: "56px" }}
+          >
+            <Image
+              width={492}
+              height={94}
+              draggable={false}
+              unoptimized
+              priority
+              src="/logo.gif"
+              alt="Logo"
+              className="object-cover object-center h-full w-full"
+            />
+          </Link>
+
+          <nav className="flex-1 flex items-center justify-center min-w-0 relative h-full">
+            {navItems.map((item, index) => (
+              <div
+                key={index}
+                ref={(element) => {
+                  navItemRefs.current[index] = element;
+                }}
+                className="relative select-none w-auto whitespace-nowrap group h-full flex flex-col justify-center items-center"
+                onMouseEnter={() => handleMouseEnter(index)}
+                onMouseLeave={handleMouseLeave}
               >
-                <span className="relative">
-                  {item.name}
-                  <span className="absolute left-0 top-full mt-8 w-0 h-1.5 rounded-full bg-custom-jingga-SAI-500 transition-all duration-300 group-hover:w-full"></span>
-                </span>
-                {item.dropdownItems?.length ? (
-                  <svg
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      hoveredItem === index ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                ) : null}
-              </Link>
-              
-              {/* Conditional Rendering: Only render dropdown markup if it has items. 
-                  Note: We keep the DOM element for CSS transitions even if invisible, 
-                  but we could conditionally render {item.dropdownItems} inside to save memory if needed. 
-                  Currently optimized for smooth transition. */}
-              {item.dropdownItems?.length ? (
-                <div
-                  className={`dropdown-menu absolute z-20 w-screen max-w-none bg-white shadow-2xl rounded-b-lg transition-all duration-200 ${
-                    hoveredItem === index
-                      ? "visible opacity-100 pointer-events-auto"
-                      : "invisible opacity-0 pointer-events-none"
-                  }`}
-                  style={
-                    {
-                      width: "100vw",
-                      left: `calc(-1 * ${dropdownLeft}px)`,
-                      top: "100%",
-                      marginTop: "2.25rem",
-                      paddingTop: "1.5rem",
-                      paddingBottom: "1.5rem",
-                    } as React.CSSProperties
+                <Link
+                  href={item.href}
+                  className={`flex items-center justify-center gap-1 font-formata font-normal transition-colors duration-200 px-6 py-2 rounded-full hover:bg-transparent w-full h-full text-base ${
+                    hasActiveDropdown || (hoveredItem === index && item.dropdownItems?.length) ? "text-neutral-900" : "text-white"
+                  } hover:text-custom-jingga-SAI-500`}
+                  aria-expanded={
+                    hoveredItem === index && !!item.dropdownItems?.length
                   }
-                  onMouseEnter={() => setHoveredItem(index)}
-                  onMouseLeave={() => setHoveredItem(null)}
                 >
-                  <div
-                    className="absolute bottom-full left-0 right-0 h-9"
-                    style={{ width: "100vw" }}
-                  />
-                  <div className="flex justify-start w-full px-8 gap-16 max-w-7xl mx-auto">
-                    {item.title && (
-                      <div className="w-80 inline-flex flex-col justify-center items-start gap-4 shrink-0">
-                        <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-formata leading-10">
-                          {item.title}
-                        </div>
-                        {item.description && (
-                          <div className="self-stretch justify-start text-custom-gray-description text-base font-normal font-formata leading-normal whitespace-pre-wrap">
-                            {item.description}
+                  <span className="relative">
+                    {item.name}
+                  </span>
+                  {item.dropdownItems?.length ? (
+                    <svg
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        hoveredItem === index ? "rotate-180" : ""
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  ) : null}
+                </Link>
+                <span className="absolute left-0 w-0 h-1.5 rounded-full bg-custom-jingga-SAI-500 transition-all duration-300 group-hover:w-full" style={{ bottom: "-18px" }}></span>
+
+                {item.dropdownItems?.length ? (
+                  <>
+                    <div
+                      className={`dropdown-menu fixed left-0 right-0 z-20 transition-all duration-200 ${
+                        hoveredItem === index
+                          ? "visible opacity-100 pointer-events-auto"
+                          : "invisible opacity-0 pointer-events-none"
+                      }`}
+                      style={
+                        {
+                          top: "calc(100% - 4px)",
+                          height: "20px",
+                        } as React.CSSProperties
+                      }
+                      onMouseEnter={() => setHoveredItem(index)}
+                      onMouseLeave={() => setHoveredItem(null)}
+                    />
+                    <div
+                      className={`dropdown-menu fixed left-0 right-0 z-20 bg-white shadow-2xl rounded-b-lg transition-all duration-200 ${
+                        hoveredItem === index
+                          ? "visible opacity-100 pointer-events-auto"
+                          : "invisible opacity-0 pointer-events-none"
+                      }`}
+                      style={
+                        {
+                          top: "calc(100% + 0.2px)",
+                          paddingTop: "1.5rem",
+                          paddingBottom: "1.5rem",
+                        } as React.CSSProperties
+                      }
+                      onMouseEnter={() => setHoveredItem(index)}
+                      onMouseLeave={() => setHoveredItem(null)}
+                    >
+                    <div
+                      className="flex justify-center w-screen"
+                      style={{
+                        width: "100vw",
+                        marginLeft: "calc(-50vw + 50%)",
+                      }}
+                    >
+                      <div className="flex justify-start w-full max-w-[1440px] px-8 gap-16">
+                        {item.title && (
+                          <div className="w-80 inline-flex flex-col justify-center items-start gap-4 shrink-0">
+                            <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-formata leading-10">
+                              {item.title}
+                            </div>
+                            {item.description && (
+                              <div className="self-stretch justify-start text-custom-gray-description text-base font-normal font-formata leading-normal whitespace-pre-wrap">
+                                {item.description}
+                              </div>
+                            )}
                           </div>
                         )}
-                      </div>
-                    )}
-                    <div className="flex flex-row gap-6 items-start px-4 flex-wrap lg:flex-nowrap">
-                      {item.dropdownItems.map((dropdownItem) => (
-                        <div
-                          key={dropdownItem.label}
-                          className="flex flex-col gap-2 flex-shrink-0"
-                        >
-                          <Link
-                            href={dropdownItem.href}
-                            target={dropdownItem.target}
-                            className="py-2 text-sm text-neutral-700 font-formata transition-colors duration-200 hover:text-custom-jingga-SAI-500 flex items-center font-medium"
-                          >
-                            {dropdownItem.label}
-                            <span className="ml-1">→</span>
-                          </Link>
-                          {dropdownItem.subItems && (
-                            <SubItemsRenderer
-                              subItems={dropdownItem.subItems}
-                            />
-                          )}
+                        <div className="flex flex-row gap-6 items-start px-4 flex-wrap lg:flex-nowrap">
+                          {item.dropdownItems.map((dropdownItem) => (
+                            <div
+                              key={dropdownItem.label}
+                              className="flex flex-col gap-2 shrink-0"
+                            >
+                              <Link
+                                href={dropdownItem.href}
+                                target={dropdownItem.target}
+                                className="py-2 text-sm text-neutral-700 font-formata transition-colors duration-200 hover:text-custom-jingga-SAI-500 flex items-center font-medium"
+                              >
+                                {dropdownItem.label}
+                                <span className="ml-1">→</span>
+                              </Link>
+                              {dropdownItem.subItems && (
+                                <SubItemsRenderer
+                                  subItems={dropdownItem.subItems}
+                                />
+                              )}
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      </div>
                     </div>
-                  </div>
-                </div>
-              ) : null}
-            </div>
-          ))}
-        </nav>
-        <button
-          type="button"
-          data-state="Default"
-          data-trailing-icon="false"
-          className="h-10 px-2 inline-flex items-center gap-2 cursor-pointer focus:outline-none transition-colors duration-300"
-          onClick={() => setLang(lang === "ID" ? "EN" : "ID")}
-          aria-pressed={lang === "EN"}
-        >
+                    </div>
+                  </>
+                ) : null}
+              </div>
+            ))}
+          </nav>
+          <button
+            type="button"
+            data-state="Default"
+            data-trailing-icon="false"
+            className="h-10 inline-flex items-center gap-2 cursor-pointer focus:outline-none transition-colors duration-300"
+            onClick={() => setLang(lang === "ID" ? "EN" : "ID")}
+            aria-pressed={lang === "EN"}
+          >
             {/* SVG Content Remains Unchanged */}
-           <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
+            <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
             <div className="inline-flex justify-start items-center gap-2">
-            <div data-svg-wrapper="true" className="relative">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g clipPath="url(#clip0_40000001_1617)">
-                  <path d="M7 13.5C10.5899 13.5 13.5 10.5899 13.5 7C13.5 3.41015 10.5899 0.5 7 0.5C3.41015 0.5 0.5 3.41015 0.5 7C0.5 10.5899 3.41015 13.5 7 13.5Z" stroke={hasActiveDropdown ? "#0f172a" : "white"} strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M0.5 7H13.5" stroke={hasActiveDropdown ? "#0f172a" : "white"} strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M9.5 7C9.3772 9.37699 8.50168 11.6533 7 13.5C5.49832 11.6533 4.6228 9.37699 4.5 7C4.6228 4.62301 5.49832 2.34665 7 0.5C8.50168 2.34665 9.3772 4.62301 9.5 7V7Z" stroke={hasActiveDropdown ? "#0f172a" : "white"} strokeLinecap="round" strokeLinejoin="round"/>
-                </g>
-                <defs>
-                  <clipPath id="clip0_40000001_1617"><rect width="14" height="14" fill="white"/></clipPath>
-                </defs>
-              </svg>
+              <div data-svg-wrapper="true" className="relative">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clipPath="url(#clip0_40000001_1617)">
+                    <path
+                      d="M7 13.5C10.5899 13.5 13.5 10.5899 13.5 7C13.5 3.41015 10.5899 0.5 7 0.5C3.41015 0.5 0.5 3.41015 0.5 7C0.5 10.5899 3.41015 13.5 7 13.5Z"
+                      stroke={hasActiveDropdown ? "#0f172a" : "white"}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M0.5 7H13.5"
+                      stroke={hasActiveDropdown ? "#0f172a" : "white"}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M9.5 7C9.3772 9.37699 8.50168 11.6533 7 13.5C5.49832 11.6533 4.6228 9.37699 4.5 7C4.6228 4.62301 5.49832 2.34665 7 0.5C8.50168 2.34665 9.3772 4.62301 9.5 7V7Z"
+                      stroke={hasActiveDropdown ? "#0f172a" : "white"}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_40000001_1617">
+                      <rect width="14" height="14" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <div
+                className={`text-base font-normal font-formata leading-normal transition-colors duration-300 ${hasActiveDropdown ? "text-neutral-900" : "text-white"}`}
+              >
+                {lang}
+              </div>
             </div>
-            <div className={`text-base font-normal font-formata leading-normal transition-colors duration-300 ${hasActiveDropdown ? "text-neutral-900" : "text-white"}`}>
-              {lang}
-            </div>
-          </div>
-          <div className="w-1 h-1.5 opacity-0 bg-white" />
-        </button>
+            <div className="w-1 h-1.5 opacity-0 bg-white" />
+          </button>
+        </div>
       </div>
-    </div>
+    </nav>
   );
 }
