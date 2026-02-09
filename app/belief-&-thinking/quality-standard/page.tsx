@@ -6,7 +6,12 @@ import Link from "next/link";
 export default function FundamentalConceptPage() {
   return (
     <div className="w-full min-h-screen flex flex-col">
-      <Navbar />
+      <Navbar
+        color="bg-custom-navbar-white"
+        opacity={40}
+        activeTextColor="text-custom-navbar-text-grey"
+        svgStrokeColor="#5B5B5B"
+      />
 
       <PageHeader
         title="Quality Standard"
