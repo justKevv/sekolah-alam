@@ -71,13 +71,18 @@ export default function Page() {
 
   return (
     <>
-      <Navbar />
+    <Navbar
+      color="bg-custom-navbar-white"
+      opacity={100}
+      activeTextColor="text-custom-navbar-text-grey"
+      svgStrokeColor="#5B5B5B"
+    />
 
-      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-60 pt-8 sm:pt-16 md:pt-24 lg:pt-32 flex flex-col justify-center items-center gap-10 overflow-hidden">
+      <div className="w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-30 pt-6 sm:pt-10 md:pt-16 lg:pt-34 mx-auto flex flex-col justify-center items-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 overflow-hidden">
         <button
           onClick={previous}
           data-property-1="Frame 19967"
-          className="w-full inline-flex justify-start items-center gap-2 cursor-pointer"
+          className="w-full inline-flex justify-start items-center gap-1 sm:gap-2 cursor-pointer"
         >
           <div data-svg-wrapper className="relative">
             <svg
@@ -101,16 +106,16 @@ export default function Page() {
               />
             </svg>
           </div>
-          <div className="justify-start text-custom-biru-SAI-600 text-xs font-normal font-formata leading-4">
+          <div className="justify-start text-custom-biru-SAI-600 text-xs sm:text-sm font-normal font-formata leading-4 sm:leading-5">
             Kembali ke daftar artikel
           </div>
         </button>
-        <div className="w-full flex flex-col justify-start items-start gap-4">
+        <div className="w-full flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
           <div className="w-full justify-start text-neutral-600 text-xl sm:text-2xl md:text-3xl font-medium font-formata leading-7 sm:leading-8">
             {title}
           </div>
-          <div className="w-full inline-flex justify-start items-start gap-2">
-            <div data-svg-wrapper className="relative">
+          <div className="w-full inline-flex justify-start items-start gap-1 sm:gap-2">
+            <div data-svg-wrapper className="relative w-5 h-5 sm:w-6 sm:h-6">
               <svg
                 width="24"
                 height="24"
@@ -147,12 +152,12 @@ export default function Page() {
                 </defs>
               </svg>
             </div>
-            <div className="justify-start text-neutral-700 text-base font-normal font-formata leading-6">
+            <div className="justify-start text-neutral-700 text-xs sm:text-sm md:text-base font-normal font-formata leading-5 sm:leading-6">
               {date}
             </div>
           </div>
         </div>
-        <div className="w-full h-auto sm:h-64 md:h-80 lg:h-[456px] py-4 sm:py-6 md:py-8 lg:py-10 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-2xl inline-flex justify-center items-center gap-10 overflow-hidden">
+        <div className="w-full h-auto sm:h-64 md:h-80 lg:h-[456px] py-2 sm:py-4 md:py-6 lg:py-10 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-lg sm:rounded-2xl inline-flex justify-center items-center gap-6 sm:gap-10 overflow-hidden">
           {image ? (
             <Image width={1600} height={1200} alt="prop"
               className="w-full h-full object-cover rounded-lg"
@@ -167,9 +172,9 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-60 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-30 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
         <div className="w-full justify-start">
-          <div className="text-neutral-600 text-base sm:text-lg font-normal font-formata leading-6 sm:leading-7 whitespace-pre-line">
+          <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7 whitespace-pre-line">
             {body ? (
               <PortableText value={body} components={portableTextComponents} />
             ) : (
@@ -179,16 +184,16 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="w-full px-4 sm:px-8 md:px-16 lg:px-60 pb-10 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-4 sm:gap-6">
-        <div className="justify-start text-neutral-600 text-base sm:text-lg font-normal font-formata leading-6 sm:leading-7">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-30 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
+        <div className="justify-start text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
           Bagikan artikel ini:
         </div>
-        <div className="w-full inline-flex justify-start items-center gap-2 sm:gap-3 flex-wrap">
+        <div className="w-full inline-flex justify-start items-center gap-1 sm:gap-2 md:gap-3 flex-wrap">
           <div
             data-svg-wrapper
             data-color="Negative"
             data-platform="Facebook"
-            className="relative"
+            className="relative w-5 h-5 sm:w-6 sm:h-6"
           >
             <svg
               width="24"
@@ -214,7 +219,7 @@ export default function Page() {
             data-svg-wrapper
             data-color="Negative"
             data-platform="X (Twitter)"
-            className="relative"
+            className="relative w-5 h-5 sm:w-6 sm:h-6"
           >
             <svg
               width="24"
@@ -233,7 +238,7 @@ export default function Page() {
             data-svg-wrapper
             data-color="Negative"
             data-platform="LinkedIn"
-            className="relative"
+            className="relative w-5 h-5 sm:w-6 sm:h-6"
           >
             <svg
               width="24"
@@ -259,11 +264,12 @@ export default function Page() {
             data-svg-wrapper
             data-color="Negative"
             data-platform="WhatsApp"
-            className="relative"
+            className="relative w-5 h-5 sm:w-6 sm:h-6"
           >
             <svg
               width="24"
               height="24"
+              className="w-full h-full"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -278,11 +284,12 @@ export default function Page() {
             data-svg-wrapper
             data-color="Negative"
             data-platform="Instagram"
-            className="relative"
+            className="relative w-5 h-5 sm:w-6 sm:h-6"
           >
             <svg
               width="24"
               height="24"
+              className="w-full h-full"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -312,11 +319,12 @@ export default function Page() {
             data-svg-wrapper
             data-color="Negative"
             data-platform="Threads"
-            className="relative"
+            className="relative w-5 h-5 sm:w-6 sm:h-6"
           >
             <svg
               width="24"
               height="24"
+              className="w-full h-full"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
