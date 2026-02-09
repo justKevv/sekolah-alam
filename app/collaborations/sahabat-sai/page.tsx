@@ -34,8 +34,8 @@ export default function Page() {
             />
 
             <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 md:gap-6">
-              <img className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover" src="https://placehold.co/282x172" alt="Gallery 1" />
-              <img className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover" src="https://placehold.co/282x172" alt="Gallery 2" />
+              <Image width={1024} height={585} className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover object-top" src="/sahabat-sai-sm-1.png" alt="Gallery 1" />
+              <Image width={1024} height={585} className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover object-top" src="/sahabat-sai.png" alt="Gallery 1" />
               <img className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover" src="https://placehold.co/282x172" alt="Gallery 3" />
               <img className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover" src="https://placehold.co/282x172" alt="Gallery 4" />
             </div>

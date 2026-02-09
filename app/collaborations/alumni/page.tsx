@@ -68,14 +68,14 @@ export default function Page() {
             />
 
             <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 md:gap-6">
-              <img
+              <Image width={1024} height={585} 
                 className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover"
-                src="https://placehold.co/282x172"
+                src="/alumni-sm-1.png"
                 alt="Gallery 1"
               />
-              <img
+              <Image width={1024} height={585} 
                 className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover"
-                src="https://placehold.co/282x172"
+                src="/alumni-sm-2.png"
                 alt="Gallery 2"
               />
               <img
