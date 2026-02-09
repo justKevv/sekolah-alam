@@ -52,7 +52,7 @@ export default function Page() {
     const storedTitle = localStorage.getItem("articleTitle");
     const storedBody = localStorage.getItem("articleBody");
     const storedDate = localStorage.getItem("articleDate");
-    const storedImage= localStorage.getItem("articleImage");
+    const storedImage = localStorage.getItem("articleImage");
     setTitle(storedTitle);
     if (storedBody) {
       setBody(JSON.parse(storedBody));
@@ -71,14 +71,14 @@ export default function Page() {
 
   return (
     <>
-    <Navbar
-      color="bg-custom-navbar-white"
-      opacity={100}
-      activeTextColor="text-custom-navbar-text-grey"
-      svgStrokeColor="#5B5B5B"
-    />
+      <Navbar
+        color="bg-custom-navbar-white"
+        opacity={100}
+        activeTextColor="text-custom-navbar-text-grey"
+        svgStrokeColor="#5B5B5B"
+      />
 
-      <div className="w-full max-w-[1440px] px-4 sm:px-6 md:px-8 lg:px-30 pt-6 sm:pt-10 md:pt-16 lg:pt-34 mx-auto flex flex-col justify-center items-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 overflow-hidden">
+      <div className="w-full max-w-[1440px] px-5 sm:px-6 md:px-8 lg:px-30 pt-34 sm:pt-10 md:pt-16 lg:pt-34 mx-auto flex flex-col justify-center items-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 overflow-hidden">
         <button
           onClick={previous}
           data-property-1="Frame 19967"
@@ -114,7 +114,7 @@ export default function Page() {
           <div className="w-full justify-start text-neutral-600 text-xl sm:text-2xl md:text-3xl font-medium font-formata leading-7 sm:leading-8">
             {title}
           </div>
-          <div className="w-full inline-flex justify-start items-start gap-1 sm:gap-2">
+          <div className="w-full inline-flex justify-start items-center gap-3 sm:gap-3">
             <div data-svg-wrapper className="relative w-5 h-5 sm:w-6 sm:h-6">
               <svg
                 width="24"
@@ -157,9 +157,13 @@ export default function Page() {
             </div>
           </div>
         </div>
+
         <div className="w-full h-auto sm:h-64 md:h-80 lg:h-[456px] py-2 sm:py-4 md:py-6 lg:py-10 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-lg sm:rounded-2xl inline-flex justify-center items-center gap-6 sm:gap-10 overflow-hidden">
           {image ? (
-            <Image width={1600} height={1200} alt="prop"
+            <Image
+              width={1600}
+              height={1200}
+              alt="prop"
               className="w-full h-full object-cover rounded-lg"
               src={image}
             />
@@ -168,11 +172,10 @@ export default function Page() {
               <span className="text-neutral-500">Loading image...</span>
             </div>
           )}
-
         </div>
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-30 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-6 md:px-8 lg:px-30 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
         <div className="w-full justify-start">
           <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7 whitespace-pre-line">
             {body ? (
@@ -184,11 +187,11 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-8 lg:px-30 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-6 md:px-8 lg:px-30 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
         <div className="justify-start text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
           Bagikan artikel ini:
         </div>
-        <div className="w-full inline-flex justify-start items-center gap-1 sm:gap-2 md:gap-3 flex-wrap">
+        <div className="w-full inline-flex justify-start items-center gap-3 flex-wrap my-auto">
           <div
             data-svg-wrapper
             data-color="Negative"
