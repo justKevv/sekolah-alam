@@ -89,6 +89,9 @@ html.lenis::-webkit-scrollbar {
 :root {
     --background: #ffffff;
     --foreground: #171717;
+    
+    --color-custom-navbar-grey: #373737;
+    --color-custom-navbar-white: #ffffff;
 
     --color-custom-gray: #373737;
     --color-custom-gray-2: #afafaf;
@@ -141,6 +144,9 @@ html.lenis::-webkit-scrollbar {
 }
 
 @theme {
+    --color-custom-navbar-grey: #373737;
+    --color-custom-navbar-white: #ffffff;
+    
     --color-custom-gray: #373737;
     --color-custom-gray-2: #afafaf;
     --color-custom-gray-description: #3c3c3c;
