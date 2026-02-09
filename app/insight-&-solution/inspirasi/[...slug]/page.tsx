@@ -78,7 +78,7 @@ export default function Page() {
         svgStrokeColor="#5B5B5B"
       />
 
-      <div className="w-full max-w-[1440px] px-5 sm:px-6 md:px-8 lg:px-30 pt-34 sm:pt-10 md:pt-16 lg:pt-34 mx-auto flex flex-col justify-center items-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 overflow-hidden">
+      <div className="w-full max-w-[1440px] mx-auto px-8 lg:px-30 pt-34 flex flex-col justify-center items-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 overflow-hidden">
         <button
           onClick={previous}
           data-property-1="Frame 19967"
@@ -175,7 +175,7 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-6 md:px-8 lg:px-30 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
+      <div className="w-full max-w-[1440px] mx-auto px-8 lg:px-30 py-6 sm:py-8 md:py-10 flex flex-col justify-center items-center gap-4 sm:gap-6">
         <div className="w-full justify-start">
           <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7 whitespace-pre-line">
             {body ? (
@@ -187,7 +187,7 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-6 md:px-8 lg:px-30 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
+      <div className="w-full max-w-[1440px] mx-auto px-8 lg:px-30 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
         <div className="justify-start text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
           Bagikan artikel ini:
         </div>
