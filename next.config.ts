@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
     ],
     domains: ["placehold.co"],
   },
+  experimental: {
+    viewTransition: true,
+  },
 };
 
 export default nextConfig;
