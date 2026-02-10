@@ -69,7 +69,7 @@ export default function InspirationContent({
     return (
       <Link
         data-state="Default"
-        className="w-80 h-80 px-2.5 pt-2.5 pb-4 bg-white rounded-2xl outline-1 outline-offset-[-1px] outline-stone-300 hover:outline-custom-jingga-SAI-400 transition-all duration-200 inline-flex flex-col justify-start items-start gap-1"
+        className="w-80 h-80 px-2.5 pt-2.5 pb-4 bg-white rounded-2xl outline-1 -outline-offset-1 outline-stone-300 hover:outline-custom-jingga-SAI-400 transition-all duration-200 inline-flex flex-col justify-start items-start gap-1"
         href={`${pathname}/${activeTab.toLowerCase()}${link}`}
         onClick={handleCardClick}
       >
@@ -129,66 +129,67 @@ export default function InspirationContent({
     articlesByCategory[activeTab as keyof ArticlesByCategoryProps] || [];
 
   return (
-    <div className="w-full px-60 pt-10 pb-20 inline-flex flex-col justify-center items-start gap-6">
-      <div className="size- inline-flex justify-start items-start gap-2">
-        {tabs.map((tab) => (
-          <button
-            key={tab.name}
-            onClick={() => handleTabChange(tab.name)}
-            className={`${
-              activeTab === tab.name
-                ? "self-stretch px-10 py-2.5 bg-custom-hijau-SAI-400 rounded-3xl outline-1 outline-offset-[-1px] outline-custom-hijau-SAI-900"
-                : "size- px-10 py-2.5 bg-white rounded-3xl outline-1 outline-offset-[-1px] outline-neutral-500"
-            } flex justify-center items-center gap-2.5 cursor-pointer transition-all duration-200`}
-          >
-            <div
-              className={`justify-center ${
+    <div className="w-full flex justify-center px-4 sm:px-6 md:px-8 lg:px-20">
+      <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20 inline-flex flex-col justify-center items-start gap-4 sm:gap-5 md:gap-6">
+        <div className="size- inline-flex justify-start items-start gap-2 overflow-x-auto pb-2">
+          {tabs.map((tab) => (
+            <button
+              key={tab.name}
+              onClick={() => handleTabChange(tab.name)}
+              className={`${
                 activeTab === tab.name
-                  ? "text-custom-hijau-SAI-950 text-base font-medium font-formata leading-5"
-                  : "text-neutral-500 text-base font-normal font-formata leading-6"
-              }`}
+                  ? "self-stretch px-4 sm:px-5 md:px-8 lg:px-10 py-1.5 sm:py-2 md:py-2.5 bg-custom-hijau-SAI-400 rounded-3xl outline-1 -outline-offset-1 outline-custom-hijau-SAI-900 whitespace-nowrap"
+                  : "size- px-4 sm:px-5 md:px-8 lg:px-10 py-1.5 sm:py-2 md:py-2.5 bg-white rounded-3xl outline-1 -outline-offset-1 outline-neutral-500 whitespace-nowrap"
+              } flex justify-center items-center gap-2.5 cursor-pointer transition-all duration-200 text-xs sm:text-sm md:text-base`}
             >
-              {tab.name}
-            </div>
-          </button>
-        ))}
-      </div>
-      {articles.length > 0 ? (
-        <>
-          <div className="self-stretch inline-flex flex-wrap justify-start items-start gap-6">
-            {articles.map((article, colIndex) => (
-              <ArticleCard
-                key={colIndex}
-                title={article.title}
-                date={article.date}
-                image={article.image}
-                content={article.body}
-                link={`/${slugify(article.title, { lower: true, remove: /[*+~.()'"!:@]/g })}`}
-              />
-            ))}
-          </div>
-          
-          {articles.length > 15 && (
-            <div className="self-stretch flex flex-col justify-start items-center gap-2.5">
-              <div className="size- px-8 py-3.5 bg-orange-500 rounded-3xl shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] inline-flex justify-center items-center gap-2.5 overflow-hidden">
-                <div className="w-40 h-3.5 text-center justify-center text-white text-xs font-medium font-formata leading-4">
-                  Lebih Banyak
-                </div>
+              <div
+                className={`justify-center ${
+                  activeTab === tab.name
+                    ? "text-custom-hijau-SAI-950 text-xs sm:text-sm md:text-base font-medium font-formata leading-5"
+                    : "text-neutral-500 text-xs sm:text-sm md:text-base font-normal font-formata leading-6"
+                }`}
+              >
+                {tab.name}
               </div>
-            </div>
-          )}
-        </>
-      ) : (
-        <div className="self-stretch flex flex-col justify-center items-center gap-4 py-20">
-          <div className="text-neutral-500 text-lg font-medium font-formata leading-6">
-            Tidak ada konten tersedia
-          </div>
-          <div className="text-neutral-400 text-sm font-formata leading-5">
-            Silakan pilih kategori lain atau kembali lagi nanti
-          </div>
+            </button>
+          ))}
         </div>
-      )}
+        {articles.length > 0 ? (
+          <>
+            <div className="self-stretch inline-flex flex-wrap justify-start items-start gap-3 sm:gap-4 md:gap-5 lg:gap-6">
+              {articles.map((article, colIndex) => (
+                <ArticleCard
+                  key={colIndex}
+                  title={article.title}
+                  date={article.date}
+                  image={article.image}
+                  content={article.body}
+                  link={`/${slugify(article.title, { lower: true, remove: /[*+~.()'"!:@]/g })}`}
+                />
+              ))}
+            </div>
 
+            {articles.length > 15 && (
+              <div className="self-stretch flex flex-col justify-start items-center gap-2.5">
+                <button className="px-5 sm:px-6 md:px-7 lg:px-8 py-2 sm:py-2.5 md:py-3 lg:py-3.5 bg-orange-500 rounded-3xl shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] inline-flex justify-center items-center gap-2.5 overflow-hidden hover:bg-orange-600 transition-colors">
+                  <span className="text-center text-white text-xs sm:text-sm md:text-base font-medium font-formata leading-4">
+                    Lebih Banyak
+                  </span>
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="self-stretch flex flex-col justify-center items-center gap-3 sm:gap-4 py-12 sm:py-16 md:py-20 px-4">
+            <div className="text-neutral-500 text-base sm:text-lg md:text-lg font-medium font-formata leading-6 text-center">
+              Tidak ada konten tersedia
+            </div>
+            <div className="text-neutral-400 text-xs sm:text-sm md:text-sm font-formata leading-5 text-center">
+              Silakan pilih kategori lain atau kembali lagi nanti
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
