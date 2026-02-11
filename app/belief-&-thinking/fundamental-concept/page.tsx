@@ -375,7 +375,12 @@ export default function FundamentalConceptPage() {
 
   return (
     <div className="w-full min-h-screen flex flex-col">
-      <Navbar />
+      <Navbar
+        color="bg-custom-navbar-white"
+        opacity={40}
+        activeTextColor="text-custom-navbar-text-grey"
+        svgStrokeColor="#5B5B5B"
+      />
 
       <PageHeader title="Fundamental Concept" />
 
@@ -383,7 +388,7 @@ export default function FundamentalConceptPage() {
         <div className="max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row justify-center pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20">
           {/* Sidebar Menu - Responsive */}
           <div className="px-4 sm:px-6 pb-6 sm:pb-8 md:pl-10 md:pr-15 md:pb-6">
-            <div className="w-full lg:w-52 px-3 sm:px-4 py-4 sm:py-5 md:py-6 bg-zinc-100 rounded-xl sm:rounded-2xl flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
+            <div className="w-full lg:w-52 px-3 sm:px-4 py-4 sm:py-5 md:py-6 bg-[#EFF1EE] rounded-xl sm:rounded-2xl flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
               <div className="self-stretch flex flex-col justify-start items-start gap-2 md:gap-3">
                 {menuItems.map((item) => (
                   <button
@@ -399,7 +404,7 @@ export default function FundamentalConceptPage() {
                       className={`flex-1 text-left text-xs sm:text-sm md:text-base font-formata leading-4 sm:leading-5 ${
                         activeSection === item.id
                           ? "text-custom-hijau-SAI-950 font-medium"
-                          : "text-stone-500 font-normal"
+                          : "text-[#61715B] font-normal"
                       }`}
                     >
                       {item.label}
