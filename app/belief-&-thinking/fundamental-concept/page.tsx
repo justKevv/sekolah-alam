@@ -17,20 +17,20 @@ const menuItems = [
 // Content for each section
 const sectionContent: Record<string, JSX.Element> = {
   "konsep-dasar": (
-    <div className="flex flex-col gap-6">
-      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+    <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
+      <div className="text-neutral-600 text-base sm:text-lg md:text-xl lg:text-2xl font-medium font-formata leading-6 sm:leading-7">
         Sekolah Alam Indonesia: Sekolah Kehidupan
       </div>
-      <div className="px-4 lg:px-6 flex flex-col gap-2.5">
-        <div className="p-6 bg-neutral-100 rounded-2xl flex flex-col gap-6">
-          <div className="text-right text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="px-3 sm:px-4 md:px-5 lg:px-6 flex flex-col gap-2">
+        <div className="p-4 sm:p-5 md:p-6 bg-neutral-100 rounded-xl sm:rounded-2xl flex flex-col gap-4 sm:gap-5 md:gap-6">
+          <div className="text-right text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
             اِذْ قَالَ رَبُّكَ لِلْمَلٰۤىِٕكَةِ ِانِّيْ جَاعِلٌ فِى الْاَرْضِ
             خَلِيْفَةًۗ قَالُوْٓا اَتَجْعَلُ فِيْهَا مَنْ يُّفْسِدُ فِيْهَا
             وَيَسْفِكُ الدِّمَاۤءَۚ وَنَحْنُ نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ
             لَكَۗ قَالَ اِنِّيْٓ اَعْلَمُ مَا لَا تَعْلَمُوْنَ
           </div>
           <div>
-            <span className="text-neutral-600 text-lg font-normal font-formata leading-7">
+            <span className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
               (Ingatlah) ketika Tuhanmu berfirman kepada para malaikat,
               &ldquo;Aku hendak menjadikan khalifah di bumi.&rdquo; Mereka
               berkata, &ldquo;Apakah Engkau hendak menjadikan orang yang merusak
@@ -40,22 +40,22 @@ const sectionContent: Record<string, JSX.Element> = {
               <br />
               <br />
             </span>
-            <span className="text-neutral-600 text-lg font-medium font-formata leading-6">
+            <span className="text-neutral-600 text-sm sm:text-base md:text-lg font-medium font-formata leading-5 sm:leading-6">
               (QS. Al Baqarah: 30)
             </span>
           </div>
         </div>
       </div>
-      <div className="px-4 lg:px-6 flex flex-col gap-2.5">
-        <div className="p-6 bg-neutral-100 rounded-2xl flex flex-col gap-6">
-          <div className="text-right text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="px-3 sm:px-4 md:px-5 lg:px-6 flex flex-col gap-2">
+        <div className="p-4 sm:p-5 md:p-6 bg-neutral-100 rounded-xl sm:rounded-2xl flex flex-col gap-4 sm:gap-5 md:gap-6">
+          <div className="text-right text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
             الَّذِيْنَ يَذْكُرُوْنَ اللّٰهَ قِيَامًا وَّقُعُوْدًا وَّعَلٰى
             جُنُوْبِهِمْ وَيَتَفَكَّرُوْنَ فِيْ خَلْقِ السَّمٰوٰتِ وَالْاَرْضِۚ
             رَبَّنَا مَا خَلَقْتَ هٰذَا بَاطِلًاۚ سُبْحٰنَكَ فَقِنَا عَذَابَ
             النَّارِ
           </div>
           <div>
-            <span className="text-neutral-600 text-lg font-normal font-formata leading-7">
+            <span className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
               (yaitu) orang-orang yang mengingat Allah sambil berdiri, duduk,
               atau dalam keadaan berbaring, dan memikirkan tentang penciptaan
               langit dan bumi (seraya berkata), &ldquo;Ya Tuhan kami, tidaklah
@@ -64,13 +64,13 @@ const sectionContent: Record<string, JSX.Element> = {
               <br />
               <br />
             </span>
-            <span className="text-neutral-600 text-lg font-medium font-formata leading-6">
+            <span className="text-neutral-600 text-sm sm:text-base md:text-lg font-medium font-formata leading-5 sm:leading-6">
               (QS. Ali Imran: 191)
             </span>
           </div>
         </div>
       </div>
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Anak adalah titipan amanah dari Sang Pencipta. Dalam proses tumbuh
         kembangnya menjadi manusia dewasa, kelak ia akan memahami bahwa, tujuan
         penciptaan dirinya, keberadaan dirinya, mengapa ia ada dan spesifik
@@ -98,19 +98,19 @@ const sectionContent: Record<string, JSX.Element> = {
         tematik, terintegrasi, dan beragam metode—mulai dari permainan, proyek,
         petualangan, magang, hingga riset.
       </div>
-      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+      <div className="text-neutral-600 text-base sm:text-lg md:text-xl lg:text-2xl font-medium font-formata leading-6 sm:leading-7">
         Sekolah Berbasis Komunitas
       </div>
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Anak dalam tumbuh kembangnya akan meniru dan meneladani orang dewasa di
         sekitarnya. Ketika atmosfer lingkungan sekolah dan rumah selaras, maka
         akan berdampak langsung pada keyakinan dan sikap si anak. Nilai
         kehidupan akan terbangun lebih kokoh pada dirinya. Maka sangat
         diperlukan, sinergi antara orang tua dan guru. Menjadi landasan Sekolah
         Alam Indonesia yang merupakan sekolah komunitas. Seperti dalam sebuah
-        ungkapan, <i>“It takes a village to raise a child.”</i>
+        ungkapan, <i>"It takes a village to raise a child."</i>
       </div>
-      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+      <div className="text-neutral-600 text-base sm:text-lg md:text-xl lg:text-2xl font-medium font-formata leading-6 sm:leading-7">
         Kurikulum Inti (3 Ranah) Sekolah Alam Indonesia
       </div>
       <div className="relative w-full max-w-2xl mx-auto">
@@ -122,7 +122,7 @@ const sectionContent: Record<string, JSX.Element> = {
           src="/Segitiga rev.png"
         />
       </div>
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Terdapat 3 (tiga) ranah yang menjadi fokus Sekolah Alam Indonesia.
         Secara mendasar terbagi menjadi: Akhlak (menjadi pondasi), selanjutnya
         Leadership (bagian tengah) dan Thinking Skill (pada bagian puncak). Pada
@@ -140,7 +140,7 @@ const sectionContent: Record<string, JSX.Element> = {
     </div>
   ),
   prinsip: (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
       <div className="relative w-full">
         <Image
           alt="7 Green Principles"
@@ -150,7 +150,7 @@ const sectionContent: Record<string, JSX.Element> = {
           src="/image 1340.png"
         />
       </div>
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         7 Green Principles (7GP) adalah 7 (tujuh) Prinsip yang menjadi landasan
         peran Sekolah Alam Indonesia (SAI). Setiap kegiatan, program, maupun
         pembelajaran mengacu pada 7GP agar nantinya ia akan menjadi kultur yang
@@ -176,8 +176,8 @@ const sectionContent: Record<string, JSX.Element> = {
     </div>
   ),
   pendekatan: (
-    <div className="flex flex-col gap-6">
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+    <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Dalam dunia pendidikan, pendekatan adalah sudut pandang atau filosofi
         umum yang menjadi titik tolak dalam proses pembelajaran, berfungsi
         sebagai panduan atau kerangka teori untuk memilih strategi dan metode
@@ -212,11 +212,11 @@ const sectionContent: Record<string, JSX.Element> = {
         belajar yang transformatif—bagi siswa, guru, dan komunitas.
       </div>
 
-      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+      <div className="text-neutral-600 text-base sm:text-lg md:text-xl lg:text-2xl font-medium font-formata leading-6 sm:leading-7">
         Deep Learning dengan MEKAR Learning Flow
       </div>
 
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Agar pembelajaran DARE tidak berhenti pada aktivitas yang sibuk namun
         dangkal, SAI merancang MEKAR Learning Flow sebagai alur belajar yang
         utuh dan progresif.
@@ -245,9 +245,9 @@ const sectionContent: Record<string, JSX.Element> = {
         hingga aksi nyata yang bermakna.
       </div>
 
-      <div className="px-4 lg:px-6">
-        <div className="p-4 bg-neutral-100 rounded-2xl">
-          <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="px-3 sm:px-4 md:px-5 lg:px-6">
+        <div className="p-4 sm:p-5 md:p-6 bg-neutral-100 rounded-xl sm:rounded-2xl">
+          <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
             &ldquo;Deep learning is not about knowing more, but growing
             deeper.&rdquo;
             <br />
@@ -259,11 +259,11 @@ const sectionContent: Record<string, JSX.Element> = {
     </div>
   ),
   model: (
-    <div className="flex flex-col gap-6">
-      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+    <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
+      <div className="text-neutral-600 text-base sm:text-lg md:text-xl lg:text-2xl font-medium font-formata leading-6 sm:leading-7">
         PROJECT BASED LEARNING (PjBL): STUDENT VOICE, STUDENT CHOICE
       </div>
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Project Based Learning (PjBL) merupakan model pembelajaran yang
         menekankan pada keterlibatan aktif siswa dalam proses belajar melalui
         pengerjaan proyek nyata yang relevan dengan kehidupan. PjBL tidak
@@ -308,7 +308,7 @@ const sectionContent: Record<string, JSX.Element> = {
     </div>
   ),
   sinergi: (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4 sm:gap-5 md:gap-6">
       <div className="relative w-full">
         <Image
           alt="Sinergi Guru dan Orang Tua"
@@ -318,7 +318,7 @@ const sectionContent: Record<string, JSX.Element> = {
           src="/image 1341.png"
         />
       </div>
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Hakikatnya tanggung jawab pendidikan ada pada orangtua. Guru di kelas
         merupakan mitra orangtua untuk melengkapi proses pendidikan sang anak.
         SAI meyakini bahwa perilaku anak akan dibentuk oleh keyakinan dan sikap
@@ -354,11 +354,11 @@ const sectionContent: Record<string, JSX.Element> = {
         Bagaimana memanggul bersama, agar it&apos;s happen.
       </div>
 
-      <div className="text-neutral-600 text-xl lg:text-2xl font-medium font-formata leading-7">
+      <div className="text-neutral-600 text-base sm:text-lg md:text-xl lg:text-2xl font-medium font-formata leading-6 sm:leading-7">
         Journey Bersama: Anak dan Orangtua
       </div>
 
-      <div className="text-neutral-600 text-lg font-normal font-formata leading-7">
+      <div className="text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
         Journey/Staging dari level mulai dari memilih istri, pra sekolah, SAI
         KBTK, SAI SD, SAI SL hingga SAI BLESS (orangtua pada anak) → gambarkan
         journey anak, dengan journey orangtua
@@ -379,65 +379,73 @@ export default function FundamentalConceptPage() {
 
       <PageHeader title="Fundamental Concept" />
 
-      <div className="w-full mx-auto px-60 pt-10 pb-20 flex justify-start items-start gap-14">
-        <div className="w-52 px-2 py-6 bg-zinc-100 rounded-2xl inline-flex flex-col justify-start items-start gap-6">
-          <div className="self-stretch flex flex-col justify-start items-start gap-4">
-            {menuItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => setActiveSection(item.id)}
-                className={`w-48 p-2 rounded-lg inline-flex justify-start items-center gap-2.5 transition-colors cursor-pointer hover:bg-custom-hijau-SAI-400/20 ${
-                  activeSection === item.id
-                    ? "bg-custom-hijau-SAI-400"
-                    : "bg-transparent"
-                }`}
-              >
-                <div
-                  className={`flex-1 text-left text-base font-formata leading-5 ${
-                    activeSection === item.id
-                      ? "text-custom-hijau-SAI-950 font-medium"
-                      : "text-stone-500 font-normal"
-                  }`}
-                >
-                  {item.label}
-                </div>
-                {activeSection === item.id && (
-                  <div data-svg-wrapper className="relative">
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
+      <div className="w-full flex justify-center px-4 sm:px-6 md:px-8 lg:px-20">
+        <div className="max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row justify-center pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20">
+          {/* Sidebar Menu - Responsive */}
+          <div className="px-4 sm:px-6 pb-6 sm:pb-8 md:pl-10 md:pr-15 md:pb-6">
+            <div className="w-full lg:w-52 px-3 sm:px-4 py-4 sm:py-5 md:py-6 bg-zinc-100 rounded-xl sm:rounded-2xl flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
+              <div className="self-stretch flex flex-col justify-start items-start gap-2 md:gap-3">
+                {menuItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveSection(item.id)}
+                    className={`w-full p-2 sm:p-3 rounded-lg inline-flex justify-start items-center gap-2 sm:gap-2.5 transition-colors cursor-pointer hover:bg-custom-hijau-SAI-400/20 ${
+                      activeSection === item.id
+                        ? "bg-custom-hijau-SAI-400"
+                        : "bg-transparent"
+                    }`}
+                  >
+                    <div
+                      className={`flex-1 text-left text-xs sm:text-sm md:text-base font-formata leading-4 sm:leading-5 ${
+                        activeSection === item.id
+                          ? "text-custom-hijau-SAI-950 font-medium"
+                          : "text-stone-500 font-normal"
+                      }`}
                     >
-                      <g clipPath="url(#clip0_40000001_1108)">
-                        <path
-                          d="M3.84961 0.5L9.99961 6.65C10.0474 6.69489 10.0856 6.74911 10.1116 6.80931C10.1377 6.8695 10.1511 6.9344 10.1511 7C10.1511 7.0656 10.1377 7.1305 10.1116 7.19069C10.0856 7.25089 10.0474 7.30511 9.99961 7.35L3.84961 13.5"
-                          stroke="#000001"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </g>
-                      <defs>
-                        <clipPath id="clip0_40000001_1108">
-                          <rect width="14" height="14" fill="white" />
-                        </clipPath>
-                      </defs>
-                    </svg>
-                  </div>
-                )}
-              </button>
-            ))}
+                      {item.label}
+                    </div>
+                    {activeSection === item.id && (
+                      <div data-svg-wrapper className="relative shrink-0">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 14 14"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <g clipPath="url(#clip0_40000001_1108)">
+                            <path
+                              d="M3.84961 0.5L9.99961 6.65C10.0474 6.69489 10.0856 6.74911 10.1116 6.80931C10.1377 6.8695 10.1511 6.9344 10.1511 7C10.1511 7.0656 10.1377 7.1305 10.1116 7.19069C10.0856 7.25089 10.0474 7.30511 9.99961 7.35L3.84961 13.5"
+                              stroke="#000001"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </g>
+                          <defs>
+                            <clipPath id="clip0_40000001_1108">
+                              <rect width="14" height="14" fill="white" />
+                            </clipPath>
+                          </defs>
+                        </svg>
+                      </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div className="flex-1 flex flex-col justify-start items-start">
-          <div className="text-neutral-400 text-base lg:text-lg font-medium font-formata leading-6 mb-6">
-            {menuItems.find((item) => item.id === activeSection)?.label}
+          {/* Content Area - Responsive */}
+          <div className="px-4 sm:px-6 md:pr-20 w-full lg:flex-1">
+            <div className="flex flex-col justify-start items-start">
+              <div className="text-neutral-400 text-xs sm:text-sm md:text-base lg:text-lg font-medium font-formata leading-5 sm:leading-6 mb-4 sm:mb-5 md:mb-6 lg:mb-8">
+                {menuItems.find((item) => item.id === activeSection)?.label}
+              </div>
+
+              {sectionContent[activeSection]}
+            </div>
           </div>
-
-          {sectionContent[activeSection]}
         </div>
       </div>
       <Footer />
