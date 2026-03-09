@@ -133,7 +133,7 @@ const navItems: NavItem[] = [
           { label: "SAI CREATIVE" },
           { label: "SAI PUBLISHING" },
           { label: "SAI MART" },
-          { label: "SAI “HEALTHY FOOD”" },
+          { label: "SAI \u201cHEALTHY FOOD\u201d" },
           { label: "SAI TRANS" },
           { label: "SAI FARM" },
           { label: "SAI WASTE MANAGEMENT" },
@@ -149,7 +149,7 @@ const navItems: NavItem[] = [
     href: "#",
     title: "Collaboration",
     description:
-      "Di Sekolah Alam Indonesia, kolaborasi bukan sekadar kerja sama—tapi perjalanan bersama untuk menebar manfaat. Kami membangun ekosistem yang saling menguatkan demi tumbuhnya pendidikan yang bermakna.",
+      "Di Sekolah Alam Indonesia, kolaborasi bukan sekadar kerja sama\u2014tapi perjalanan bersama untuk menebar manfaat. Kami membangun ekosistem yang saling menguatkan demi tumbuhnya pendidikan yang bermakna.",
     dropdownItems: [
       { label: "Lokus SAI", href: "/collaborations/lokus-sai" },
       { label: "Sahabat SAI", href: "/collaborations/sahabat-sai" },
@@ -158,11 +158,11 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    name: "Let's Jump",
+    name: "Let\u2019s Jump",
     href: "#",
-    title: "Let's Jump",
+    title: "Let\u2019s Jump",
     description:
-      "Sekolah Alam Indonesia percaya bahwa pendidikan tidak bisa berjalan sendiri. Let's Jump mengajak setiap hati yang peduli—guru, orang tua, relawan, dan siapa pun—untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
+      "Sekolah Alam Indonesia percaya bahwa pendidikan tidak bisa berjalan sendiri. Let\u2019s Jump mengajak setiap hati yang peduli\u2014guru, orang tua, relawan, dan siapa pun\u2014untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
     dropdownItems: [
       {
         label: "Guru yang Menginspirasi",
@@ -261,6 +261,8 @@ export default function Navbar({
 
   const navItemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const [navbarHeight, setNavbarHeight] = useState(88);
 
   // Derived state: inexpensive check
   const hasActiveDropdown = useMemo(() => {
@@ -294,6 +296,19 @@ export default function Navbar({
       }, 150);
     }
   }, []);
+  
+  // Measure real navbar height so the fixed dropdown aligns perfectly
+  useEffect(() => {
+    const measure = () => {
+      if (navRef.current) {
+        setNavbarHeight(navRef.current.getBoundingClientRect().height);
+      }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
 
   // Optimization: Debounce resize listener to prevent layout thrashing
   useEffect(() => {
@@ -312,9 +327,6 @@ export default function Navbar({
 
     window.addEventListener("resize", handleResize);
 
-    // NOTE: Scroll listener removed. Since the navbar is `fixed`,
-    // the horizontal position relative to viewport does not change on scroll.
-
     return () => {
       window.removeEventListener("resize", handleResize);
       clearTimeout(timeoutId);
@@ -322,7 +334,7 @@ export default function Navbar({
   }, [hoveredItem]);
 
   return (
-    <nav className="w-full fixed top-0 left-0 right-0 z-50">
+    <nav ref={navRef} className="w-full fixed top-0 left-0 right-0 z-50">
       <div
         className="w-full flex justify-center backdrop-filter backdrop-blur-xs bg-clip-padding transition-colors duration-300"
         style={{
@@ -391,108 +403,79 @@ export default function Navbar({
                 <span className="absolute left-0 w-0 h-1.5 rounded-full bg-custom-jingga-SAI-500 transition-all duration-300 group-hover:w-full" style={{ bottom: "-18px" }}></span>
 
                 {item.dropdownItems?.length ? (
-                  <>
-                    <div
-                      className={`dropdown-menu fixed left-0 right-0 z-20 transition-all duration-200 ${
-                        hoveredItem === index
-                          ? "visible opacity-100 pointer-events-auto"
-                          : "invisible opacity-0 pointer-events-none"
-                      }`}
-                      style={
-                        {
-                          top: "calc(100% - 4px)",
-                          height: "20px",
-                        } as React.CSSProperties
+                  // Single unified wrapper: starts flush at navbar bottom (top: 100%).
+                  // A transparent h-1 bridge div keeps pointer-events alive across the
+                  // visual gap, so the mouse never "leaves" on the way down to the panel.
+                  <div
+                    className={`dropdown-menu fixed left-0 right-0 z-20 transition-all duration-200 ${
+                      hoveredItem === index
+                        ? "visible opacity-100 pointer-events-auto"
+                        : "invisible opacity-0 pointer-events-none"
+                    }`}
+                    style={{ top: `${navbarHeight}px` } as React.CSSProperties}
+                    onMouseEnter={() => {
+                      if (leaveTimeoutRef.current) {
+                        clearTimeout(leaveTimeoutRef.current);
                       }
-                      onMouseEnter={() => {
-                        if (leaveTimeoutRef.current) {
-                          clearTimeout(leaveTimeoutRef.current);
-                        }
-                        setHoveredItem(index);
-                      }}
-                      onMouseLeave={() => {
-                        if (leaveTimeoutRef.current) {
-                          clearTimeout(leaveTimeoutRef.current);
-                        }
-                        leaveTimeoutRef.current = setTimeout(() => {
-                          setHoveredItem(null);
-                        }, 150);
-                      }}
-                    />
-                    <div
-                      className={`dropdown-menu fixed left-0 right-0 z-20 bg-white shadow-2xl rounded-b-lg transition-all duration-200 ${
-                        hoveredItem === index
-                          ? "visible opacity-100 pointer-events-auto"
-                          : "invisible opacity-0 pointer-events-none"
-                      }`}
-                      style={
-                        {
-                          top: "calc(100% + 0.2px)",
-                          paddingTop: "1.5rem",
-                          paddingBottom: "1.5rem",
-                        } as React.CSSProperties
+                      setHoveredItem(index);
+                    }}
+                    onMouseLeave={() => {
+                      if (leaveTimeoutRef.current) {
+                        clearTimeout(leaveTimeoutRef.current);
                       }
-                      onMouseEnter={() => {
-                        if (leaveTimeoutRef.current) {
-                          clearTimeout(leaveTimeoutRef.current);
-                        }
-                        setHoveredItem(index);
-                      }}
-                      onMouseLeave={() => {
-                        if (leaveTimeoutRef.current) {
-                          clearTimeout(leaveTimeoutRef.current);
-                        }
-                        leaveTimeoutRef.current = setTimeout(() => {
-                          setHoveredItem(null);
-                        }, 150);
-                      }}
-                    >
-                    <div
-                      className="flex justify-center w-screen"
-                      style={{
-                        width: "100vw",
-                        marginLeft: "calc(-50vw + 50%)",
-                      }}
-                    >
-                      <div className="flex justify-start w-full max-w-[1440px] px-8 gap-16">
-                        {item.title && (
-                          <div className="w-80 inline-flex flex-col justify-center items-start gap-4 shrink-0">
-                            <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-formata leading-10">
-                              {item.title}
-                            </div>
-                            {item.description && (
-                              <div className="self-stretch justify-start text-custom-gray-description text-base font-normal font-formata leading-normal whitespace-pre-wrap">
-                                {item.description}
+                      leaveTimeoutRef.current = setTimeout(() => {
+                        setHoveredItem(null);
+                      }, 150);
+                    }}
+                  >
+                    {/* Visible white dropdown panel */}
+                    <div className="bg-white shadow-2xl rounded-b-lg py-6">
+                      <div
+                        className="flex justify-center"
+                        style={{
+                          width: "100vw",
+                          marginLeft: "calc(-50vw + 50%)",
+                        }}
+                      >
+                        <div className="flex justify-start w-full max-w-[1440px] px-8 gap-16">
+                          {item.title && (
+                            <div className="w-80 inline-flex flex-col justify-center items-start gap-4 shrink-0">
+                              <div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-formata leading-10">
+                                {item.title}
                               </div>
-                            )}
-                          </div>
-                        )}
-                        <div className="flex flex-row gap-6 items-start px-4 flex-wrap lg:flex-nowrap">
-                          {item.dropdownItems.map((dropdownItem) => (
-                            <div
-                              key={dropdownItem.label}
-                              className="flex flex-col gap-2 shrink-0"
-                            >
-                              <Link
-                                href={dropdownItem.href}
-                                target={dropdownItem.target}
-                                className="py-2 text-sm text-neutral-700 font-formata transition-colors duration-200 hover:text-custom-jingga-SAI-500 flex items-center font-medium"
-                              >
-                                {dropdownItem.label}
-                                <span className="ml-1">→</span>
-                              </Link>
-                              {dropdownItem.subItems && (
-                                <SubItemsRenderer
-                                  subItems={dropdownItem.subItems}
-                                />
+                              {item.description && (
+                                <div className="self-stretch justify-start text-custom-gray-description text-base font-normal font-formata leading-normal whitespace-pre-wrap">
+                                  {item.description}
+                                </div>
                               )}
                             </div>
-                          ))}
+                          )}
+                          <div className="flex flex-row gap-6 items-start px-4 flex-wrap lg:flex-nowrap">
+                            {item.dropdownItems.map((dropdownItem) => (
+                              <div
+                                key={dropdownItem.label}
+                                className="flex flex-col gap-2 shrink-0"
+                              >
+                                <Link
+                                  href={dropdownItem.href}
+                                  target={dropdownItem.target}
+                                  className="py-2 text-sm text-neutral-700 font-formata transition-colors duration-200 hover:text-custom-jingga-SAI-500 flex items-center font-medium"
+                                >
+                                  {dropdownItem.label}
+                                  <span className="ml-1">&rarr;</span>
+                                </Link>
+                                {dropdownItem.subItems && (
+                                  <SubItemsRenderer
+                                    subItems={dropdownItem.subItems}
+                                  />
+                                )}
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
                     </div>
-                    </div>
-                  </>
+                  </div>
                 ) : null}
               </div>
             ))}
