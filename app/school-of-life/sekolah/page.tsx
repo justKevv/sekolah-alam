@@ -29,7 +29,7 @@ export default function Page() {
 
   return (
     <div className="w-full min-h-screen flex flex-col">
-      <Navbar />
+      <Navbar color="bg-white" opacity={100} activeTextColor="text-neutral-900" />
 
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-32 flex flex-col justify-center items-center gap-10">
         <div className="w-full flex flex-col justify-start items-start gap-4">
@@ -37,7 +37,7 @@ export default function Page() {
             Sekolah
           </div>
           <div className="w-full inline-flex justify-start items-start gap-2">
-            <div data-svg-wrapper className="relative flex-shrink-0">
+            <div data-svg-wrapper className="relative shrink-0">
               <svg
                 width="24"
                 height="24"

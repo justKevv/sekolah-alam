@@ -18,7 +18,7 @@ export default function PageHeaderCurriculum({
           className={`w-full h-[770px] ${backgroundColor} flex justify-start items-center gap-10 overflow-hidden flex-1`}
         >
           <div
-            className={`flex-1 p-10 relative ${backgroundColor} flex justify-start items-center gap-10`}
+            className={`flex-1 p-10 max-w-[1440px] relative ${backgroundColor} flex justify-start items-center gap-10`}
           >
             <div data-svg-wrapper className="absolute -left-10">
               <svg

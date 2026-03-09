@@ -35,7 +35,7 @@ const BLOG_QUERY = `*[_type == "blog"] | order(publishedAt desc){
 }`;
 
 export default async function Page() {
-  const options = { next: { revalidate: 3600 } };
+  const options = { next: { revalidate: 10 } };
 
   const news = await client.fetch<SanityDocument[]>(NEWS_QUERY, {}, options);
   const article = await client.fetch<SanityDocument[]>(
