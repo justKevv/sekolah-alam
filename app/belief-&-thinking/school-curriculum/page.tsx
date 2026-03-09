@@ -115,10 +115,9 @@ export default function Page() {
                   <span className="text-neutral-700 text-base font-normal font-formata leading-6">
                     .<br />
                     <br />
-                    Kami percaya bahwa{" "}
                   </span>
                   <span className="text-neutral-700 text-base font-medium font-formata leading-5">
-                    “mainku bukan main-main”
+                    “Mainku bukan main-main”
                   </span>
                   <span className="text-neutral-700 text-base font-normal font-formata leading-6">
                     : setiap kegiatan bermain adalah ruang belajar, dan setiap
