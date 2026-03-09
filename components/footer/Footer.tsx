@@ -106,9 +106,9 @@ export default function Footer() {
               <h3 className="text-base font-bold text-white">Let&apos;s Jump</h3>
               <ul className="flex flex-col gap-3 font-normal opacity-80">
                 <li><Link href="/lets-jump/guru-yang-menginspirasi" className="hover:underline">Guru Inspirator</Link></li>
-                <li><Link href="/lets-jump/orang-tua-peduli" className="hover:underline">Orang Tua Peduli</Link></li>
+                {/*<li><Link href="/lets-jump/orang-tua-peduli" className="hover:underline">Orang Tua Peduli</Link></li>
                 <li><Link href="/lets-jump/inklusi-pendidikan" className="hover:underline">Inklusi Pendidikan</Link></li>
-                <li><Link href="/lets-jump/relawan" className="hover:underline">Kerelawanan</Link></li>
+                <li><Link href="/lets-jump/relawan" className="hover:underline">Kerelawanan</Link></li>*/}
               </ul>
             </div>
           </div>
