@@ -644,7 +644,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 w-full h-full overflow-x-auto overflow-y-auto pointer-events-auto pt-48 pl-48" ref={timelineScrollRef} style={{ zIndex: 20 }}>
           <div className="inline-block scale-100 origin-left min-w-max">
             <Image
-              src="/about/Frame 139.png"
+              src="/about/Frame 140.png"
               alt="timeline"
               width={3391}
               height={729}
