@@ -55,7 +55,7 @@ export default function Home() {
   const cyclingTexts = [
     {
       main: "SEKOLAH",
-      sub: "IMPIAN",
+      sub: "KEHIDUPAN",
       mainColor: "text-custom-jingga-SAI-500",
       subColor: "text-custom-hijau-SAI-400",
       subtitle1: "Kebaikan Bagi",
