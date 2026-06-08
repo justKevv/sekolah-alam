@@ -26,9 +26,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="no-scrollbar">
+    <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased no-scrollbar`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         suppressHydrationWarning={true}
       >
         <ViewTransition>{children}</ViewTransition>
