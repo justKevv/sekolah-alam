@@ -2,240 +2,24 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  JSX,
-  useEffect,
-  useRef,
-  useState,
-  useMemo,
-  memo,
-  useCallback,
-} from "react";
+import { useEffect, useRef, useState } from "react";
+import { navItems } from "@/data/navigation";
+import LanguageSwitcher from "./LanguageSwitcher";
 
-// --- Types ---
-type DropdownSubItem = {
-  label: string;
-};
-
-type DropdownItem = {
-  label: string;
-  href: string;
-  target?: string;
-  subItems?: DropdownSubItem[];
-};
-
-type NavItem = {
-  name: string;
-  href: string;
-  dropdownItems?: DropdownItem[];
-  title?: string;
-  description?: string;
-};
-
-// --- Static Data (Kept outside component to prevent recreation) ---
-const navItems: NavItem[] = [
-  { name: "About", href: "/about" },
-  {
-    name: "Belief & Thinking",
-    href: "#",
-    title: "Belief & Thinking",
-    description:
-      "Sekolah Alam Indonesia percaya bahwa setiap anak adalah pribadi unik dengan potensi luar biasa. Di sinilah fondasi berpikir dan filosofi pendidikan SAI tumbuh—menjadi panduan dalam setiap langkah pembelajaran.",
-    dropdownItems: [
-      {
-        label: "Fundamental Concept",
-        href: "/belief-&-thinking/fundamental-concept",
-        subItems: [
-          { label: "Konsep Dasar" },
-          { label: "Prinsip" },
-          { label: "Pendekatan" },
-          { label: "Model" },
-          { label: "Sinergi Guru & Orang Tua" },
-        ],
-      },
-      {
-        label: "School Curriculum",
-        href: "/belief-&-thinking/school-curriculum",
-        subItems: [
-          { label: "SAI KBTK" },
-          { label: "SAI SD" },
-          { label: "SAI SL" },
-          { label: "SAI BLESS" },
-          { label: "SAI IST" },
-        ],
-      },
-      {
-        label: "Quality Standard",
-        href: "/belief-&-thinking/quality-standard",
-      },
-    ],
-  },
-  {
-    name: "School of Life",
-    href: "#",
-    title: "School of Life",
-    description:
-      "Sekolah bukan sekadar ruang kelas, tapi tempat anak belajar menjalani hidup. Di sini mereka menemukan kemandirian, karakter, dan kreativitas melalui pengalaman nyata yang penuh makna.",
-    dropdownItems: [
-      { label: "PSB", href: "/school-of-life/psb" },
-      {
-        label: "Sekolah",
-        href: "/school-of-life/sekolah",
-        subItems: [
-          { label: "SAI Cipedak" },
-          { label: "SAI Cibinong" },
-          { label: "SAI Studio Alam" },
-          { label: "SAI Meruyung" },
-          { label: "SAI Sukabumi" },
-          { label: "SAI Palembang" },
-          { label: "SAI Bengkulu" },
-          { label: "SAI Pekanbaru" },
-          { label: "SAI Edusport Rangkasbitung" },
-        ],
-      },
-    ],
-  },
-  {
-    name: "Impactful Action",
-    href: "#",
-    title: "Impactful Action",
-    description:
-      "Wadah bagi berbagai program, kegiatan, dan karya nyata Sekolah Alam Indonesia dalam menciptakan perubahan positif. Melalui aksi nyata di bidang pendidikan, lingkungan, dan kemanusiaan, Sekolah Alam Indonesia menumbuhkan generasi yang peduli, bertanggung jawab, dan berdampak bagi sesama serta alam.",
-    dropdownItems: [
-      { label: "Program", href: "/impactful-actions/program" },
-      { label: "Kegiatan", href: "/impactful-actions/kegiatan" },
-      { label: "Karya", href: "/impactful-actions/karya" },
-      { label: "Wakaf", href: "https://www.wakafsai.org/", target: "_blank" },
-    ],
-  },
-  {
-    name: "Insight & Solution",
-    href: "#",
-    title: "Insight & Solution",
-    description:
-      "Ruang berbagi gagasan dan solusi seputar pendidikan berbasis alam, karakter, dan kehidupan. Temukan inspirasi, metode belajar, serta praktik nyata untuk menumbuhkan anak yang bahagia, mandiri, dan selaras dengan alam.",
-    dropdownItems: [
-      {
-        label: "Inspirasi",
-        href: "/insight-&-solution/inspirasi",
-        subItems: [
-          { label: "Berita" },
-          { label: "Artikel" },
-          { label: "Opini" },
-          { label: "Blog" },
-        ],
-      },
-      {
-        label: "Layanan",
-        href: "#",
-        subItems: [
-          { label: "SAI EDU" },
-          { label: "SAI CREATIVE" },
-          { label: "SAI PUBLISHING" },
-          { label: "SAI MART" },
-          { label: "SAI \u201cHEALTHY FOOD\u201d" },
-          { label: "SAI TRANS" },
-          { label: "SAI FARM" },
-          { label: "SAI WASTE MANAGEMENT" },
-          { label: "SAI WAREHOUSE" },
-          { label: "SAI CARBON TRADE" },
-          { label: "SAI RESEARCH CENTER" },
-        ],
-      },
-    ],
-  },
-  {
-    name: "Collaborations",
-    href: "#",
-    title: "Collaboration",
-    description:
-      "Di Sekolah Alam Indonesia, kolaborasi bukan sekadar kerja sama\u2014tapi perjalanan bersama untuk menebar manfaat. Kami membangun ekosistem yang saling menguatkan demi tumbuhnya pendidikan yang bermakna.",
-    dropdownItems: [
-      { label: "Lokus SAI", href: "/collaborations/lokus-sai" },
-      { label: "Sahabat SAI", href: "/collaborations/sahabat-sai" },
-      { label: "Alumni", href: "/collaborations/alumni" },
-      { label: "Unit Usaha", href: "/collaborations/unit-usaha" },
-    ],
-  },
-  {
-    name: "Let\u2019s Jump",
-    href: "#",
-    title: "Let\u2019s Jump",
-    description:
-      "Sekolah Alam Indonesia percaya bahwa pendidikan tidak bisa berjalan sendiri. Let\u2019s Jump mengajak setiap hati yang peduli\u2014guru, orang tua, relawan, dan siapa pun\u2014untuk melangkah bersama membangun masa depan yang lebih inklusif dan manusiawi.",
-    dropdownItems: [
-      {
-        label: "Guru yang Menginspirasi",
-        href: "/lets-jump/guru-yang-menginspirasi",
-      },
-      // { label: "Orang Tua Peduli", href: "/lets-jump/orang-tua-peduli" },
-      // { label: "Inklusi Pendidikan", href: "/lets-jump/inklusi-pendidikan" },
-      // { label: "Relawan", href: "/lets-jump/relawan" },
-    ],
-  },
-];
-
-// --- Utility Functions ---
-
-function splitIntoColumns(
-  items: DropdownSubItem[],
-  itemsPerColumn: number = 5,
-): DropdownSubItem[][] {
-  if (items.length <= itemsPerColumn) {
-    return [items];
-  }
-  const columns: DropdownSubItem[][] = [];
-  const numColumns = Math.ceil(items.length / itemsPerColumn);
-  for (let i = 0; i < numColumns; i++) {
-    const start = i * itemsPerColumn;
-    const end = start + itemsPerColumn;
-    columns.push(items.slice(start, end));
-  }
-  return columns;
-}
-
-// --- Components ---
-
-// Memoized SubItemsRenderer: Only re-renders if the `subItems` array actually changes
-const SubItemsRenderer = memo(function SubItemsRenderer({
-  subItems,
-}: {
-  subItems: DropdownSubItem[];
-}): JSX.Element {
-  // Memoize column splitting so it doesn't run on every parent render
-  const columns = useMemo(() => splitIntoColumns(subItems, 5), [subItems]);
-  const isMultiColumn = columns.length > 1;
-
-  if (!isMultiColumn) {
-    return (
-      <ul className="flex flex-col gap-2">
-        {subItems.map((subItem) => (
-          <li key={subItem.label} className="flex items-start">
-            <div className="text-sm text-custom-gray-2 font-normal font-formata whitespace-nowrap">
-              {subItem.label}
-            </div>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
-  return (
-    <div className="grid gap-8 auto-cols-max grid-flow-col">
-      {columns.map((column, columnIndex) => (
-        <ul key={columnIndex} className="flex flex-col gap-2">
-          {column.map((subItem) => (
-            <li key={subItem.label} className="flex items-start">
-              <div className="text-sm text-custom-gray-2 font-normal font-formata whitespace-nowrap">
-                {subItem.label}
-              </div>
-            </li>
-          ))}
-        </ul>
-      ))}
-    </div>
-  );
-});
+const SubItemsRenderer = ({ subItems }: { subItems: string[] }) => (
+  <ul
+    className={`${subItems.length > 5 ? "grid grid-flow-col grid-rows-5 gap-x-8 gap-y-2 auto-cols-max" : "flex flex-col gap-2"}`}
+  >
+    {subItems.map((subItem) => (
+      <li
+        key={subItem}
+        className="text-sm text-custom-gray-2 font-normal font-formata whitespace-nowrap"
+      >
+        {subItem}
+      </li>
+    ))}
+  </ul>
+);
 
 interface NavbarProps {
   color?: string;
@@ -253,51 +37,38 @@ export default function Navbar({
   textColor = "text-neutral-900",
   activeTextColor = "text-white",
   svgStrokeColor = "white",
-  svgStrokeColorActive = "#0f172a"
+  svgStrokeColorActive = "#0f172a",
 }: NavbarProps) {
   const [lang, setLang] = useState("ID");
   const [hoveredItem, setHoveredItem] = useState<number | null>(null);
-  const [dropdownLeft, setDropdownLeft] = useState(0);
 
-  const navItemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const leaveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const [navbarHeight, setNavbarHeight] = useState(88);
 
-  // Derived state: inexpensive check
-  const hasActiveDropdown = useMemo(() => {
-    return (
-      hoveredItem !== null &&
-      Boolean(navItems[hoveredItem]?.dropdownItems?.length)
-    );
-  }, [hoveredItem]);
+  const hasActiveDropdown =
+    hoveredItem !== null && Boolean(navItems[hoveredItem]?.dropdownItems?.length);
 
-  // Optimization: Calculate position specifically on Enter, not via useEffect observation.
-  const handleMouseEnter = useCallback((index: number) => {
-    if (leaveTimeoutRef.current) {
-      clearTimeout(leaveTimeoutRef.current);
-    }
+  const cancelClose = () => {
+    if (leaveTimeoutRef.current) clearTimeout(leaveTimeoutRef.current);
+  };
+
+  const closeMenu = () => {
+    cancelClose();
+    leaveTimeoutRef.current = setTimeout(() => setHoveredItem(null), 150);
+  };
+
+  const handleMouseEnter = (index: number) => {
+    cancelClose();
     setHoveredItem(index);
-    const current = navItemRefs.current[index];
-    if (current) {
-      const rect = current.getBoundingClientRect();
-      setDropdownLeft(rect.left);
-    }
-  }, []);
+  };
 
-  const handleMouseLeave = useCallback((e: React.MouseEvent) => {
-    const relatedTarget = e.relatedTarget as HTMLElement;
-    if (!relatedTarget?.closest(".dropdown-menu")) {
-      if (leaveTimeoutRef.current) {
-        clearTimeout(leaveTimeoutRef.current);
-      }
-      leaveTimeoutRef.current = setTimeout(() => {
-        setHoveredItem(null);
-      }, 150);
+  const handleMouseLeave = (e: React.MouseEvent) => {
+    if (!(e.relatedTarget as HTMLElement)?.closest(".dropdown-menu")) {
+      closeMenu();
     }
-  }, []);
-  
-  // Measure real navbar height so the fixed dropdown aligns perfectly
+  };
+
   useEffect(() => {
     const measure = () => {
       if (navRef.current) {
@@ -309,41 +80,18 @@ export default function Navbar({
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-
-  // Optimization: Debounce resize listener to prevent layout thrashing
-  useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
-
-    const handleResize = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        if (hoveredItem !== null && navItemRefs.current[hoveredItem]) {
-          const rect =
-            navItemRefs.current[hoveredItem]!.getBoundingClientRect();
-          setDropdownLeft(rect.left);
-        }
-      }, 100); // 100ms debounce
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      clearTimeout(timeoutId);
-    };
-  }, [hoveredItem]);
-
   return (
     <nav ref={navRef} className="w-full fixed top-0 left-0 right-0 z-50">
       <div
         className="w-full flex justify-center backdrop-filter backdrop-blur-xs bg-clip-padding transition-colors duration-300"
         style={{
-          backgroundColor: hasActiveDropdown ? "white" : `color-mix(in srgb, var(--color-${color.replace("bg-", "")}) ${opacity}%, transparent)`,
+          backgroundColor: hasActiveDropdown
+            ? "white"
+            : `color-mix(in srgb, var(--color-${color.replace("bg-", "")}) ${opacity}%, transparent)`,
         }}
       >
         <div className="w-full max-w-[1440px] px-6 py-4 flex items-center justify-between relative overflow-visible group/navbar">
-          <Link
-            href={"/"}
+          <div
             className="flex items-center overflow-hidden shrink-0"
             style={{ width: "189px", height: "56px" }}
           >
@@ -357,15 +105,12 @@ export default function Navbar({
               alt="Logo"
               className="object-cover object-center h-full w-full"
             />
-          </Link>
+          </div>
 
           <nav className="flex-1 flex items-center justify-center min-w-0 relative h-full">
             {navItems.map((item, index) => (
               <div
                 key={index}
-                ref={(element) => {
-                  navItemRefs.current[index] = element;
-                }}
                 className="relative select-none w-auto whitespace-nowrap group h-full flex flex-col justify-center items-center"
                 onMouseEnter={() => handleMouseEnter(index)}
                 onMouseLeave={handleMouseLeave}
@@ -403,32 +148,16 @@ export default function Navbar({
                 <span className="absolute left-0 w-0 h-1.5 rounded-full bg-custom-jingga-SAI-500 transition-all duration-300 group-hover:w-full" style={{ bottom: "-18px" }}></span>
 
                 {item.dropdownItems?.length ? (
-                  // Single unified wrapper: starts flush at navbar bottom (top: 100%).
-                  // A transparent h-1 bridge div keeps pointer-events alive across the
-                  // visual gap, so the mouse never "leaves" on the way down to the panel.
                   <div
                     className={`dropdown-menu fixed left-0 right-0 z-20 transition-all duration-200 ${
                       hoveredItem === index
                         ? "visible opacity-100 pointer-events-auto"
                         : "invisible opacity-0 pointer-events-none"
                     }`}
-                    style={{ top: `${navbarHeight}px` } as React.CSSProperties}
-                    onMouseEnter={() => {
-                      if (leaveTimeoutRef.current) {
-                        clearTimeout(leaveTimeoutRef.current);
-                      }
-                      setHoveredItem(index);
-                    }}
-                    onMouseLeave={() => {
-                      if (leaveTimeoutRef.current) {
-                        clearTimeout(leaveTimeoutRef.current);
-                      }
-                      leaveTimeoutRef.current = setTimeout(() => {
-                        setHoveredItem(null);
-                      }, 150);
-                    }}
+                    style={{ top: `${navbarHeight}px` }}
+                    onMouseEnter={() => handleMouseEnter(index)}
+                    onMouseLeave={closeMenu}
                   >
-                    {/* Visible white dropdown panel */}
                     <div className="bg-white shadow-2xl rounded-b-lg py-6">
                       <div
                         className="flex justify-center"
@@ -480,60 +209,15 @@ export default function Navbar({
               </div>
             ))}
           </nav>
-          <button
-            type="button"
-            data-state="Default"
-            data-trailing-icon="false"
-            className="h-10 inline-flex items-center gap-2 cursor-pointer focus:outline-none transition-colors duration-300"
-            onClick={() => setLang(lang === "ID" ? "EN" : "ID")}
-            aria-pressed={lang === "EN"}
-          >
-            {/* SVG Content Remains Unchanged */}
-            <div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
-            <div className="inline-flex justify-start items-center gap-2">
-              <div data-svg-wrapper="true" className="relative">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g clipPath="url(#clip0_40000001_1617)">
-                    <path
-                      d="M7 13.5C10.5899 13.5 13.5 10.5899 13.5 7C13.5 3.41015 10.5899 0.5 7 0.5C3.41015 0.5 0.5 3.41015 0.5 7C0.5 10.5899 3.41015 13.5 7 13.5Z"
-                      stroke={hasActiveDropdown ? svgStrokeColorActive : svgStrokeColor}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M0.5 7H13.5"
-                      stroke={hasActiveDropdown ? svgStrokeColorActive : svgStrokeColor}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M9.5 7C9.3772 9.37699 8.50168 11.6533 7 13.5C5.49832 11.6533 4.6228 9.37699 4.5 7C4.6228 4.62301 5.49832 2.34665 7 0.5C8.50168 2.34665 9.3772 4.62301 9.5 7V7Z"
-                      stroke={hasActiveDropdown ? svgStrokeColorActive : svgStrokeColor}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </g>
-                  <defs>
-                    <clipPath id="clip0_40000001_1617">
-                      <rect width="14" height="14" fill="white" />
-                    </clipPath>
-                  </defs>
-                </svg>
-              </div>
-              <div
-                className={`text-base font-normal font-formata leading-normal transition-colors duration-300 ${hasActiveDropdown ? textColor : activeTextColor}`}
-              >
-                {lang}
-              </div>
-            </div>
-            <div className="w-1 h-1.5 opacity-0 bg-white" />
-          </button>
+          <LanguageSwitcher
+            language={lang}
+            active={hasActiveDropdown}
+            textColor={textColor}
+            activeTextColor={activeTextColor}
+            svgStrokeColor={svgStrokeColor}
+            svgStrokeColorActive={svgStrokeColorActive}
+            onToggle={() => setLang(lang === "ID" ? "EN" : "ID")}
+          />
         </div>
       </div>
     </nav>
