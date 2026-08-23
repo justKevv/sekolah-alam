@@ -84,7 +84,7 @@ export default async function Page() {
               {units.map((unit) => (
                 <div
                   key={unit._key}
-                  className="px-2.5 pt-2.5 pb-4 bg-white rounded-xl sm:rounded-2xl outline outline-1 outline-offset-[-1px] outline-stone-300 flex flex-col justify-start items-start gap-1"
+                  className="px-2.5 pt-2.5 pb-4 bg-white rounded-xl sm:rounded-2xl outline outline-offset-1 outline-stone-300 flex flex-col justify-start items-start gap-1"
                 >
                   <Image
                     width={262}

@@ -59,7 +59,7 @@ export default function KegiatanContent({ content }: KegiatanContentProps) {
             </h2>
 
             {upcomingImages.length > 0 ? (
-              <div className="relative w-full px-2.5 pt-2.5 pb-4 bg-neutral-200 rounded-2xl outline-1 outline-offset-[-1px] outline-stone-300 flex flex-col justify-start items-start gap-1">
+              <div className="relative w-full px-2.5 pt-2.5 pb-4 bg-neutral-200 rounded-2xl outline-1 outline-offset-1 outline-stone-300 flex flex-col justify-start items-start gap-1">
                 <Image
                   width={1080}
                   height={867}
@@ -165,7 +165,7 @@ function ActivityCard({ activity, onClick }: ActivityCardProps) {
           className="object-cover"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/0 from-35% to-black/80 to-86%" />
+      <div className="absolute inset-0 bg-linear-to-b from-black/0 from-35% to-black/80 to-86%" />
       <div className="absolute inset-x-2.5 bottom-1.5 p-2.5 flex flex-col gap-2">
         {activity.dateAdded && (
           <span className="text-white text-[9px] font-normal font-formata leading-3">
