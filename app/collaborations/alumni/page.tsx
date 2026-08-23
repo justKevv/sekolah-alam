@@ -1,16 +1,74 @@
 import Footer from "@/components/footer";
 import Navbar from "@/components/navbar";
-import PageHeader from "@/components/page-header/PageHeader";
 import Image from "next/image";
+import PageHeader from "@/components/page-header/PageHeader";
+import GalleryCarousel, {
+  type GalleryImage,
+} from "@/components/GalleryCarousel";
+import { client } from "@/lib/sanity/client";
+import { PortableText } from "next-sanity";
+import type { ComponentProps } from "react";
 
-export default function Page() {
-  const alumni = [
-    { name: "Amy Maharati", journey: "Jaguar Engineer, Mercedes" },
-    { name: "Nisa", journey: "Guru di Sidrah Forest School Australia" },
-    { name: "Shofi", journey: "Melbourne, Australia" },
-    { name: "Yahya", journey: "Urban Planner, Prancis" },
-    { name: "Faris", journey: "Mahasiswa Al Azhar, Kairo" },
-  ];
+type PortableTextValue = NonNullable<ComponentProps<typeof PortableText>["value"]>;
+
+type AlumniPerson = {
+  name: string;
+  journey: string;
+  image?: {
+    url?: string;
+    alt?: string;
+  };
+};
+
+type AlumniContent = {
+  description?: PortableTextValue;
+  gallery?: GalleryImage[];
+  alumni?: AlumniPerson[];
+};
+
+const ALUMNI_QUERY = `*[_type == "alumni"][0]{
+  description,
+  "gallery": gallery[]{
+    "url": image.asset->url,
+    alt
+  },
+  alumni[]{
+    name,
+    journey,
+    image {
+      "url": asset->url,
+      alt
+    }
+  }
+}`;
+
+function EmptyUserImage() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      role="img"
+      aria-label="No profile image"
+      className="absolute inset-0 h-full w-full p-3 text-stone-400"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="32" cy="22" r="10" fill="currentColor" />
+      <path
+        d="M13 56c1.7-10.2 9.2-16 19-16s17.3 5.8 19 16"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export default async function Page() {
+  const content = await client
+    .withConfig({ useCdn: false })
+    .fetch<AlumniContent | null>(ALUMNI_QUERY, {}, { next: { revalidate: 0 } });
+
+  const description = content?.description;
+  const gallery = content?.gallery ?? [];
+  const alumni = content?.alumni ?? [];
 
   return (
     <div className="w-full min-h-screen flex flex-col">
@@ -30,85 +88,22 @@ export default function Page() {
 
       <div className="w-full flex justify-center px-4 sm:px-6 md:px-8 lg:px-20">
         <div className="w-full max-w-[1440px] px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-4 sm:gap-5 md:gap-6">
-          {/* Description Section */}
-          <div className="w-full text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-relaxed">
-            Rumpun Alumni Sekolah Alam Indonesia (RUPA SAI), wadah resmi yang
-            menjadi wajah para alumni SAI — mereka yang lahir dan tumbuh dalam
-            proses pendidikan dan pengalaman unik di Sekolah Alam Indonesia.
-            <br />
-            <br />
-            RUPA adalah cerminan dari perjalanan panjang para alumni yang telah
-            melewati proses belajar yang menyatukan pengetahuan, kreativitas,
-            dan kecintaan terhadap alam. Melalui pengalaman pendidikan di SAI,
-            para alumni tidak hanya dibekali ilmu, tetapi juga nilai-nilai
-            karakter yang kuat serta semangat kolaborasi dan kepedulian sosial.
-            <br />
-            <br />
-            Sebagai komunitas yang solid, RUPA menjadi tempat para alumni untuk
-            terus menjaga hubungan, berbagi inspirasi, dan berkontribusi dalam
-            berbagai kegiatan yang mendukung perkembangan pribadi dan kemajuan
-            sekolah. Alumni SAI adalah bukti hidup bahwa pendidikan yang
-            berbasis pada alam dan kreativitas mampu mencetak individu yang
-            tangguh, inovatif, dan peduli terhadap lingkungan serta sesama.
-            <br />
-            <br />
-            Mari bersama-sama kita rawat dan kembangkan semangat kebersamaan ini
-            dalam Rumpun Alumni SAI, sebagai wujud nyata kontribusi untuk masa
-            depan yang lebih baik.
-          </div>
-
-          {/* Gallery Section */}
-          <div className="w-full pt-4 sm:pt-6 relative flex flex-col justify-center items-start gap-4 md:gap-6">
-            <Image
-              width={1024}
-              height={684}
-              className="w-full h-auto max-h-[644px] rounded-lg sm:rounded-2xl object-cover"
-              src="/alumni.png"
-              alt="Lokus SAI Main"
-            />
-
-            <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 md:gap-6">
-              <Image width={1024} height={585} 
-                className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover"
-                src="/alumni-sm-1.png"
-                alt="Gallery 1"
-              />
-              <Image width={1024} height={585} 
-                className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover"
-                src="/alumni-sm-2.png"
-                alt="Gallery 2"
-              />
-              <img
-                className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover"
-                src="https://placehold.co/282x172"
-                alt="Gallery 3"
-              />
-              <img
-                className="w-full h-24 sm:h-32 md:h-44 rounded-lg sm:rounded-2xl object-cover"
-                src="https://placehold.co/282x172"
-                alt="Gallery 4"
+          {description && (
+            <div className="w-full text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-7">
+              <PortableText
+                value={description}
+                components={{
+                  block: {
+                    normal: ({ children }) => (
+                      <p className="mb-6 last:mb-0">{children}</p>
+                    ),
+                  },
+                }}
               />
             </div>
+          )}
 
-            {/* Navigation Buttons */}
-            <button
-              aria-label="Previous image"
-              className="absolute left-1 sm:left-2 md:left-0 top-1/2 -translate-y-1/2 size-7 sm:size-8 md:size-10 bg-white/70 hover:bg-white/90 rounded-full flex justify-center items-center transition-all shadow-lg"
-            >
-              <div className="size-5 sm:size-6 flex items-center justify-center">
-                <div className="w-1.5 h-3 border-l-2 border-b-2 border-slate-900 rotate-45" />
-              </div>
-            </button>
-
-            <button
-              aria-label="Next image"
-              className="absolute right-1 sm:right-2 md:right-0 top-1/2 -translate-y-1/2 size-7 sm:size-8 md:size-10 bg-white/70 hover:bg-white/90 rounded-full flex justify-center items-center transition-all shadow-lg"
-            >
-              <div className="size-5 sm:size-6 flex items-center justify-center">
-                <div className="w-1.5 h-3 border-r-2 border-t-2 border-slate-900 rotate-45" />
-              </div>
-            </button>
-          </div>
+          {gallery.length > 0 && <GalleryCarousel images={gallery} />}
 
           {/* Beyond Borders Section */}
           <div className="self-stretch flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6 pt-4 sm:pt-6">
@@ -148,8 +143,18 @@ export default function Page() {
               {alumni.map((person, index) => (
                 <div key={index} className="w-full inline-flex justify-start items-start">
                   <div className="w-32 p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
-                    <div className="size-16 relative bg-stone-300 rounded-full overflow-hidden flex-shrink-0">
-                      <div className="w-full h-full bg-gradient-to-br from-stone-400 to-stone-300" />
+                    <div className="size-16 relative bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
+                      {person.image?.url ? (
+                        <Image
+                          src={person.image.url}
+                          alt={person.image.alt || `${person.name} profile photo`}
+                          fill
+                          sizes="64px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <EmptyUserImage />
+                      )}
                     </div>
                   </div>
                   <div className="flex-1 self-stretch p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
@@ -174,8 +179,18 @@ export default function Page() {
                   className="w-full p-4 bg-white rounded-xl sm:rounded-2xl border border-stone-300 flex flex-col gap-3"
                 >
                   <div className="flex gap-3 sm:gap-4">
-                    <div className="size-16 sm:size-20 relative bg-stone-300 rounded-full flex-shrink-0">
-                      <div className="w-full h-full bg-gradient-to-br from-stone-400 to-stone-300" />
+                    <div className="size-16 sm:size-20 relative bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
+                      {person.image?.url ? (
+                        <Image
+                          src={person.image.url}
+                          alt={person.image.alt || `${person.name} profile photo`}
+                          fill
+                          sizes="(min-width: 640px) 80px, 64px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <EmptyUserImage />
+                      )}
                     </div>
                     <div className="flex-1 flex flex-col justify-start gap-1">
                       <div className="text-neutral-600 text-base sm:text-lg font-medium font-formata leading-6">
