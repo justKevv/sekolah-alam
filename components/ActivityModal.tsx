@@ -1,15 +1,30 @@
 "use client";
 
 import React from "react";
+import GalleryCarousel, { type GalleryImage } from "@/components/GalleryCarousel";
 
-interface ActivityData {
-  id: string;
-  title: string;
-  date: string;
-  time: string;
-  mainImage: string;
-  thumbnailImages: string[];
+export interface ActivityData {
+  _key: string;
+  title?: string;
+  dateAdded?: string;
+  images?: GalleryImage[];
   description?: string;
+}
+
+function formatDateTime(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+
+  const datePart = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+  const timePart = `${String(date.getHours()).padStart(2, "0")}:${String(
+    date.getMinutes(),
+  ).padStart(2, "0")}`;
+
+  return `${datePart}, ${timePart}`;
 }
 
 interface ActivityModalProps {
@@ -65,6 +80,11 @@ export default function ActivityModal({
           {/* Header Info */}
           <div className="flex flex-col gap-4 mb-6">
             <div className="flex items-center gap-2">
+              {activity.dateAdded && (
+                <span className="text-white font-formata text-sm">
+                  {formatDateTime(activity.dateAdded)}
+                </span>
+              )}
               <svg
                 width="14"
                 height="14"
@@ -100,38 +120,17 @@ export default function ActivityModal({
                   </clipPath>
                 </defs>
               </svg>
-              <span className="text-white font-formata text-sm">
-                {activity.date}, {activity.time}
-              </span>
+
             </div>
-            <h2 className="text-2xl sm:text-3xl font-medium text-white font-formata">
-              {activity.title}
-            </h2>
+            {activity.title && (
+              <h2 className="text-2xl sm:text-3xl font-medium text-white font-formata">
+                {activity.title}
+              </h2>
+            )}
           </div>
 
-          {/* Main Image */}
-          <div className="mb-6">
-            <img
-              src={activity.mainImage}
-              alt={activity.title}
-              className="w-full h-96 object-cover rounded-xl"
-            />
-          </div>
-
-          {/* Thumbnail Images */}
-          {activity.thumbnailImages && activity.thumbnailImages.length > 0 && (
-            <div className="mb-6">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {activity.thumbnailImages.map((image, index) => (
-                  <img
-                    key={index}
-                    src={image}
-                    alt={`${activity.title} ${index + 1}`}
-                    className="w-full h-40 object-cover rounded-lg"
-                  />
-                ))}
-              </div>
-            </div>
+          {activity.images && activity.images.length > 0 && (
+            <GalleryCarousel images={activity.images} />
           )}
 
           {/* Description */}
