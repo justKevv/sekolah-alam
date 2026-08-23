@@ -47,15 +47,15 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
       </div>
 
       <div className="w-full relative">
-        <div className="w-full flex gap-4 sm:gap-6">
+        <div className="w-full flex gap-4 sm:gap-6 overflow-x-auto pb-2">
           {images.map((image, index) => (
             <button
               key={image.url}
               ref={index === activeIndex ? activeThumbnail : undefined}
               type="button"
               onClick={() => setActiveIndex(index)}
-              className={`flex-1 min-w-0 rounded-2xl overflow-hidden ${
-                index === activeIndex ? "ring-4 ring-custom-jingga-SAI-500" : ""
+              className={`shrink-0 basis-[calc((100%-48px)/4)] sm:basis-[calc((100%-72px)/4)] rounded-2xl overflow-hidden ${
+                index === activeIndex ? "ring-4 ring-inset ring-custom-jingga-SAI-500" : ""
               }`}
               aria-label={`Show image ${index + 1}`}
               aria-pressed={index === activeIndex}
