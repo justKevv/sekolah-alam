@@ -34,6 +34,22 @@ const BLOG_QUERY = `*[_type == "blog"] | order(publishedAt desc){
   "imageUrl": image.asset->url
 }`;
 
+function formatDateTime(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+
+  const datePart = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+  const timePart = `${String(date.getHours()).padStart(2, "0")}:${String(
+    date.getMinutes(),
+  ).padStart(2, "0")}`;
+
+  return `${datePart}, ${timePart}`;
+}
+
 export default async function Page() {
   const options = { next: { revalidate: 10 } };
 
@@ -53,49 +69,25 @@ export default async function Page() {
   const articlesByCategory = {
     Berita: news.map((item) => ({
       title: item.title,
-      date: new Date(item.publishedAt).toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+      date: formatDateTime(item.publishedAt),
       image: item.imageUrl || "https://placehold.co/262x179",
       body: item.body,
     })),
     Artikel: article.map((item) => ({
       title: item.title,
-      date: new Date(item.publishedAt).toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+      date: formatDateTime(item.publishedAt),
       image: item.imageUrl || "https://placehold.co/262x179",
       body: item.body,
     })),
     Opini: opinion.map((item) => ({
       title: item.title,
-      date: new Date(item.publishedAt).toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+      date: formatDateTime(item.publishedAt),
       image: item.imageUrl || "https://placehold.co/262x179",
       body: item.body,
     })),
     Blog: blog.map((item) => ({
       title: item.title,
-      date: new Date(item.publishedAt).toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+      date: formatDateTime(item.publishedAt),
       image: item.imageUrl || "https://placehold.co/262x179",
       body: item.body,
     })),
