@@ -15,10 +15,20 @@ type GalleryCarouselProps = {
 export default function GalleryCarousel({ images }: GalleryCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeThumbnail = useRef<HTMLButtonElement>(null);
+  const thumbnailContainer = useRef<HTMLDivElement>(null);
   const activeImage = images[activeIndex];
 
   useEffect(() => {
-    activeThumbnail.current?.scrollIntoView({
+    const thumbnail = activeThumbnail.current;
+    const container = thumbnailContainer.current;
+
+    if (!thumbnail || !container) return;
+
+    const thumbnailCenter = thumbnail.offsetLeft + thumbnail.offsetWidth / 2;
+    const containerCenter = container.clientWidth / 2;
+
+    container.scrollTo({
+      left: thumbnailCenter - containerCenter,
       behavior: "smooth",
       block: "nearest",
       inline: "center",
@@ -47,7 +57,10 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
       </div>
 
       <div className="w-full relative">
-        <div className="w-full flex gap-4 sm:gap-6 overflow-x-auto pb-2">
+        <div
+          ref={thumbnailContainer}
+          className="w-full flex gap-4 sm:gap-6 overflow-x-auto pb-2"
+        >
           {images.map((image, index) => (
             <button
               key={image.url}
