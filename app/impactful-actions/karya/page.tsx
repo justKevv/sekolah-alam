@@ -54,7 +54,7 @@ const FALLBACK_IMAGE = "/empty-image.png";
 
 export default async function Page() {
   const posts = await client
-    .withConfig({ useCdn: false })
+    .withConfig({ useCdn: true })
     .fetch<KaryaPost[]>(KARYA_QUERY, {}, { next: { revalidate: 0 } });
 
   return (

@@ -19,7 +19,7 @@ const PROGRAMS_QUERY = `*[_type == "program"] | order(_createdAt asc){
 
 export default async function Page() {
   const posts = await client
-    .withConfig({ useCdn: false })
+    .withConfig({ useCdn: true })
     .fetch<ProgramPost[]>(PROGRAMS_QUERY, {}, { next: { revalidate: 0 } });
 
   return (

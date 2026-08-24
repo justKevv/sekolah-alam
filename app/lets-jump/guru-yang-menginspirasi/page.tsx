@@ -25,7 +25,7 @@ const GURU_QUERY = `*[_type == "guruYangMenginspirasi" && _id == "guruContent"][
 
 export default async function Page() {
   const content = await client
-    .withConfig({ useCdn: false })
+    .withConfig({ useCdn: true })
     .fetch<GuruContent | null>(GURU_QUERY, {}, { next: { revalidate: 0 } });
 
   const description = content?.description ?? "";

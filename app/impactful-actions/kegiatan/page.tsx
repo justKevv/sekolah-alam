@@ -27,7 +27,7 @@ const KEGIATAN_QUERY = `*[_type == "kegiatan"][0]{
 
 export default async function Page() {
   const content = await client
-    .withConfig({ useCdn: false })
+    .withConfig({ useCdn: true })
     .fetch<KegiatanContentData | null>(
       KEGIATAN_QUERY,
       {},

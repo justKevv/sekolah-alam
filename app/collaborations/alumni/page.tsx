@@ -63,7 +63,7 @@ function EmptyUserImage() {
 
 export default async function Page() {
   const content = await client
-    .withConfig({ useCdn: false })
+    .withConfig({ useCdn: true })
     .fetch<AlumniContent | null>(ALUMNI_QUERY, {}, { next: { revalidate: 0 } });
 
   const description = content?.description;

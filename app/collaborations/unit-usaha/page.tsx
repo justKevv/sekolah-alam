@@ -38,7 +38,7 @@ const FALLBACK_IMAGE = "/empty-image.png";
 
 export default async function Page() {
   const content = await client
-    .withConfig({ useCdn: false })
+    .withConfig({ useCdn: true })
     .fetch<UnitUsahaContent | null>(
       UNIT_USAHA_QUERY,
       {},

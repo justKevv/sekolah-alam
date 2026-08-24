@@ -40,7 +40,7 @@ const SAHABAT_SAI_QUERY = `*[_type == "sahabatSai"][0]{
 
 export default async function Page() {
   const content = await client
-    .withConfig({ useCdn: false })
+    .withConfig({ useCdn: true })
     .fetch<SahabatSaiContent | null>(SAHABAT_SAI_QUERY, {}, { next: { revalidate: 0 } });
 
   const description = content?.description;
