@@ -91,7 +91,8 @@ export default function Navbar({
         }}
       >
         <div className="w-full max-w-[1440px] px-6 py-4 flex items-center justify-between relative overflow-visible group/navbar">
-          <div
+          <Link
+            href="/"
             className="flex items-center overflow-hidden shrink-0"
             style={{ width: "189px", height: "56px" }}
           >
@@ -105,7 +106,7 @@ export default function Navbar({
               alt="Logo"
               className="object-cover object-center h-full w-full"
             />
-          </div>
+          </Link>
 
           <nav className="flex-1 flex items-center justify-center min-w-0 relative h-full">
             {navItems.map((item, index) => (
