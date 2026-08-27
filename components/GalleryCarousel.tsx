@@ -31,7 +31,7 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
           width={972}
           height={484}
           alt={activeImage.alt || "Guru yang menginspirasi"}
-          className="w-full h-auto max-h-[644px] rounded-2xl object-cover"
+          className="w-full h-[644px] rounded-2xl object-cover"
           src={activeImage.url}
         />
 
@@ -42,11 +42,10 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
           {images.map((image, index) => (
             <button
               key={image.url}
-
               type="button"
               onClick={() => setActiveIndex(index)}
-              className={`shrink-0 basis-[calc((100%-48px)/4)] sm:basis-[calc((100%-72px)/4)] rounded-2xl overflow-hidden ${
-                index === activeIndex ? "ring-4 ring-inset ring-custom-jingga-SAI-500" : ""
+              className={`shrink-0 basis-[calc((100%-48px)/4)] sm:basis-[calc((100%-72px)/4)] rounded-2xl overflow-hidden border-4 ${
+                index === activeIndex ? "border-custom-jingga-SAI-500" : "border-transparent"
               }`}
               aria-label={`Show image ${index + 1}`}
               aria-pressed={index === activeIndex}
