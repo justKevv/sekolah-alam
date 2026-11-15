@@ -13,7 +13,7 @@
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
-    "deploy": "pnpm run build && wrangler deploy"
+    "deploy": "pnpm run build && pnpm exec wrangler deploy"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
