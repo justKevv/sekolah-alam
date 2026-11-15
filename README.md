@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sekolah Alam Indonesia
 
-## Getting Started
+The website is built with TanStack Start, TanStack Router, React, and Tailwind CSS. Sanity provides editorial content.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use pnpm to install dependencies and run the app:
+
+```sh
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Useful commands:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm generate-routes
+pnpm check
+pnpm build
+pnpm preview
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sanity configuration
 
-## Learn More
+Set these variables in `.env.local`:
 
-To learn more about Next.js, take a look at the following resources:
+```dotenv
+VITE_SANITY_PROJECT_ID=your-project-id
+VITE_SANITY_DATASET=production
+VITE_SANITY_API_VERSION=2024-01-01
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Sanity queries are called through TanStack Start server functions so the browser does not need direct Sanity CORS access.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Routes and structure
 
-## Deploy on Vercel
+- `src/routes/_sai/` contains the website pages and their TanStack Router loaders.
+- `src/routes/_sai.tsx` provides the SAI layout, footer, and WhatsApp button.
+- `src/components/sai/` contains shared site components.
+- `src/lib/sanity/client.ts` configures the Sanity client and image URL builder.
+- `src/styles.css` defines Tailwind, site colors, and local fonts.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+TanStack Router generates `src/routeTree.gen.ts` from the file-based routes. Do not edit that generated file by hand; run `pnpm generate-routes` after changing route files.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+The project uses the Cloudflare Vite plugin and `wrangler.jsonc`. Configure production environment variables in Cloudflare, then deploy with:
+
+```sh
+pnpm deploy
+```
