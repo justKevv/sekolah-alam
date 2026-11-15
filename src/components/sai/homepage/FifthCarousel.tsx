@@ -1,0 +1,75 @@
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const DESIGN_WIDTH = 1440;
+const px = (n: number) => () => (window.innerWidth * n) / DESIGN_WIDTH;
+const START_DELAY = 0.5;
+const HOLD_DELAY = 3.5;
+
+export type CarouselItem = { src: string; className: string };
+export type CarouselGroup = { items: CarouselItem[] };
+
+type FifthCarouselProps = { groups: CarouselGroup[] };
+
+export function FifthCarousel({ groups }: FifthCarouselProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({
+        repeat: -1,
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tl.to({}, { duration: START_DELAY });
+
+      groups.forEach((_, i) => {
+        const items = gsap.utils.toArray<HTMLElement>(
+          `[data-group="${i}"]`,
+          containerRef.current,
+        );
+
+        const exit = {
+          x: px(-900),
+          stagger: 0.09,
+          ease: "power2.inOut",
+          duration: 1,
+        };
+
+        gsap.set(items, { x: px(900) });
+        tl.fromTo(
+          items,
+          { x: px(900) },
+          { x: 0, stagger: 0.09, ease: "power2.out", duration: 1.2 },
+        );
+        tl.to({}, { duration: HOLD_DELAY });
+        tl.to(items, exit);
+      });
+    },
+    { scope: containerRef },
+  );
+
+  return (
+    <div
+      ref={containerRef}
+      className="absolute top-[22.43%] right-[-4%] w-full h-full overflow-hidden [mask-image:linear-gradient(to_right,transparent_40%,black_44%)] [-webkit-mask-image:linear-gradient(to_right,transparent_40%,black_44%)]"
+    >
+      {groups.map((group, i) =>
+        group.items.map((item) => (
+          <div key={item.src} data-group={i} className={item.className}>
+            <img className="block w-full h-auto" src={item.src} alt="" />
+          </div>
+        )),
+      )}
+    </div>
+  );
+}
