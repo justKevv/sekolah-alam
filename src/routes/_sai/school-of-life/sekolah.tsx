@@ -1,0 +1,538 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useRef } from "react";
+import Navbar from "#/components/sai/Navbar";
+import SiteLink from "#/components/sai/SiteLink";
+
+export const Route = createFileRoute("/_sai/school-of-life/sekolah")({
+	head: () => ({
+		meta: [{ title: "Sekolah | Sekolah Alam Indonesia" }],
+	}),
+	component: SekolahPage,
+});
+
+function SekolahPage() {
+	const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+	const scrollLeft = () => {
+		if (scrollContainerRef.current) {
+			scrollContainerRef.current.scrollBy({
+				left: -280, // Card width (224px) + gap (16px) = 240px, using 280 for better UX
+				behavior: "smooth",
+			});
+		}
+	};
+
+	const scrollRight = () => {
+		if (scrollContainerRef.current) {
+			scrollContainerRef.current.scrollBy({
+				left: 280, // Card width (224px) + gap (16px) = 240px, using 280 for better UX
+				behavior: "smooth",
+			});
+		}
+	};
+
+	return (
+		<div className="w-full min-h-screen flex flex-col">
+			<Navbar
+				color="bg-white"
+				opacity={100}
+				activeTextColor="text-neutral-900"
+			/>
+
+			<div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-32 flex flex-col justify-center items-center gap-10">
+				<div className="w-full flex flex-col justify-start items-start gap-4">
+					<div className="w-full text-neutral-600 text-2xl sm:text-3xl font-medium font-formata leading-8">
+						Sekolah
+					</div>
+					<div className="w-full inline-flex justify-start items-start gap-2">
+						<div data-svg-wrapper className="relative shrink-0">
+							<svg
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<g clip-path="url(#clip0_1599_16888)">
+									<path
+										d="M14.7913 15.42C14.6113 15.42 14.1813 15.42 13.4913 15.34L13.7013 14.86C13.9231 14.392 14.0973 13.9029 14.2213 13.4C14.2617 13.2146 14.2564 13.0221 14.2059 12.8392C14.1554 12.6563 14.0611 12.4884 13.9313 12.35C13.5963 12.0714 13.185 11.9006 12.7513 11.86C11.9613 11.75 10.9713 11.94 10.3913 11.86C9.95624 11.7773 9.51127 11.7604 9.07125 11.81C8.90125 11.89 8.77125 12.28 9.24125 12.4C9.49125 12.46 10.1113 12.54 10.3413 12.57C10.8213 12.63 11.6013 12.64 12.2813 12.75C12.6313 12.81 13.2113 13.06 13.1713 13.22C13.0713 13.58 12.7413 14.32 12.6813 14.5L12.4213 15.25H11.9013C9.75125 15.33 9.68125 15.43 9.51125 15.81C9.34125 16.19 11.7813 16.32 11.8813 16.33H12.0513L11.1513 18.93C11.1224 19.0122 11.1272 19.1025 11.1647 19.1812C11.2021 19.2599 11.2692 19.3206 11.3513 19.35C11.4308 19.379 11.5187 19.3753 11.5955 19.3397C11.6724 19.3041 11.732 19.2395 11.7613 19.16L13.0013 16.34C13.5012 16.306 13.9988 16.2426 14.4913 16.15C14.6179 16.136 14.7423 16.1058 14.8613 16.06C15.0413 15.96 15.0813 15.84 15.0713 15.74C15.0719 15.6616 15.0437 15.5857 14.9921 15.5268C14.9405 15.4678 14.869 15.4298 14.7913 15.42Z"
+										fill="black"
+									/>
+									<path
+										d="M15.7601 3.87008C15.6471 4.62828 15.7297 5.40276 16.0001 6.12008C16.1808 6.47178 16.4839 6.74523 16.8523 6.8889C17.2207 7.03258 17.6289 7.03655 18.0001 6.90008C18.2525 6.83892 18.4856 6.71529 18.6778 6.54056C18.87 6.36582 19.0152 6.14558 19.1001 5.90008C19.2636 5.33893 19.3246 4.75288 19.2801 4.17008V3.83008V2.71008C19.295 2.48867 19.2616 2.26665 19.1822 2.05944C19.1027 1.85223 18.9792 1.66477 18.8201 1.51008C18.287 1.14843 17.6367 1.00195 17.0001 1.10008C16.9572 1.09874 16.9145 1.10603 16.8745 1.12151C16.8345 1.13699 16.7981 1.16035 16.7673 1.19019C16.7365 1.22004 16.712 1.25577 16.6953 1.29527C16.6786 1.33476 16.67 1.3772 16.6701 1.42008C16.6455 1.35842 16.5999 1.30747 16.5413 1.27634C16.4826 1.2452 16.4149 1.23589 16.3501 1.25008C16.2847 1.26838 16.2249 1.30263 16.176 1.34976C16.1271 1.39689 16.0907 1.45541 16.0701 1.52008C16.0105 1.87008 15.987 2.22528 16.0001 2.58008L15.8601 3.19008C15.8079 3.41358 15.7745 3.64103 15.7601 3.87008ZM16.5901 3.46008C16.5901 3.46008 16.7501 1.60008 16.7501 1.53008C16.7753 1.58892 16.8171 1.63916 16.8703 1.67467C16.9236 1.71018 16.986 1.72943 17.0501 1.73008C17.9501 1.73008 18.3301 1.90008 18.4301 2.25008C18.4625 2.88633 18.4189 3.52418 18.3001 4.15008C18.3028 4.53723 18.2591 4.92331 18.1701 5.30008C18.1001 5.54008 18.0101 5.78008 17.7601 5.84008C17.6625 5.88427 17.5563 5.90614 17.4492 5.90409C17.3421 5.90204 17.2368 5.87611 17.141 5.82821C17.0452 5.78031 16.9613 5.71163 16.8954 5.62718C16.8295 5.54274 16.7832 5.44465 16.7601 5.34008C16.6011 4.7269 16.5437 4.09182 16.5901 3.46008Z"
+										fill="black"
+									/>
+									<path
+										d="M8.55116 3.56008C8.55116 3.66008 8.62116 3.76008 9.01116 3.80008C9.57116 3.80008 9.81116 3.98008 10.5812 4.02008H11.8412H13.0912C13.7812 4.02008 14.2012 3.96008 14.9012 3.91008C15.2312 3.91008 15.4912 3.27008 15.0512 3.16008C14.2912 3.13008 13.7712 3.00008 13.0012 3.00008H11.0012C10.3828 2.99804 9.76492 3.03478 9.15116 3.11008C8.73116 3.14008 8.54116 3.41008 8.55116 3.56008Z"
+										fill="black"
+									/>
+									<path
+										d="M23.0009 4.06975C22.6634 3.70263 22.2192 3.45078 21.7309 3.34975C21.2681 3.22735 20.7886 3.18008 20.3109 3.20975C19.6009 3.30975 19.7909 3.79975 20.1609 3.79975C20.4959 3.79639 20.8306 3.82316 21.1609 3.87975C21.6597 3.91536 22.1271 4.13657 22.4709 4.49975C22.7039 4.96713 22.8367 5.47804 22.8609 5.99975C22.9609 6.77975 23.0409 7.78975 23.0909 8.89975C21.6209 8.89975 18.6709 8.77975 15.3609 8.71975H11.9709H8.58086C5.00086 8.74975 1.89086 8.86975 0.910862 8.90975C0.904516 7.401 1.05872 5.89586 1.37086 4.41975C1.46923 4.23916 1.61347 4.08768 1.78903 3.98059C1.96459 3.8735 2.16527 3.81457 2.37086 3.80975C2.78619 3.70869 3.21396 3.66827 3.64086 3.68975C3.69739 3.68002 3.74935 3.65254 3.78921 3.6113C3.82907 3.57006 3.85476 3.5172 3.86256 3.46037C3.87036 3.40355 3.85986 3.34572 3.83259 3.29526C3.80531 3.2448 3.76268 3.20434 3.71086 3.17975C3.09138 3.04555 2.45035 3.04555 1.83086 3.17975C1.58548 3.23878 1.35692 3.35332 1.16275 3.51455C0.968584 3.67578 0.81399 3.8794 0.710862 4.10975C0.320862 5.02975 -0.0791378 10.1097 0.0108622 14.6097C0.0808622 17.8797 0.470862 20.8097 1.19086 21.6897C1.72086 22.3297 3.10086 22.6897 4.84086 22.8297C7.55086 23.0097 11.1509 22.7097 13.0109 22.7097C15.3467 22.7837 17.6849 22.7069 20.0109 22.4797C21.0594 22.3887 22.0793 22.0895 23.0109 21.5997C23.2822 21.3697 23.463 21.0507 23.5209 20.6997C23.8769 18.6462 24.0376 16.5636 24.0009 14.4797C24.0009 9.99975 23.6309 4.80975 23.0009 4.06975ZM22.7509 19.5297C22.6951 19.9686 22.5842 20.3987 22.4209 20.8097C21.3018 21.2782 20.1038 21.5293 18.8909 21.5497C16.5509 21.7397 13.9709 21.6497 13.0109 21.6497C11.1709 21.6497 7.60086 21.9597 4.91086 21.7997C3.53086 21.7197 2.39086 21.5797 1.97086 21.0797C1.29086 20.2897 1.00086 17.5997 0.910862 14.6297C0.844381 12.9205 0.83771 11.2095 0.890862 9.49975C1.89086 9.49975 4.94086 9.65975 8.58086 9.72975H11.9709H15.3609C18.6909 9.66975 21.6509 9.57975 23.1109 9.53975C23.1109 10.5397 23.1609 11.6697 23.1109 12.7697C23.1309 15.0284 23.0107 17.286 22.7509 19.5297Z"
+										fill="black"
+									/>
+									<path
+										d="M4.47989 3.84002C4.40292 4.64077 4.48102 5.44884 4.70989 6.22002C4.89062 6.57172 5.19375 6.84518 5.56215 6.98885C5.93054 7.13252 6.33877 7.1365 6.70989 7.00002C6.96457 6.94123 7.20009 6.81859 7.39428 6.64365C7.58847 6.4687 7.73494 6.24721 7.81989 6.00002C7.98997 5.43331 8.05105 4.83949 7.99989 4.25002V3.19002V2.79002C8.01349 2.56874 7.97947 2.34712 7.90012 2.1401C7.82076 1.93309 7.69792 1.74551 7.53989 1.59002C7.00859 1.22395 6.35788 1.07379 5.71989 1.17002C5.63237 1.17002 5.54843 1.20479 5.48654 1.26668C5.42466 1.32857 5.38989 1.4125 5.38989 1.50002C5.36535 1.43836 5.31971 1.38742 5.2611 1.35628C5.20249 1.32515 5.13472 1.31584 5.06989 1.33002C5.00451 1.34833 4.9447 1.38258 4.89583 1.42971C4.84696 1.47683 4.81056 1.53536 4.78989 1.60002C4.71481 1.92846 4.67128 2.26331 4.65989 2.60002L4.54989 3.13002V3.39002L4.47989 3.84002ZM5.29989 3.55002C5.29989 3.55002 5.45989 1.70002 5.45989 1.62002C5.4824 1.68152 5.52323 1.73463 5.57688 1.77218C5.63053 1.80973 5.69441 1.82992 5.75989 1.83002C6.65989 1.83002 7.03989 2.00002 7.13989 2.35002C7.16907 2.98667 7.12207 3.62453 6.99989 4.25002C7.00077 4.63707 6.95715 5.02294 6.86989 5.40002C6.80989 5.63002 6.71989 5.87002 6.46989 5.93002C6.37232 5.97422 6.26611 5.99609 6.15902 5.99403C6.05192 5.99198 5.94663 5.96606 5.85082 5.91815C5.75502 5.87025 5.67111 5.80157 5.60521 5.71713C5.5393 5.63269 5.49308 5.5346 5.46989 5.43002C5.30913 4.81716 5.25167 4.18178 5.29989 3.55002Z"
+										fill="black"
+									/>
+								</g>
+								<defs>
+									<clipPath id="clip0_1599_16888">
+										<rect width="24" height="24" fill="white" />
+									</clipPath>
+								</defs>
+							</svg>
+						</div>
+						<div className="text-neutral-700 text-sm sm:text-base font-normal font-formata leading-6">
+							24 Januari 2026, 13:02
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				<div className="flex flex-col justify-start items-start gap-6 p-6">
+					<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
+						In-Situ
+					</div>
+					<div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
+						Pendekatan in-situ berarti setiap Sekolah Alam berkembang sesuai
+						dengan konteks dan kebutuhan lingkungannya. Kami percaya, setiap
+						daerah memiliki karakter unik yang menjadi sumber belajar — dari
+						budaya lokal, alam sekitar, hingga potensi komunitasnya.
+					</div>
+				</div>
+				<div className="flex flex-col justify-start items-start gap-6 p-6">
+					<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
+						Otonomi
+					</div>
+					<div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
+						Setiap unit Sekolah Alam memiliki kewenangan untuk mengembangkan
+						kurikulum, program, dan budaya belajar sesuai nilai dasar Sekolah
+						Alam Indonesia. Kemandirian ini memungkinkan setiap unit tumbuh
+						secara organik, berakar pada lingkungan dan komunitasnya sendiri.
+					</div>
+				</div>
+				<div className="flex flex-col justify-start items-start gap-6 p-6 md:col-span-2 lg:col-span-1">
+					<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
+						Otoritas Tertinggi: Dewan Sekolah
+					</div>
+					<div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
+						Kebijakan dan arah pengembangan Sekolah Alam Indonesia berada di
+						bawah Dewan Sekolah, sebuah lembaga kolektif yang memastikan seluruh
+						unit berjalan selaras dengan filosofi, visi, dan prinsip pendidikan
+						Sekolah Alam.
+					</div>
+				</div>
+			</div>
+
+			<div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 flex flex-col justify-start items-start gap-6">
+				<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
+					Unit Sekolah Alam Indonesia
+				</div>
+				<div className="w-full relative aspect-[1200/457] max-h-[457px]">
+					<div className="self-stretch h-[457.30px] relative">
+						<img
+							width={2400}
+							height={915}
+							className="w-full h-full left-0 top-0 absolute"
+							alt="map"
+							src="/map.png"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[312px] top-[317px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 1"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[152px] top-[140px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 2"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[239px] top-[223px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 3"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[162px] top-[220px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 4"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[324px] top-[315px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 5"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[330px] top-[322px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 6"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[326px] top-[338px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 7"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[311px] top-[330px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 8"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[281px] top-[309px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 9"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[266px] top-[319px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 10"
+						/>
+						<img
+							width={29}
+							height={25}
+							className="w-7 h-6 left-[280px] top-[326px] absolute"
+							src="/Pin Point.svg"
+							alt="Pin Point 11"
+						/>
+					</div>
+				</div>
+				<div className="w-full relative flex items-center">
+					<button
+						onClick={scrollLeft}
+						data-dot="false"
+						data-hierarchy="Primary"
+						data-icon-leading="false"
+						data-icon-trailing="true"
+						data-icon="Only"
+						data-size="2xl"
+						data-state="Default"
+						data-variant="Link"
+						className="absolute left-0 z-10 size-12 sm:size-16 flex-shrink-0 bg-white/70 rounded-full inline-flex justify-center items-center cursor-pointer hover:bg-white transition-colors shadow-md"
+					>
+						<div className="flex justify-center items-center">
+							<svg
+								width="24"
+								height="24"
+								viewBox="0 0 64 64"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+								className="w-6 h-6 sm:w-8 sm:h-8"
+							>
+								<path
+									d="M40 48L24 32L40 16"
+									stroke="#07294A"
+									strokeWidth="4"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+								/>
+							</svg>
+						</div>
+					</button>
+
+					<div
+						ref={scrollContainerRef}
+						className="w-full px-14 sm:px-20 p-4 bg-neutral-50 rounded-2xl outline outline-1 outline-offset-[-1px] outline-zinc-300 flex justify-start items-start gap-4 overflow-x-auto scroll-smooth"
+					>
+						<SiteLink
+							href="https://www.sai-cipedak.sch.id/"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Cipedak
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jl. Pembangunan No. 51 Cipedak - Jagakarsa - Jakarta Selatan
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI SL</li>
+										<li>SAI Bless</li>
+										<li>SAI IST</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="https://saicibinong.org/"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Cibinong
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jl. Cikaret, Kel. Harapan Jaya, Kec. Cibinong, Kab. Bogor,
+										Jawa Barat
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI IST</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="https://www.saistudioalam.sch.id/"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Studio Alam
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jl.Raden saleh No.78x. RT 01/09. Kec. Sukmajaya Kel.
+										Sukmajaya Kode pos 16412
+										<br />
+										Depok - Jawa barat
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI IST</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="https://www.saimeruyung.sch.id/en"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Meruyung
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jl. Meruyung Raya No.72, Rangkapan Jaya Baru, Kec. Pancoran
+										Mas, Kota Depok, Jawa Barat 16434
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI IST</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="https://saisukabumi.sch.id/"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Sukabumi
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jl. Suryakencana rt 18 rw 03 desa nagrak kec. Cisaat kab.
+										Sukabumi
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI SL</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="#"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Palembang
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jl. Sukabangun 2 Lorong Masjid Kelurahan Sukajaya Kecamatan
+										Sukarami Kota Palembang{" "}
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI IST</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="#"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Bengkulu
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jl. Timur Indah 5 RT 35 RW 02 Kel Sidomulyo kecamatan Gading
+										Cempaka kota Bengkulu{" "}
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI IST</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="https://saipekanbaru.id/"
+							target="_blank"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Pekanbaru
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Jalan Teuku Umar No.23, Kampus Rintis, Jalan Matoa No.23,
+										Kampus Tenayan, Sekolah Alam Indonesia Pekanbaru.
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>SAI SL</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+						<SiteLink
+							href="https://saiedusport.org/"
+							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
+							data-property-1="Frame 6573"
+						>
+							<div className="size- inline-flex flex-col justify-start items-start gap-4">
+								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+										SAI Edusport Rangkasbitung
+									</div>
+								</div>
+								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+										Kp. Ojar Desa Cilangkap Kec. Kalanganyar Kab. Lebak Banten
+									</div>
+								</div>
+								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+										<li>SAI KBTK</li>
+										<li>SAI SD</li>
+										<li>Kelas Jauh KBTK</li>
+									</ul>
+								</div>
+							</div>
+						</SiteLink>
+					</div>
+
+					<button
+						onClick={scrollRight}
+						data-dot="false"
+						data-hierarchy="Primary"
+						data-icon-leading="false"
+						data-icon-trailing="true"
+						data-icon="Only"
+						data-size="2xl"
+						data-state="Default"
+						data-variant="Link"
+						className="absolute right-0 z-10 size-12 sm:size-16 flex-shrink-0 bg-white/70 rounded-full inline-flex justify-center items-center cursor-pointer hover:bg-white transition-colors shadow-md"
+					>
+						<div className="flex justify-center items-center">
+							<svg
+								width="24"
+								height="24"
+								viewBox="0 0 64 64"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+								className="w-6 h-6 sm:w-8 sm:h-8"
+							>
+								<path
+									d="M24 48L40 32L24 16"
+									stroke="#07294A"
+									strokeWidth="4"
+									strokeLinecap="round"
+									strokeLinejoin="round"
+								/>
+							</svg>
+						</div>
+					</button>
+				</div>
+			</div>
+		</div>
+	);
+}
