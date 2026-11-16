@@ -1,9 +1,37 @@
 import { Link } from "@tanstack/react-router";
-import { memo } from "react";
-import { Parallax, ParallaxProvider } from "react-scroll-parallax";
+import { memo, useEffect, useState, type PropsWithChildren } from "react";
+import { Parallax, ParallaxProvider, useParallax } from "react-scroll-parallax";
 import CustomButton from "#/components/sai/CustomButton";
 
 const PARALLAX_SPEEDS = [10, 15, 20, 15, 10];
+
+function StableParallax({
+	children,
+	speed,
+}: PropsWithChildren<{ speed: number }>) {
+	const { ref, element } = useParallax<HTMLDivElement>({ speed });
+	const [ready, setReady] = useState(false);
+
+	useEffect(() => {
+		if (!element) return;
+
+		const frame = window.requestAnimationFrame(() => setReady(true));
+		return () => window.cancelAnimationFrame(frame);
+	}, [element]);
+
+	return (
+		<div
+			ref={ref}
+			style={{
+				visibility: ready ? "visible" : "hidden",
+				opacity: ready ? 1 : 0,
+				transition: "opacity 120ms ease-out",
+			}}
+		>
+			{children}
+		</div>
+	);
+}
 
 export type FeaturedPost = {
 	title: string;
@@ -39,6 +67,23 @@ const svgPaths = {
 	a3: "M23.5438 10.0686C23.5472 10.0682 23.5506 10.069 23.5536 10.0705C24.1354 10.5322 26.3317 12.1054 27.5145 13.1936L27.5282 13.2063L27.5428 13.217C27.9403 13.5178 28.2706 13.8973 28.5165 14.3303C28.5194 14.3931 28.5107 14.4564 28.4891 14.5158C28.4608 14.5936 28.4125 14.6625 28.3495 14.716L28.3299 14.7336C28.0169 15.0398 27.6829 15.3241 27.3299 15.5832L27.329 15.5842C25.8278 16.6922 23.1915 18.3561 22.6659 18.6272C22.6535 18.6303 22.641 18.6314 22.6288 18.6272C22.6137 18.6219 22.6005 18.6118 22.5926 18.5979C22.5848 18.584 22.5825 18.5676 22.5858 18.552C22.5891 18.5364 22.5974 18.5214 22.6102 18.5119C22.9119 18.3102 23.7934 17.6119 24.7294 16.8449C25.6947 16.0539 26.7506 15.1648 27.3631 14.6135L27.6503 14.3557L27.3905 14.0715C26.3835 12.9687 24.0699 10.6416 23.5301 10.0901C23.5297 10.0884 23.5291 10.0869 23.5292 10.0852C23.5293 10.0811 23.5303 10.0765 23.5331 10.0735C23.5358 10.0705 23.5399 10.0691 23.5438 10.0686Z",
 };
 
+function svgPathMask(viewBox: string, path: string) {
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" preserveAspectRatio="none"><path fill="white" d="${path}"/></svg>`;
+	const maskImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+
+	return {
+		maskImage,
+		WebkitMaskImage: maskImage,
+		maskSize: "100% 100%",
+		WebkitMaskSize: "100% 100%",
+		maskRepeat: "no-repeat",
+		WebkitMaskRepeat: "no-repeat",
+	};
+}
+
+const card4Mask = svgPathMask("0 0 172.125 284.909", svgPaths.c4_rect);
+const card5Mask = svgPathMask("0 0 171.36 315.915", svgPaths.c5_rect);
+
 // Memoized Arrow Icon
 const ArrowIcon = memo(({ color = "white" }: { color?: string }) => (
 	<div
@@ -70,7 +115,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					<div className="absolute inset-0">
 						<svg className="block size-full" preserveAspectRatio="none" viewBox="0 0 171.36 315.915">
 							<defs><clipPath id={`c${index}-c`}><path d={svgPaths.c1_rect} /></clipPath></defs>
-							<image href={post.image} width="171.36" height="315.915" preserveAspectRatio="xMidYMid slice" clipPath={`url(#c${index}-c)`} />
+							<image {...{ loading: "eager" as const }} href={post.image} width="171.36" height="315.915" preserveAspectRatio="xMidYMid slice" clipPath={`url(#c${index}-c)`} />
 						</svg>
 					</div>
 					<div className="absolute left-[3.5%] bottom-[5%] w-[93%] h-[37%] transition-opacity duration-500 group-hover:opacity-0">
@@ -104,7 +149,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					<div className="absolute inset-0">
 						<svg className="block size-full" preserveAspectRatio="none" viewBox="0 0 172.125 284.909">
 							<defs><clipPath id={`c${index}-c`}><path d={svgPaths.c2_rect} /></clipPath></defs>
-							<image href={post.image} width="172.125" height="284.909" preserveAspectRatio="xMidYMid slice" clipPath={`url(#c${index}-c)`} />
+							<image {...{ loading: "eager" as const }} href={post.image} width="172.125" height="284.909" preserveAspectRatio="xMidYMid slice" clipPath={`url(#c${index}-c)`} />
 						</svg>
 					</div>
 					<div className="absolute left-[3.5%] bottom-[3%] w-[93%] h-[41%] transition-opacity duration-500 group-hover:opacity-0">
@@ -136,7 +181,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					style={{ aspectRatio: "172.89 / 260.1" }}
 				>
 					<div className="absolute inset-0 rounded-[1.67cqw]">
-						<img src={post.image} alt={post.title} className="size-full object-cover rounded-[1.67cqw]" />
+						<img src={post.image} alt={post.title} loading="eager" className="size-full object-cover rounded-[1.67cqw]" />
 					</div>
 					<div className="absolute bottom-[2%] left-[3.5%] w-[93%] h-[41%] backdrop-blur-[2px] bg-gradient-to-b from-[rgba(57,24,24,0)] via-[rgba(78,25,25,0.573)] to-[#482b14] rounded-bl-[1.25cqw] rounded-br-[1.25cqw] transition-opacity duration-500 group-hover:opacity-0" />
 					<div className="absolute inset-0 top-full transition-all duration-500 ease-out group-hover:top-0 rounded-[1.67cqw] bg-[#f14f11] opacity-90" />
@@ -155,13 +200,10 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 			{index === 3 && (
 				<div
 					className="group relative w-full cursor-pointer overflow-hidden rounded-[1.11cqw]"
-					style={{ aspectRatio: "172.125 / 287.64" }}
+					style={{ aspectRatio: "172.125 / 287.64", ...card4Mask }}
 				>
 					<div className="absolute inset-0">
-						<svg className="block size-full" preserveAspectRatio="none" viewBox="0 0 172.125 284.909">
-							<defs><clipPath id={`c${index}-c`}><path d={svgPaths.c4_rect} /></clipPath></defs>
-							<image href={post.image} width="172.125" height="284.909" preserveAspectRatio="xMidYMid slice" clipPath={`url(#c${index}-c)`} />
-						</svg>
+						<img src={post.image} alt={post.title} loading="eager" className="size-full object-cover" />
 					</div>
 					<div className="absolute left-[3.5%] bottom-[2.5%] w-[93%] h-[44%] transition-opacity duration-500 group-hover:opacity-0">
 						<svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 159.885 124.625">
@@ -189,13 +231,10 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 			{index === 4 && (
 				<div
 					className="group relative w-full cursor-pointer overflow-hidden rounded-[1.11cqw]"
-					style={{ aspectRatio: "171.36 / 319.005" }}
+					style={{ aspectRatio: "171.36 / 319.005", ...card5Mask }}
 				>
 					<div className="absolute inset-0">
-						<svg className="block size-full" preserveAspectRatio="none" viewBox="0 0 171.36 315.915">
-							<defs><clipPath id={`c${index}-c`}><path d={svgPaths.c5_rect} /></clipPath></defs>
-							<image href={post.image} width="171.36" height="315.915" preserveAspectRatio="xMidYMid slice" clipPath={`url(#c${index}-c)`} />
-						</svg>
+						<img src={post.image} alt={post.title} loading="eager" className="size-full object-cover" />
 					</div>
 					<div className="absolute left-[3.5%] bottom-[3.5%] w-[93%] h-[38%] transition-opacity duration-500 group-hover:opacity-0">
 						<svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 159.12 119.292">
@@ -248,9 +287,9 @@ export default function HomeCardsSection({ posts }: { posts: FeaturedPost[] }) {
   				>
   					{posts.map((post, index) => (
   						<div key={index} className="relative min-w-0 max-w-[13.89%] flex-1">
-  							<Parallax speed={PARALLAX_SPEEDS[index % PARALLAX_SPEEDS.length]}>
-  								<CardItem post={post} index={index} />
-  							</Parallax>
+    						<StableParallax speed={PARALLAX_SPEEDS[index % PARALLAX_SPEEDS.length]}>
+   								<CardItem post={post} index={index} />
+   							</StableParallax>
   						</div>
   					))}
   				</div>
