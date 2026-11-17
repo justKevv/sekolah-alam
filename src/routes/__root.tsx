@@ -32,6 +32,11 @@ export const Route = createRootRoute({
 		],
 		links: [
 			{
+				rel: "icon",
+				href: "/favicon.ico?v=3",
+				sizes: "any",
+			},
+			{
 				rel: "preload",
 				href: "/fonts/triplex/Triplex%20Light.ttf",
 				as: "font",
