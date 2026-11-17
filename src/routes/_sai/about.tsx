@@ -57,6 +57,16 @@ const getAboutPage = createServerFn({ method: "GET" }).handler(() =>
 export const Route = createFileRoute('/_sai/about')({
   staticData: { hideFooter: true },
   loader: () => getAboutPage(),
+  head: () => ({
+    meta: [
+      { title: "Tentang Kami | Sekolah Alam Indonesia" },
+      {
+        name: "description",
+        content:
+          "Kenali Sekolah Alam Indonesia, perjalanan, nilai, dan pendekatan pendidikan yang menumbuhkan generasi berkarakter melalui alam dan pengalaman.",
+      },
+    ],
+  }),
   component: RouteComponent,
 })
 
