@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
+import { scheduleScrollTriggerRefresh } from "#/hooks/useScrollTriggerRefresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,7 +60,7 @@ export default function ScrollBackground({
 
 		// Positions measured before images and the video load are stale on reload.
 		// Positions go stale as images and the video change the page height after mount.
-		const observer = new ResizeObserver(() => ScrollTrigger.refresh());
+		const observer = new ResizeObserver(scheduleScrollTriggerRefresh);
 		observer.observe(document.body);
 
 		return () => {

@@ -128,8 +128,8 @@ function RouteComponent() {
         scrollTrigger: {
           trigger: bgSection(ABOUT_2_SECTION),
           start: "top bottom",
-          end: "top top",
-          scrub: 1,
+          end: "bottom bottom",
+          scrub: true,
           invalidateOnRefresh: true,
         },
       }
@@ -162,7 +162,7 @@ function RouteComponent() {
           trigger: bgSection(ABOUT_3_SECTION),
           start: "top bottom",
           end: "top top",
-          scrub: 1,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       }
@@ -177,7 +177,7 @@ function RouteComponent() {
           trigger: bgSection(ABOUT_3_SECTION),
           start: "top bottom",
           end: "top top",
-          scrub: 1,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       }
@@ -192,7 +192,7 @@ function RouteComponent() {
           trigger: bgSection(ABOUT_3_SECTION),
           start: "top 85%",
           end: "top 55%",
-          scrub: 1,
+          scrub: true,
           invalidateOnRefresh: true,
         },
       }
@@ -209,20 +209,22 @@ function RouteComponent() {
           milestoneImage.offsetWidth -
             milestoneSection.clientWidth,
         );
-      const showStickyMountain = () => {
+      let stickyMountainActive = false;
+      const syncStickyMountain = (trigger: ScrollTrigger) => {
         const source = mountain2ImageRef.current;
         const stickyMountain = stickyMountainRef.current;
         if (!source || !stickyMountain) return;
 
-        const sourceRect = source.getBoundingClientRect();
+        const rect = source.getBoundingClientRect();
+        stickyMountainActive = true;
         gsap.set(stickyMountain, {
           position: "fixed",
-          left: sourceRect.left,
-          top: sourceRect.top,
+          left: rect.left,
+          top: rect.top + window.scrollY - trigger.start,
+          width: rect.width,
+          height: rect.height,
           x: 0,
           y: 0,
-          width: sourceRect.width,
-          height: sourceRect.height,
           autoAlpha: 1,
         });
         gsap.set(mountainRef.current, { autoAlpha: 0 });
@@ -254,11 +256,15 @@ function RouteComponent() {
               about4Section.offsetHeight -
               window.innerHeight,
           )}`,
-        onEnter: showStickyMountain,
-        onEnterBack: () => gsap.set(stickyMountainRef.current, { autoAlpha: 1 }),
+        onEnter: syncStickyMountain,
+        onEnterBack: syncStickyMountain,
+        onRefresh: (self) => {
+          if (stickyMountainActive) syncStickyMountain(self);
+        },
         onLeaveBack: () => {
+          stickyMountainActive = false;
+          gsap.set(stickyMountainRef.current, { autoAlpha: 0 });
           gsap.set(stickyMountainRef.current, {
-            autoAlpha: 0,
             clearProps: "position,left,top,width,height,transform",
           });
           gsap.set(mountainRef.current, { autoAlpha: 1 });
@@ -349,17 +355,19 @@ function RouteComponent() {
         ref={stickyMountainRef}
         src="/about-mountain-2.webp"
         alt=""
-        className="pointer-events-none fixed left-0 top-0 z-[25] max-w-none opacity-0"
+        loading="eager"
+        className="pointer-events-none fixed left-0 top-0 z-0 max-w-none opacity-0"
       />
-          <main className="relative">
+          <main className="relative z-[1]">
         <section data-bg-section={ABOUT_1_SECTION} className="relative aspect-1440/1024 w-full overflow-visible @container">
           <h1 className='absolute font-triplex font-bold left-[8.33%] top-[19.53%] text-white text-[5.69cqw]'>About <span className='text-[9.93cqw]'>SAI</span></h1>
-          <div ref={mountainRef} className="absolute z-2 right-[-110%] top-[16%] w-[252.43%]">
+          <div ref={mountainRef} className="pointer-events-none absolute z-2 right-[-110%] top-[16%] w-[252.43%]">
             <img ref={mountain1ImageRef} src="/about-mountain.webp" className="w-full" alt="" />
             <img
               ref={mountain2ImageRef}
               src="/about-mountain-2.webp"
               className="absolute left-0 top-0 w-full opacity-0"
+              loading="eager"
               alt=""
             />
           </div>
@@ -442,7 +450,7 @@ function RouteComponent() {
             ref={milestoneImageRef}
             src="/about-milestone.webp"
             alt="Sekolah Alam Indonesia milestones from 1999 to 2025"
-            className="absolute left-[8.39%] top-[25%] z-10 w-[455.35%] max-w-none"
+            className="absolute left-[8.39%] top-[25%] z-10 w-[400.35%] max-w-none"
           />
         </section>
         <section ref={about4SectionRef} data-bg-section={ABOUT_4_SECTION} className="relative z-30 min-h-[71.11vw] w-full overflow-visible @container">
@@ -480,6 +488,8 @@ function RouteComponent() {
                             src={urlFor(person.image).width(488).height(488).fit("crop").auto("format").url()}
                             alt={person.image.alt ?? person.name ?? ""}
                             className="aspect-square w-[16.94cqw] rounded-[1.11cqw] object-cover"
+                            loading="lazy"
+                            decoding="async"
                           />
                         )}
                         {person.name && (

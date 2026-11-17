@@ -1,10 +1,56 @@
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
-import JourneyCardsCompleted from "#/components/sai/homepage/JourneyCardsCompleted";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
+
+function DeferredJourneyCards() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [JourneyCards, setJourneyCards] = useState<ComponentType | null>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let isMounted = true;
+    const loadJourneyCards = () => {
+      void import("#/components/sai/homepage/JourneyCardsCompleted").then(
+        ({ default: Component }) => {
+          if (isMounted) setJourneyCards(() => Component);
+        },
+      );
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      loadJourneyCards();
+      return () => {
+        isMounted = false;
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        loadJourneyCards();
+      },
+      { rootMargin: "1000px 0px" },
+    );
+
+    observer.observe(container);
+    return () => {
+      isMounted = false;
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={containerRef} className="flex min-h-[36cqw] w-full justify-center">
+      {JourneyCards ? <JourneyCards /> : null}
+    </div>
+  );
+}
 
 /**
  * Layout model: the green section is a 1440x1024 canvas (aspect-[1440/1024]).
@@ -55,7 +101,7 @@ export default function FourthSections() {
           jejak bagi dunia. Mempersiapkan anak bukan hanya untuk hari ini,
           melainkan untuk masa depan yang penuh tantangan.
         </h1>
-        <JourneyCardsCompleted />
+        <DeferredJourneyCards />
       </div>
     </div>
   );

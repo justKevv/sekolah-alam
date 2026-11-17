@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { RotatingGroups } from "#/components/sai/homepage/RotatingText";
-import { Parallax, ParallaxProvider } from "react-scroll-parallax";
+import { ParallaxProvider } from "react-scroll-parallax";
+import StableParallax from "#/components/sai/StableParallax";
 
 export function MainVideo() {
   const [isMuted, setIsMuted] = useState(true);
@@ -25,9 +26,9 @@ export function MainVideo() {
         }}></div>
       <div className="absolute inset-x-0 bottom-[30%] z-10 text-center">
         <ParallaxProvider>
-          <Parallax speed={5}>
+          <StableParallax speed={5}>
             <RotatingGroups />
-          </Parallax>
+          </StableParallax>
         </ParallaxProvider>
         
       </div>

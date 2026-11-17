@@ -1,37 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { memo, useEffect, useState, type PropsWithChildren } from "react";
-import { Parallax, ParallaxProvider, useParallax } from "react-scroll-parallax";
+import { memo } from "react";
+import { ParallaxProvider } from "react-scroll-parallax";
 import CustomButton from "#/components/sai/CustomButton";
+import StableParallax from "#/components/sai/StableParallax";
 
 const PARALLAX_SPEEDS = [10, 15, 20, 15, 10];
-
-function StableParallax({
-	children,
-	speed,
-}: PropsWithChildren<{ speed: number }>) {
-	const { ref, element } = useParallax<HTMLDivElement>({ speed });
-	const [ready, setReady] = useState(false);
-
-	useEffect(() => {
-		if (!element) return;
-
-		const frame = window.requestAnimationFrame(() => setReady(true));
-		return () => window.cancelAnimationFrame(frame);
-	}, [element]);
-
-	return (
-		<div
-			ref={ref}
-			style={{
-				visibility: ready ? "visible" : "hidden",
-				opacity: ready ? 1 : 0,
-				transition: "opacity 120ms ease-out",
-			}}
-		>
-			{children}
-		</div>
-	);
-}
 
 export type FeaturedPost = {
 	title: string;
@@ -294,14 +267,14 @@ export default function HomeCardsSection({ posts }: { posts: FeaturedPost[] }) {
   					))}
   				</div>
   
-  				<Parallax speed={middleSpeed}>
-  					<CustomButton
+   				<StableParallax speed={middleSpeed}>
+   					<CustomButton
   						text="Selengkapnya"
   						className=""
   						color="var(--color-custom-hijau-SAI-500)"
   						href="/insight-&-solution/inspirasi"
   					/>
-  				</Parallax>
+   				</StableParallax>
   		</div>
 		</div>
 	</ParallaxProvider>

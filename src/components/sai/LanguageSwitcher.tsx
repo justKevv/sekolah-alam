@@ -22,15 +22,16 @@ export default function LanguageSwitcher({
 	return (
 		<button
 			type="button"
-			className="h-10 inline-flex items-center gap-2 cursor-pointer focus:outline-none transition-colors duration-300"
+			className="inline-flex h-10 items-center gap-2 cursor-pointer transition-colors duration-300 focus:outline-none xl:h-auto xl:gap-[0.56cqw]"
 			onClick={onToggle}
 			aria-pressed={language === "EN"}
 		>
 			<div className="self-stretch h-1 opacity-0 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-[20px]" />
-			<div className="inline-flex justify-start items-center gap-2">
+			<div className="inline-flex items-center justify-start gap-2 xl:gap-[0.56cqw]">
 				<svg
 					width="14"
 					height="14"
+					className="xl:h-[0.97cqw] xl:w-[0.97cqw]"
 					viewBox="0 0 14 14"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
@@ -56,7 +57,7 @@ export default function LanguageSwitcher({
 					/>
 				</svg>
 				<span
-					className={`text-base font-normal font-formata leading-normal transition-colors duration-300 ${active ? textColor : activeTextColor}`}
+					className={`font-formata text-base font-normal leading-normal transition-colors duration-300 xl:text-[1.11cqw] ${active ? textColor : activeTextColor}`}
 				>
 					{language}
 				</span>

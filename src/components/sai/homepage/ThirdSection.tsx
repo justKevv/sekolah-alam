@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ParallaxProvider } from "react-scroll-parallax";
+import { scheduleScrollTriggerRefresh } from "#/hooks/useScrollTriggerRefresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,10 +65,9 @@ export function ThirdSection() {
       };
     };
 
-    const refresh = () => ScrollTrigger.refresh();
     [sun, thirdSun].forEach((img) => {
       if (img instanceof HTMLImageElement && !img.complete) {
-        img.addEventListener("load", refresh, { once: true });
+        img.addEventListener("load", scheduleScrollTriggerRefresh, { once: true });
       }
     });
 
@@ -240,7 +240,7 @@ export function ThirdSection() {
 
     return () => {
       [sun, thirdSun].forEach((img) =>
-        img.removeEventListener("load", refresh),
+        img.removeEventListener("load", scheduleScrollTriggerRefresh),
       );
     };
   });

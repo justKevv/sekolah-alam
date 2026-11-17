@@ -31,7 +31,9 @@ export function FifthSections() {
         <div className="flex flex-row gap-[3cqw]">
           <img
             src="/fifth-section-logo.png"
-            className="shrink-0 object-contain"
+            width={176}
+            height={176}
+            className="h-auto w-[12.22cqw] shrink-0 object-contain"
             alt=""
           />
       
@@ -51,24 +53,24 @@ export function FifthSections() {
         groups={[
           {
             items: [
-              { src: "/fifth-carousel/carousel-lagu.svg", className: "absolute top-0 right-[28%] w-[21.88%]" },
-              { src: "/fifth-carousel/carousel-pantai.svg", className: "absolute top-[27.34%] right-[33.33%] w-[22.64%]" },
-              { src: "/fifth-carousel/carousel-desa.svg", className: "absolute top-[27.34%] right-[14.5%] w-[22.15%]" },
+              { src: "/fifth-carousel/carousel-lagu.svg", width: 315, height: 327, className: "absolute top-0 right-[28%] w-[21.88%]" },
+              { src: "/fifth-carousel/carousel-pantai.svg", width: 326, height: 291, className: "absolute top-[27.34%] right-[33.33%] w-[22.64%]" },
+              { src: "/fifth-carousel/carousel-desa.svg", width: 319, height: 283, className: "absolute top-[27.34%] right-[14.5%] w-[22.15%]" },
             ],
           },
           {
             items: [
-              { src: "/fifth-carousel/carousel-penelitian.svg", className: "absolute top-[2.78%] right-[32%] w-[27.01%]" },
-              { src: "/fifth-carousel/carousel-minyak.svg", className: "absolute top-[15.62%] right-[6.94%] w-[27.77%]" },
-              { src: "/fifth-carousel/carousel-bibit.svg", className: "absolute top-[27.34%] right-[33%] w-[26.11%]" },
+              { src: "/fifth-carousel/carousel-penelitian.svg", width: 389, height: 281, className: "absolute top-[2.78%] right-[32%] w-[27.01%]" },
+              { src: "/fifth-carousel/carousel-minyak.svg", width: 400, height: 327, className: "absolute top-[15.62%] right-[6.94%] w-[27.77%]" },
+              { src: "/fifth-carousel/carousel-bibit.svg", width: 376, height: 300, className: "absolute top-[27.34%] right-[33%] w-[26.11%]" },
             ],
           },
           {
             items: [
-              { src: "/fifth-carousel/carousel-lahan.svg", className: "absolute top-0 right-[29%] w-[19.79%]" },
-              { src: "/fifth-carousel/carousel-plastik.svg", className: "absolute top-[6.16%] right-[8.20%] w-[23.68%]" },
-              { src: "/fifth-carousel/carousel-coral.svg", className: "absolute top-[25%] right-[29%] w-[29.02%]" },
-              { src: "/fifth-carousel/carousel-tukik.svg", className: "absolute top-[30%] right-[4.16%] w-[27.98%]" },
+              { src: "/fifth-carousel/carousel-lahan.svg", width: 285, height: 306, className: "absolute top-0 right-[29%] w-[19.79%]" },
+              { src: "/fifth-carousel/carousel-plastik.svg", width: 341, height: 291, className: "absolute top-[6.16%] right-[8.20%] w-[23.68%]" },
+              { src: "/fifth-carousel/carousel-coral.svg", width: 418, height: 300, className: "absolute top-[25%] right-[29%] w-[29.02%]" },
+              { src: "/fifth-carousel/carousel-tukik.svg", width: 403, height: 300, className: "absolute top-[30%] right-[4.16%] w-[27.98%]" },
             ],
           },
         ]}

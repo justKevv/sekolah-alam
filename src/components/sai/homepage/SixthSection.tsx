@@ -50,24 +50,30 @@ export function SixthSection({ communityImages }: { communityImages: string[] })
 
   return (
     <div data-bg-section="ocean" className="relative z-10 aspect-[1440/1024] w-full overflow-visible @container">
-      <div className="w-full z-2 absolute items-center bottom-0">
-        <div className="absolute top-[19.5%] left-0 w-full flex flex-col justify-center items-center text-white gap-[2cqw] text-center">
+      <div className="absolute bottom-0 w-full">
+        <img
+          src="/sixth-section-bg.webp"
+          width={1440}
+          height={979}
+          className="relative z-1 block w-full"
+          alt=""
+        />
+        <div className="absolute top-[19.5%] left-0 z-4 flex w-full flex-col items-center justify-center gap-[2cqw] text-center text-white">
           <h1 className="max-w-[53.33cqw] leading-[6.94cqw] font-triplex text-[4.79cqw] font-bold">
             THE <span className="text-[9.93cqw]">COMMUNITY</span>
           </h1>
           <p className="font-formata text-[1.319cqw] max-w-[71.11cqw]">Ruang tumbuh bersama bagi anak, orang tua, guru, dan alam. Setiap langkah adalah kolaborasi, setiap kegiatan adalah pengalaman, dan setiap interaksi menumbuhkan kepedulian. Kami percaya pendidikan sejati lahir dari kebersamaan, dari tangan-tangan yang saling menguatkan, hingga terwujud generasi yang berkarakter, peduli, dan siap memberi arti.</p>
           <CustomButton
             text="Selengkapnya"
-            className=""
+            className="z-4"
             color="var(--color-custom-purple)"
             href="/collaborations/lokus-sai"
           />
         </div>
-        <img src="/sixth-section-bg.webp" className="w-full" alt="" />
       </div>
       <img src="/sixth-section-grass.svg" className="w-full z-3 absolute bottom-0" alt="" />
-      <img src="/sixth-section-rope.svg" className="z-3 w-full absolute bottom-[32%]" alt="" />
-      <img ref={wave1Ref} src="/sixth-section-wave-1.webp" className="w-full absolute bottom-0" alt="" />
+      <img src="/sixth-section-rope.svg" className="z-2 w-full select-none absolute bottom-[32%]" alt="" />
+      <img ref={wave1Ref} src="/sixth-section-wave-1.webp" className="absolute bottom-0 z-0 w-full" alt="" />
       {SAI_CARDS.map((card, i) => (
         <div
           key={i}

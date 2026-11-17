@@ -2,8 +2,9 @@ import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import { gsap } from "gsap";
 import CustomButton from "#/components/sai/CustomButton";
-import { Parallax, ParallaxProvider } from "react-scroll-parallax";
+import { ParallaxProvider } from "react-scroll-parallax";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import StableParallax from "#/components/sai/StableParallax";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,11 +50,10 @@ export function SecondSection() {
 
     gsap.fromTo(
       transitionCloud1Ref.current,
-      { x: 0, y: 0, filter: "blur(0px)", scale: 1 },
+      { x: 0, y: 0, scale: 1 },
       {
         x: px(-50),
         y: px(-800),
-        filter: "blur(5px)",
         scale: 2,
         ease: "none",
         scrollTrigger: {
@@ -67,11 +67,10 @@ export function SecondSection() {
     );
     gsap.fromTo(
       transitionCloud2Ref.current,
-      { x: 0, y: 0, filter: "blur(0px)", scale: 1 },
+      { x: 0, y: 0, scale: 1 },
       {
         x: px(50),
         y: px(-800),
-        filter: "blur(6px)",
         scale: 1.3,
         ease: "none",
         scrollTrigger: {
@@ -261,9 +260,9 @@ export function SecondSection() {
             <img src="/second-section-cloud-4.svg" className="cloud-stick absolute top-[31.25%] -left-[8.33%] w-[37.64%]" alt="" />
           </div>
 
-          <Parallax speed={2} className="absolute top-[15.63%] z-5 left-[7.78%] w-[11.25%]">
-            <img src="/second-section-bird.svg" alt="" className="w-full" />
-          </Parallax>
+          <StableParallax speed={2} className="absolute top-[15.63%] z-5 left-[7.78%] w-[11.25%]">
+            <img src="/second-section-bird.svg" alt="" width={162} height={91} className="w-full" />
+          </StableParallax>
 
           <img
             ref={cloud7Ref}
@@ -285,13 +284,13 @@ export function SecondSection() {
             className="absolute top-[25.39%] z-10 right-0 w-[17.22%]"
           />
 
-          <Parallax speed={5} className="absolute bottom-0 right-0 w-[58.19%]">
-            <img src="/second-section-cloud-5.svg" alt="" className="w-full" />
-          </Parallax>
+          <StableParallax speed={5} className="absolute bottom-0 right-0 w-[58.19%]">
+            <img src="/second-section-cloud-5.svg" alt="" width={838} height={221} className="w-full" />
+          </StableParallax>
 
-          <Parallax speed={3} className="absolute bottom-[17.58%] z-1 right-[19.44%] w-[8.19%]">
-            <img src="/second-section-bird-2.svg" alt="" className="w-full" />
-          </Parallax>
+          <StableParallax speed={3} className="absolute bottom-[17.58%] z-1 right-[19.44%] w-[8.19%]">
+            <img src="/second-section-bird-2.svg" alt="" width={118} height={66} className="w-full" />
+          </StableParallax>
 
           <img
             ref={cloud6Ref}
@@ -299,9 +298,9 @@ export function SecondSection() {
             alt=""
             className="absolute bottom-[15.63%] z-10 left-[27.78%] w-[21.32%]"
           />
-          <Parallax speed={10} className="absolute bottom-[9.77%] z-8 -left-[11.11%] w-[53.89%]">
-            <img ref={islandRef} src="/second-section-island.webp" alt="" className="w-full" />
-          </Parallax>
+          <StableParallax speed={10} className="absolute bottom-[9.77%] z-8 -left-[11.11%] w-[53.89%]">
+            <img ref={islandRef} src="/second-section-island.webp" alt="" width={776} height={508} className="w-full" />
+          </StableParallax>
 
           <img
             ref={cloud8Ref}
@@ -315,9 +314,9 @@ export function SecondSection() {
             alt=""
             className="absolute bottom-[35.16%] right-[11.11%] w-[1.67%]"
           />
-          <Parallax speed={10} className="absolute bottom-[37.89%] z-9 left-[2.22%] w-[37.85%]">
-            <img src="/second-section-kids.webp" alt="" className="w-full" />
-          </Parallax>
+          <StableParallax speed={10} className="absolute bottom-[37.89%] z-9 left-[2.22%] w-[37.85%]">
+            <img src="/second-section-kids.webp" alt="" width={545} height={199} className="w-full" />
+          </StableParallax>
 
           <img
             ref={cloud9Ref}
@@ -331,7 +330,7 @@ export function SecondSection() {
             section width). Box was 896px * 0.75 = 672px = 46.67cqw. The old scale-75 shrank
             around the centre, so right/top are the *visual* position, tweak to taste.
           */}
-          <Parallax speed={3} className="absolute top-[28%] right-[9%] w-[39.67%]">
+          <StableParallax speed={3} className="absolute top-[28%] right-[9%] w-[39.67%]">
             <div className="flex flex-col gap-[0.71cqw] font-triplex text-white">
               <h1 className="text-[3.63cqw] leading-[1.2] font-bold">
                 why <span className="text-[6.33cqw]">SAI?</span>
@@ -347,7 +346,7 @@ export function SecondSection() {
                 Selengkapnya
               </CustomButton>
             </div>
-          </Parallax>
+          </StableParallax>
 
           {/* Animated from the homepage route (src/routes/_sai/index.tsx): travels to the third-section sun, then crossfades into it. */}
           <img

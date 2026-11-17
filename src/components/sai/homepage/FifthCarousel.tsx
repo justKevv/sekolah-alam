@@ -10,7 +10,12 @@ const px = (n: number) => () => (window.innerWidth * n) / DESIGN_WIDTH;
 const START_DELAY = 0.5;
 const HOLD_DELAY = 3.5;
 
-export type CarouselItem = { src: string; className: string };
+export type CarouselItem = {
+  src: string;
+  className: string;
+  width: number;
+  height: number;
+};
 export type CarouselGroup = { items: CarouselItem[] };
 
 type FifthCarouselProps = { groups: CarouselGroup[] };
@@ -66,7 +71,13 @@ export function FifthCarousel({ groups }: FifthCarouselProps) {
       {groups.map((group, i) =>
         group.items.map((item) => (
           <div key={item.src} data-group={i} className={item.className}>
-            <img className="block w-full h-auto" src={item.src} alt="" />
+            <img
+              className="block w-full h-auto"
+              src={item.src}
+              width={item.width}
+              height={item.height}
+              alt=""
+            />
           </div>
         )),
       )}

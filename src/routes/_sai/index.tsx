@@ -17,6 +17,7 @@ import { ThirdSection } from "#/components/sai/homepage/ThirdSection";
 import FourthSections from "#/components/sai/homepage/FourthSections";
 import { FifthSections } from "#/components/sai/homepage/FifthSections";
 import { SixthSection } from "#/components/sai/homepage/SixthSection";
+import { useScrollTriggerRefresh } from "#/hooks/useScrollTriggerRefresh";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,33 +97,40 @@ const SCROLL_BACKGROUNDS: ScrollBackgroundSection[] = [
   {
     trigger: '[data-bg-section="light-blue"]',
     background: "#AEF2F5",
+    scrub: 1,
   },
   {
     trigger: '[data-bg-section="blue"]',
     background: "linear-gradient(to bottom, #2595FE 37%, #87E7F7 100%)",
+    scrub: 1,
   },
   {
     trigger: '[data-bg-section="orange"]',
     background: "linear-gradient(to bottom, #DD8A0E 15%, #E1CC2F 70%)",
+    scrub: 1,
   },
   {
     trigger: '[data-bg-section="green"]',
     background: "linear-gradient(to bottom, #BECC62 0%, #559031 68%)",
+    scrub: 1,
   },
   {
     trigger: '[data-bg-section="brown"]',
     background: "linear-gradient(to bottom, #559031 0%, #BECC62 68%)",
+    scrub: 1,
   },
   {
     trigger: '[data-bg-section="ocean"]',
     background: "#04262A",
     start: "top 80%",
     end: "top 20%",
+    scrub: 1,
   },
 ];
 
 function HomePage() {
   const { posts: featuredPosts, communityImages } = Route.useLoaderData();
+  useScrollTriggerRefresh();
 
   return (
     <>
