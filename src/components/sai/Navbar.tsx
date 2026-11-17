@@ -169,7 +169,7 @@ export default function Navbar({
 							: `color-mix(in srgb, var(--color-${color.replace("bg-", "")}) ${opacity}%, transparent)`,
 				}}
 			>
-				<div className="w-full max-w-360 px-4 sm:px-6 py-3 lg:py-4 flex items-center justify-between relative overflow-visible group/navbar">
+				<div className="w-full max-w-360 px-4 sm:px-6 py-2.5 lg:py-3.5 flex items-center justify-between relative overflow-visible group/navbar">
 					<SiteLink
 						href="/"
 						className="flex h-[42px] w-[140px] items-center overflow-hidden shrink-0 sm:h-12 sm:w-40 lg:h-14 lg:w-[189px]"
