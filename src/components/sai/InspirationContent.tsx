@@ -1,5 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import {
+	getNavSubitemSelection,
+	NAV_SUBITEM_EVENT,
+} from "#/lib/navigationSubitem";
 
 export interface Article {
 	title: string;
@@ -22,11 +26,23 @@ export default function InspirationContent({
 	const [activeTab, setActiveTab] = useState("Berita");
 
 	useEffect(() => {
+		const selectTab = (tab: string) => {
+			if (Object.hasOwn(articlesByCategory, tab)) setActiveTab(tab);
+		};
 		const savedTab = localStorage.getItem("activeTab");
-		if (savedTab) {
-			setActiveTab(savedTab);
+		if (savedTab && Object.hasOwn(articlesByCategory, savedTab)) {
+			selectTab(savedTab);
 		}
-	}, []);
+
+		const handleNavSubitem = (event: Event) => {
+			const { storageKey, value } = getNavSubitemSelection(event);
+			if (storageKey !== "activeTab") return;
+			selectTab(value);
+			localStorage.removeItem(storageKey);
+		};
+		window.addEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
+		return () => window.removeEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
+	}, [articlesByCategory]);
 
 	const handleTabChange = (tabName: string) => {
 		setActiveTab(tabName);

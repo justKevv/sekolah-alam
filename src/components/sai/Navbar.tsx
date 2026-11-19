@@ -1,22 +1,59 @@
 import { useEffect, useRef, useState } from "react";
 import SiteLink from "#/components/sai/SiteLink";
 import { type NavItem, navItems } from "#/data/navigation";
+import { dispatchNavSubitemSelection } from "#/lib/navigationSubitem";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const hasDropdown = (item?: NavItem) => Boolean(item?.dropdownItems?.length);
 
-const SubItemsRenderer = ({ subItems }: { subItems: string[] }) => (
+const SubItemsRenderer = ({
+	subItems,
+	parentHref,
+	subItemHrefs,
+	selection,
+}: {
+	subItems: string[];
+	parentHref: string;
+	subItemHrefs?: Record<string, string | null>;
+	selection?: NonNullable<NavItem["dropdownItems"]>[number]["subItemSelection"];
+}) => (
 	<ul
 		className={`${subItems.length > 5 ? "grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-flow-col sm:grid-rows-5 sm:grid-cols-none sm:auto-cols-max" : "flex flex-col gap-2"}`}
 	>
-		{subItems.map((subItem) => (
-			<li
-				key={subItem}
-				className="text-sm text-custom-gray-2 font-normal font-formata whitespace-normal sm:whitespace-nowrap"
-			>
-				{subItem}
-			</li>
-		))}
+		{subItems.map((subItem) => {
+			const hasSubItemHref = Object.hasOwn(subItemHrefs ?? {}, subItem);
+			const href = hasSubItemHref ? subItemHrefs?.[subItem] : parentHref;
+			const isExternal = Boolean(href && /^https?:\/\//i.test(href));
+
+			return (
+				<li
+					key={subItem}
+					className="text-sm font-normal font-formata whitespace-normal sm:whitespace-nowrap"
+				>
+					{href && href !== "#" ? (
+						<SiteLink
+							href={href}
+							target={isExternal ? "_blank" : undefined}
+							rel={isExternal ? "noopener noreferrer" : undefined}
+							className="text-neutral-700 transition-colors duration-200 hover:text-custom-jingga-SAI-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-custom-jingga-SAI-500"
+							onClick={() => {
+								const value = selection?.values[subItem];
+								if (!isExternal && selection && value) {
+									dispatchNavSubitemSelection({
+										storageKey: selection.storageKey,
+										value,
+									});
+								}
+							}}
+						>
+							{subItem}
+						</SiteLink>
+					) : (
+						<span className="text-neutral-500">{subItem}</span>
+					)}
+				</li>
+			);
+		})}
 	</ul>
 );
 
@@ -24,6 +61,7 @@ interface DropdownMenuProps {
 	title?: string;
 	description?: string;
 	dropdownItems: NonNullable<NavItem["dropdownItems"]>;
+	href: string;
 	isOpen: boolean;
 	top: number;
 	onMouseEnter: () => void;
@@ -34,6 +72,7 @@ const DropdownMenu = ({
 	title,
 	description,
 	dropdownItems,
+	href,
 	isOpen,
 	top,
 	onMouseEnter,
@@ -60,7 +99,7 @@ const DropdownMenu = ({
 				<div className="flex justify-start w-full max-w-360 px-8 gap-16">
 					{title && (
 						<div className="w-80 inline-flex flex-col justify-center items-start gap-4 shrink-0">
-							<div className="justify-center text-custom-biru-SAI-500 text-3xl font-normal font-formata leading-10">
+							<div className="justify-center text-neutral-800 text-3xl font-normal font-formata leading-10">
 								{title}
 							</div>
 							{description && (
@@ -85,8 +124,13 @@ const DropdownMenu = ({
 									<span className="ml-1">&rarr;</span>
 								</SiteLink>
 								{dropdownItem.subItems && (
-									<SubItemsRenderer subItems={dropdownItem.subItems} />
-								)}
+										<SubItemsRenderer
+											subItems={dropdownItem.subItems}
+											parentHref={dropdownItem.href || href}
+											subItemHrefs={dropdownItem.subItemHrefs}
+											selection={dropdownItem.subItemSelection}
+										/>
+									)}
 							</div>
 						))}
 					</div>
@@ -111,7 +155,7 @@ export default function Navbar({
 	textColor = "text-neutral-900",
 	activeTextColor = "text-white",
 	svgStrokeColor = "white",
-	svgStrokeColorActive = "#0f172a",
+	svgStrokeColorActive = "#404040",
 }: NavbarProps) {
 	const [lang, setLang] = useState("ID");
 	const [hoveredItem, setHoveredItem] = useState<number | null>(null);
@@ -234,6 +278,7 @@ export default function Navbar({
 											title={item.title}
 											description={item.description}
 											dropdownItems={item.dropdownItems}
+											href={item.href}
 											isOpen={isHovered}
 											top={navbarHeight}
 											onMouseEnter={() => handleMouseEnter(index)}
@@ -352,10 +397,13 @@ export default function Navbar({
 													>
 														{dropdownItem.label}
 													</SiteLink>
-													{dropdownItem.subItems && (
-														<SubItemsRenderer
-															subItems={dropdownItem.subItems}
-														/>
+									{dropdownItem.subItems && (
+										<SubItemsRenderer
+											subItems={dropdownItem.subItems}
+											parentHref={dropdownItem.href || item.href}
+											subItemHrefs={dropdownItem.subItemHrefs}
+											selection={dropdownItem.subItemSelection}
+										/>
 													)}
 												</div>
 											))}

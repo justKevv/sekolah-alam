@@ -9,6 +9,10 @@ import InclusiveCurriculum from "#/components/sai/school-curriculum/inclusive";
 import KbtkCurriculum from "#/components/sai/school-curriculum/kbtk";
 import SaiBlessCurriculum from "#/components/sai/school-curriculum/saibless";
 import SecondaryCurriculum from "#/components/sai/school-curriculum/secondary";
+import {
+	getNavSubitemSelection,
+	NAV_SUBITEM_EVENT,
+} from "#/lib/navigationSubitem";
 
 export const Route = createFileRoute(
 	"/_sai/belief-&-thinking/school-curriculum",
@@ -31,12 +35,23 @@ function SchoolCurriculumPage() {
 	const [activeTab, setActiveTab] = useState<CurriculumTabId>("kbtk");
 
 	useEffect(() => {
-		// Check if there's a saved tab in localStorage
+		const selectTab = (tab: string) => {
+			if (tab in curriculumContent) setActiveTab(tab as CurriculumTabId);
+		};
 		const savedTab = localStorage.getItem("selectedTab");
-		if (savedTab && savedTab in curriculumContent) {
-			setActiveTab(savedTab as CurriculumTabId);
-			localStorage.removeItem("selectedTab"); // Clear it after using
+		if (savedTab) {
+			selectTab(savedTab);
+			localStorage.removeItem("selectedTab");
 		}
+
+		const handleNavSubitem = (event: Event) => {
+			const { storageKey, value } = getNavSubitemSelection(event);
+			if (storageKey !== "selectedTab") return;
+			selectTab(value);
+			localStorage.removeItem(storageKey);
+		};
+		window.addEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
+		return () => window.removeEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
 	}, []);
 
 	const ActiveCurriculum = curriculumContent[activeTab];

@@ -254,9 +254,9 @@ function SekolahPage() {
 						ref={scrollContainerRef}
 						className="w-full px-14 sm:px-20 p-4 bg-neutral-50 rounded-2xl outline outline-1 outline-offset-[-1px] outline-zinc-300 flex justify-start items-start gap-4 overflow-x-auto scroll-smooth"
 					>
-						<SiteLink
-							href="https://www.sai-cipedak.sch.id/"
-							target="_blank"
+		<SiteLink
+			href="https://www.sai-cipedak.sch.id/"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -282,9 +282,9 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="https://saicibinong.org/"
-							target="_blank"
+		<SiteLink
+			href="https://saicibinong.org/"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -309,9 +309,9 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="https://www.saistudioalam.sch.id/"
-							target="_blank"
+		<SiteLink
+			href="https://www.saistudioalam.sch.id/"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -338,9 +338,9 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="https://www.saimeruyung.sch.id/en"
-							target="_blank"
+		<SiteLink
+			href="https://www.saimeruyung.sch.id/en"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -365,9 +365,9 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="https://saisukabumi.sch.id/"
-							target="_blank"
+		<SiteLink
+			href="https://saisukabumi.sch.id/"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -392,9 +392,9 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="#"
-							target="_blank"
+		<SiteLink
+			href="#"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -419,9 +419,9 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="#"
-							target="_blank"
+		<SiteLink
+			href="#"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -446,9 +446,9 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="https://saipekanbaru.id/"
-							target="_blank"
+		<SiteLink
+			href="https://saipekanbaru.id/"
+			target="_blank"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>
@@ -473,8 +473,8 @@ function SekolahPage() {
 								</div>
 							</div>
 						</SiteLink>
-						<SiteLink
-							href="https://saiedusport.org/"
+		<SiteLink
+			href="https://saiedusport.org/"
 							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
 							data-property-1="Frame 6573"
 						>

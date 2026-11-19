@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { JSX } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
+import {
+	getNavSubitemSelection,
+	NAV_SUBITEM_EVENT,
+} from "#/lib/navigationSubitem";
 
 export const Route = createFileRoute(
 	"/_sai/belief-&-thinking/fundamental-concept",
@@ -375,6 +379,27 @@ const sectionContent: Record<string, JSX.Element> = {
 
 function FundamentalConceptPage() {
 	const [activeSection, setActiveSection] = useState("konsep-dasar");
+	useEffect(() => {
+		const selectSection = (sectionId: string) => {
+			if (menuItems.some((item) => item.id === sectionId)) {
+				setActiveSection(sectionId);
+			}
+		};
+		const storedSection = localStorage.getItem("fundamentalConceptSection");
+		if (storedSection) {
+			selectSection(storedSection);
+			localStorage.removeItem("fundamentalConceptSection");
+		}
+
+		const handleNavSubitem = (event: Event) => {
+			const { storageKey, value } = getNavSubitemSelection(event);
+			if (storageKey !== "fundamentalConceptSection") return;
+			selectSection(value);
+			localStorage.removeItem(storageKey);
+		};
+		window.addEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
+		return () => window.removeEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
+	}, []);
 
 	return (
 		<div className="w-full min-h-screen flex flex-col">

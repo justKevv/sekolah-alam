@@ -3,6 +3,11 @@ export type DropdownItem = {
 	href: string;
 	target?: string;
 	subItems?: string[];
+	subItemHrefs?: Record<string, string | null>;
+	subItemSelection?: {
+		storageKey: string;
+		values: Record<string, string>;
+	};
 };
 
 export type NavItem = {
@@ -21,10 +26,20 @@ export const navItems: NavItem[] = [
 		title: "Belief & Thinking",
 		description:
 			"Sekolah Alam Indonesia percaya bahwa setiap anak adalah pribadi unik dengan potensi luar biasa. Di sinilah fondasi berpikir dan filosofi pendidikan SAI tumbuh—menjadi panduan dalam setiap langkah pembelajaran.",
-		dropdownItems: [
+			dropdownItems: [
 			{
 				label: "Fundamental Concept",
 				href: "/belief-&-thinking/fundamental-concept",
+				subItemSelection: {
+					storageKey: "fundamentalConceptSection",
+					values: {
+						"Konsep Dasar": "konsep-dasar",
+						Prinsip: "prinsip",
+					Pendekatan: "pendekatan",
+						Model: "model",
+						"Sinergi Guru & Orang Tua": "sinergi",
+					},
+				},
 				subItems: [
 					"Konsep Dasar",
 					"Prinsip",
@@ -36,6 +51,16 @@ export const navItems: NavItem[] = [
 			{
 				label: "School Curriculum",
 				href: "/belief-&-thinking/school-curriculum",
+				subItemSelection: {
+					storageKey: "selectedTab",
+					values: {
+						"SAI KBTK": "kbtk",
+						"SAI SD": "elementary",
+						"SAI SL": "secondary",
+						"SAI BLESS": "saibless",
+						"SAI IST": "inclusive",
+					},
+				},
 				subItems: ["SAI KBTK", "SAI SD", "SAI SL", "SAI BLESS", "SAI IST"],
 			},
 			{
@@ -55,6 +80,17 @@ export const navItems: NavItem[] = [
 			{
 				label: "Sekolah",
 				href: "/school-of-life/sekolah",
+				subItemHrefs: {
+					"SAI Cipedak": "https://www.sai-cipedak.sch.id/",
+					"SAI Cibinong": "https://saicibinong.org/",
+					"SAI Studio Alam": "https://www.saistudioalam.sch.id/",
+					"SAI Meruyung": "https://www.saimeruyung.sch.id/en",
+					"SAI Sukabumi": "https://saisukabumi.sch.id/",
+					"SAI Palembang": null,
+					"SAI Bengkulu": null,
+					"SAI Pekanbaru": "https://saipekanbaru.id/",
+					"SAI Edusport Rangkasbitung": "https://saiedusport.org/",
+				},
 				subItems: [
 					"SAI Cipedak",
 					"SAI Cibinong",
@@ -92,6 +128,15 @@ export const navItems: NavItem[] = [
 			{
 				label: "Inspirasi",
 				href: "/insight-&-solution/inspirasi",
+				subItemSelection: {
+					storageKey: "activeTab",
+					values: {
+					Berita: "Berita",
+					Artikel: "Artikel",
+					Opini: "Opini",
+					Blog: "Blog",
+					},
+				},
 				subItems: ["Berita", "Artikel", "Opini", "Blog"],
 			},
 			{
