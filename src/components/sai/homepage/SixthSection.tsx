@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
 import CustomButton from "#/components/sai/CustomButton";
+import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
 
 const DESIGN_WIDTH = 1440;
 const px = (n: number) => () => (window.innerWidth * n) / DESIGN_WIDTH;
@@ -25,7 +25,7 @@ const SAI_CARDS = Array.from({ length: CARD_COUNT }, (_, i) => {
 export function SixthSection({ communityImages }: { communityImages: string[] }) {
   const wave1Ref = useRef(null);
 
-  useGSAP(() => {
+  useMotionSafeGSAP(() => {
     gsap.fromTo(
       wave1Ref.current,
       {
@@ -76,7 +76,7 @@ export function SixthSection({ communityImages }: { communityImages: string[] })
       <img ref={wave1Ref} src="/sixth-section-wave-1.webp" className="absolute bottom-0 z-0 w-full" alt="" />
       {SAI_CARDS.map((card, i) => (
         <div
-          key={i}
+          key={card.left}
           className="absolute z-3 w-[16.32%] h-[20.02%]"
           style={{ left: `${card.left}%`, bottom: `${card.bottom}%`, transform: `rotate(${card.rotate}deg)` }}
         >

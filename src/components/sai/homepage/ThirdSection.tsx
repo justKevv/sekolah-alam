@@ -1,10 +1,10 @@
 import CustomButton from "#/components/sai/CustomButton";
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ParallaxProvider } from "react-scroll-parallax";
 import { scheduleScrollTriggerRefresh } from "#/hooks/useScrollTriggerRefresh";
+import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,7 +29,7 @@ export function ThirdSection() {
   const mountainRef = useRef(null);
   const ground2Ref = useRef(null);
 
-  useGSAP(() => {
+  useMotionSafeGSAP(() => {
     const thirdSun = thirdSunRef.current;
     const sun = document.getElementById("sun");
     if (!sun || !thirdSun) return;
@@ -239,9 +239,9 @@ export function ThirdSection() {
       });
 
     return () => {
-      [sun, thirdSun].forEach((img) =>
-        img.removeEventListener("load", scheduleScrollTriggerRefresh),
-      );
+      [sun, thirdSun].forEach((img) => {
+        img.removeEventListener("load", scheduleScrollTriggerRefresh);
+      });
     };
   });
 

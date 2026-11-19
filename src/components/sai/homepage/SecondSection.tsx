@@ -1,10 +1,10 @@
-import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import { gsap } from "gsap";
 import CustomButton from "#/components/sai/CustomButton";
 import { ParallaxProvider } from "react-scroll-parallax";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import StableParallax from "#/components/sai/StableParallax";
+import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,7 +30,7 @@ export function SecondSection() {
 
   const cloudStickRef = useRef(null);
 
-  useGSAP(() => {
+  useMotionSafeGSAP(() => {
     gsap
       .timeline({
         scrollTrigger: {

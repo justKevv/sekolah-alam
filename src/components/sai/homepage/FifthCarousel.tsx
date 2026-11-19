@@ -1,7 +1,7 @@
-import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,47 +18,75 @@ export type CarouselItem = {
 };
 export type CarouselGroup = { items: CarouselItem[] };
 
-type FifthCarouselProps = { groups: CarouselGroup[] };
+type FifthCarouselProps = {
+  groups: CarouselGroup[];
+};
 
 export function FifthCarousel({ groups }: FifthCarouselProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const tl = gsap.timeline({
-        repeat: -1,
-        scrollTrigger: {
+      const media = gsap.matchMedia();
+
+      media.add("(prefers-reduced-motion: reduce)", () => {
+        groups.forEach((_, i) => {
+          const items = gsap.utils.toArray<HTMLElement>(
+            `[data-group="${i}"]`,
+            containerRef.current,
+          );
+          // Keep one complete carousel state visible without moving content.
+          gsap.set(items, { x: 0, autoAlpha: i === 0 ? 1 : 0 });
+        });
+      });
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({ repeat: -1, paused: true });
+        tl.to({}, { duration: START_DELAY });
+
+        groups.forEach((_, i) => {
+          const items = gsap.utils.toArray<HTMLElement>(
+            `[data-group="${i}"]`,
+            containerRef.current,
+          );
+
+          const exit = {
+            x: px(-900),
+            stagger: 0.09,
+            ease: "power2.inOut",
+            duration: 1,
+          };
+
+          gsap.set(items, { x: px(900) });
+          tl.fromTo(
+            items,
+            { x: px(900) },
+            { x: 0, stagger: 0.09, ease: "power2.out", duration: 1.2 },
+          );
+          tl.to({}, { duration: HOLD_DELAY });
+          tl.to(items, exit);
+        });
+
+        const trigger = ScrollTrigger.create({
           trigger: containerRef.current,
           start: "top 80%",
-          toggleActions: "play none none reverse",
+          end: "bottom top",
           invalidateOnRefresh: true,
-        },
-      });
+          onToggle: (self) => {
+            if (self.isActive) tl.play();
+            else tl.pause();
+          },
+        });
 
-      tl.to({}, { duration: START_DELAY });
+        if (trigger.isActive) tl.play();
 
-      groups.forEach((_, i) => {
-        const items = gsap.utils.toArray<HTMLElement>(
-          `[data-group="${i}"]`,
-          containerRef.current,
-        );
-
-        const exit = {
-          x: px(-900),
-          stagger: 0.09,
-          ease: "power2.inOut",
-          duration: 1,
+        return () => {
+          tl.kill();
+          trigger.kill();
         };
-
-        gsap.set(items, { x: px(900) });
-        tl.fromTo(
-          items,
-          { x: px(900) },
-          { x: 0, stagger: 0.09, ease: "power2.out", duration: 1.2 },
-        );
-        tl.to({}, { duration: HOLD_DELAY });
-        tl.to(items, exit);
       });
+
+      return () => media.revert();
     },
     { scope: containerRef },
   );

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "#/hooks/usePrefersReducedMotion";
 
 const groups = [
-  { title: ["Sekolah", "Impian"], subtitle: "Kebaikan Bagi Seluruh Alam" },
-  { title: ["Real life", "Experience"], subtitle: "Within Community" },
+  { id: "dream", title: ["Sekolah", "Impian"], subtitle: "Kebaikan Bagi Seluruh Alam" },
+  { id: "experience", title: ["Real life", "Experience"], subtitle: "Within Community" },
 ];
 
 
@@ -11,14 +12,23 @@ const HEADER_COLORS = ["text-custom-jingga-SAI-500", "text-custom-hijau-SAI-500"
 export function RotatingGroups() {
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
+
     const id = setInterval(() => {
       setAnimate(true);
       setIndex((i) => i + 1);
     }, 3000);
     return () => clearInterval(id);
-  }, []);
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    if (!prefersReducedMotion) return;
+    setAnimate(false);
+    setIndex(0);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (index !== groups.length) return;
@@ -30,28 +40,30 @@ export function RotatingGroups() {
   }, [index]);
 
   return (
-    <div className="h-[13.33cqw] overflow-hidden select-none">
-      <div
-        className={animate ? "transition-transform duration-700 ease-in-out" : ""}
-        style={{ transform: `translateY(-${(index / (groups.length + 1)) * 100}%)` }}
-      >
-        {[...groups, groups[0]].map((group, i) => (
-          <div
-            key={i}
-            className="flex h-[13.33cqw] flex-col items-center justify-center gap-[0.56cqw] text-center font-triplex"
-          >
-            <h2 className="text-[8.89cqw] font-bold uppercase leading-none">
-              {group.title.map((word, j) => (
-                <span key={word} className={`${HEADER_COLORS[j]} mr-[1.11cqw]`}>
-                  {word}
-                </span>
-              ))}
-            </h2>
-            <p className="max-w-[90cqw] text-[2.5cqw] font-light tracking-[0.3em] text-white">
-              {group.subtitle}
-            </p>
-          </div>
-        ))}
+    <div className="relative h-[13.33cqw] overflow-hidden select-none">
+      <div aria-live="off">
+        <div
+          className={animate ? "transition-transform duration-700 ease-in-out" : ""}
+          style={{ transform: `translateY(-${(index / (groups.length + 1)) * 100}%)` }}
+        >
+          {[...groups, { ...groups[0], id: "dream-loop" }].map((group) => (
+            <div
+              key={group.id}
+              className="flex h-[13.33cqw] flex-col items-center justify-center gap-[0.56cqw] text-center font-triplex"
+            >
+              <h2 className="text-[8.89cqw] font-bold uppercase leading-none">
+                {group.title.map((word, j) => (
+                  <span key={word} className={`${HEADER_COLORS[j]} mr-[1.11cqw]`}>
+                    {word}
+                  </span>
+                ))}
+              </h2>
+              <p className="max-w-[90cqw] text-[2.5cqw] font-light tracking-[0.3em] text-white">
+                {group.subtitle}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

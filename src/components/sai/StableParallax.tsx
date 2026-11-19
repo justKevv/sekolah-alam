@@ -1,5 +1,6 @@
-import { useEffect, useState, type PropsWithChildren } from "react";
+import { type PropsWithChildren, useEffect, useState } from "react";
 import { useParallax } from "react-scroll-parallax";
+import { usePrefersReducedMotion } from "#/hooks/usePrefersReducedMotion";
 
 type StableParallaxProps = PropsWithChildren<{
 	speed: number;
@@ -11,7 +12,10 @@ export default function StableParallax({
 	speed,
 	className,
 }: StableParallaxProps) {
-	const { ref, element } = useParallax<HTMLDivElement>({ speed });
+	const prefersReducedMotion = usePrefersReducedMotion();
+	const { ref, element } = useParallax<HTMLDivElement>({
+		speed: prefersReducedMotion ? 0 : speed,
+	});
 	const [ready, setReady] = useState(false);
 
 	useEffect(() => {

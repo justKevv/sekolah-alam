@@ -36,7 +36,8 @@ export default function ScrollBackground({
 		ScrollTrigger.clearScrollMemory("manual");
 		window.scrollTo(0, 0);
 
-		const ctx = gsap.context(() => {
+		const media = gsap.matchMedia();
+		media.add("(prefers-reduced-motion: no-preference)", () => {
 			sections.forEach((section, i) => {
 				const layer = layerRefs.current[i];
 				if (i === 0 || !layer) return;
@@ -57,6 +58,39 @@ export default function ScrollBackground({
 				);
 			});
 		});
+		media.add("(prefers-reduced-motion: reduce)", () => {
+			const layers = layerRefs.current.filter(
+				(layer): layer is HTMLDivElement => layer !== null,
+			);
+			const setActiveLayer = (index: number) => {
+				gsap.set(layers, { opacity: 0 });
+				gsap.set(layers[index], { opacity: 1 });
+			};
+
+			const triggers = sections.slice(1).map((section, index) => {
+				const layerIndex = index + 1;
+				return ScrollTrigger.create({
+					trigger: section.trigger,
+					start: section.start ?? "top bottom",
+					end: section.end ?? "top top",
+					onEnter: () => setActiveLayer(layerIndex),
+					onEnterBack: () => setActiveLayer(layerIndex),
+					onLeaveBack: () => setActiveLayer(layerIndex - 1),
+					onRefresh: (self) => {
+						if (self.isActive || self.end <= window.scrollY) {
+							setActiveLayer(layerIndex);
+						}
+					},
+				});
+			});
+			setActiveLayer(0);
+			ScrollTrigger.refresh();
+			return () => {
+				triggers.forEach((trigger) => {
+					trigger.kill();
+				});
+			};
+		});
 
 		// Positions measured before images and the video load are stale on reload.
 		// Positions go stale as images and the video change the page height after mount.
@@ -65,7 +99,7 @@ export default function ScrollBackground({
 
 		return () => {
 			observer.disconnect();
-			ctx.revert();
+			media.revert();
 			ScrollTrigger.clearScrollMemory("auto");
 		};
 	}, [sections]);
@@ -74,7 +108,7 @@ export default function ScrollBackground({
 		<div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
 			{sections.map((section, i) => (
 				<div
-					key={`${section.trigger}-${i}`}
+				key={section.trigger}
 					ref={(el) => {
 						layerRefs.current[i] = el;
 					}}

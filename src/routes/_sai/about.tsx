@@ -110,17 +110,13 @@ function RouteComponent() {
   const about4SectionRef = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    // Respect reduced-motion preference: show a static, readable layout and
-    // skip all scroll-driven animations.
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReducedMotion) {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: reduce)", () => {
       gsap.set(greenValuesRef.current, { autoAlpha: 0 });
       gsap.set(ihsanRef.current, { autoAlpha: 0 });
-      return;
-    }
+    });
 
+    media.add("(prefers-reduced-motion: no-preference)", () => {
     // The mountain travels in two chained legs: about-2 slides it into place,
     // about-3 slides it out again. It holds its midpoint in the gap between
     // the two sections, so both legs share the same midpoint values.
@@ -294,14 +290,14 @@ function RouteComponent() {
     gsap.set(ihsanRef.current, { autoAlpha: 0 });
 
     // Only run the values animation while the Core Values section is on screen.
-    const valuesTimeline = gsap.timeline({
-      repeat: -1,
-      paused: true,
-      scrollTrigger: {
-        trigger: bgSection(ABOUT_2_SECTION),
-        start: "top bottom",
-        end: "bottom top",
-        toggleActions: "play pause play pause",
+    const valuesTimeline = gsap.timeline({ repeat: -1, paused: true });
+    ScrollTrigger.create({
+      trigger: bgSection(ABOUT_2_SECTION),
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => {
+        if (self.isActive) valuesTimeline.play();
+        else valuesTimeline.pause();
       },
     });
     valuesTimeline
@@ -356,6 +352,8 @@ function RouteComponent() {
         ease: "power3.inOut",
       }, "<")
       .to({}, { duration: valueHoldDuration });
+    });
+    return () => media.revert();
   })
   return (
     <>
@@ -364,20 +362,41 @@ function RouteComponent() {
       <img
         ref={stickyMountainRef}
         src="/about-mountain-2.webp"
+        srcSet="/about-mountain-2-2048.webp 2048w, /about-mountain-2.webp 3925w"
+        sizes="252.43vw"
+        width={3925}
+        height={3365}
         alt=""
         loading="eager"
+        decoding="async"
         className="pointer-events-none fixed left-0 top-0 z-0 max-w-none opacity-0"
       />
           <main className="relative z-[1]">
         <section data-bg-section={ABOUT_1_SECTION} className="relative aspect-1440/1024 w-full overflow-visible @container">
           <h1 className='absolute font-triplex font-bold left-[8.33%] top-[19.53%] text-white text-[5.69cqw]'>About <span className='text-[9.93cqw]'>SAI</span></h1>
           <div ref={mountainRef} className="pointer-events-none absolute z-2 right-[-110%] top-[16%] w-[252.43%]">
-            <img ref={mountain1ImageRef} src="/about-mountain.webp" className="w-full" alt="" />
+            <img
+              ref={mountain1ImageRef}
+              src="/about-mountain.webp"
+              srcSet="/about-mountain-2048.webp 2048w, /about-mountain.webp 3923w"
+              sizes="252.43vw"
+              width={3923}
+              height={3369}
+              className="w-full"
+              alt=""
+              loading="eager"
+              decoding="async"
+            />
             <img
               ref={mountain2ImageRef}
               src="/about-mountain-2.webp"
+              srcSet="/about-mountain-2-2048.webp 2048w, /about-mountain-2.webp 3925w"
+              sizes="252.43vw"
+              width={3925}
+              height={3365}
               className="absolute left-0 top-0 w-full opacity-0"
               loading="eager"
+              decoding="async"
               alt=""
             />
           </div>
@@ -459,7 +478,10 @@ function RouteComponent() {
           <img
             ref={milestoneImageRef}
             src="/about-milestone.webp"
+            width={6557}
+            height={731}
             alt="Sekolah Alam Indonesia milestones from 1999 to 2025"
+            decoding="async"
             className="absolute left-[8.39%] top-[25%] z-10 w-[400.35%] max-w-none"
           />
         </section>

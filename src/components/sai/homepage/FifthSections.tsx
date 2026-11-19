@@ -1,15 +1,15 @@
-import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { FifthCarousel } from "#/components/sai/homepage/FifthCarousel";
+import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function FifthSections() {
   const fifthSectionsRef = useRef(null);
 
-  useGSAP(() => {
+  useMotionSafeGSAP(() => {
     ScrollTrigger.create({
       trigger: fifthSectionsRef.current,
       start: "top top",

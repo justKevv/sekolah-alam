@@ -1,7 +1,7 @@
-import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,7 +63,7 @@ const px = (n: number) => () => (window.innerWidth * n) / DESIGN_WIDTH;
 export default function FourthSections() {
   const leafRef = useRef(null);
 
-  useGSAP(() => {
+  useMotionSafeGSAP(() => {
     gsap.fromTo(
       leafRef.current,
       { y: px(300) },
