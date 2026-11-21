@@ -3,9 +3,9 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import type { ComponentProps } from "react";
 import ContentDetailLayout from "#/components/sai/ContentDetailLayout";
+import MediaEmbed from "#/components/sai/MediaEmbed";
 import Navbar from "#/components/sai/Navbar";
 import NotFoundMessage from "#/components/sai/NotFoundMessage";
-import SpotifyEmbed from "#/components/sai/SpotifyEmbed";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
 import { slugify } from "#/lib/slugify";
@@ -132,7 +132,7 @@ function KaryaDetailPage() {
 											{index + 1}. {karya.title}
 										</p>
 									)}
-									{karya.link && <SpotifyEmbed link={karya.link} />}
+									{karya.link && <MediaEmbed link={karya.link} />}
 								</div>
 							))}
 						</div>
