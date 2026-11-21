@@ -415,7 +415,7 @@ function FundamentalConceptPage() {
 			<div className="w-full flex justify-center px-4 sm:px-6 md:px-8 lg:px-20">
 				<div className="max-w-360 w-full mx-auto flex flex-col lg:flex-row justify-center pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20">
 					{/* Sidebar Menu - Responsive */}
-					<div className="px-4 sm:px-6 pb-6 sm:pb-8 md:pl-10 md:pr-15 md:pb-6">
+					<div className="px-4 sm:px-6 pb-6 sm:pb-8 md:pl-10 md:pr-15 md:pb-6 lg:sticky lg:top-24 lg:self-start">
 						<div className="w-full lg:w-52 px-3 sm:px-4 py-4 sm:py-5 md:py-6 bg-[#EFF1EE] rounded-xl sm:rounded-2xl flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
 							<div className="self-stretch flex flex-col justify-start items-start gap-2 md:gap-3">
 								{menuItems.map((item) => (
