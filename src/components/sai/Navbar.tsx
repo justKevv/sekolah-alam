@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import SiteLink from "#/components/sai/SiteLink";
-import { type NavItem, navItems } from "#/data/navigation";
+import { getNavItems, type NavItem } from "#/data/navigation";
 import { dispatchNavSubitemSelection } from "#/lib/navigationSubitem";
 import * as m from "#/paraglide/messages";
+import { getLocale, setLocale } from "#/paraglide/runtime";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const hasDropdown = (item?: NavItem) => Boolean(item?.dropdownItems?.length);
@@ -158,7 +159,8 @@ export default function Navbar({
 	svgStrokeColor = "white",
 	svgStrokeColorActive = "#404040",
 }: NavbarProps) {
-	const [lang, setLang] = useState("ID");
+	const lang = getLocale() === "en" ? "EN" : "ID";
+	const navItems = getNavItems();
 	const [hoveredItem, setHoveredItem] = useState<number | null>(null);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const [expandedMobileItem, setExpandedMobileItem] = useState<number | null>(
@@ -297,7 +299,7 @@ export default function Navbar({
 						activeTextColor={activeTextColor}
 						svgStrokeColor={svgStrokeColor}
 						svgStrokeColorActive={svgStrokeColorActive}
-						onToggle={() => setLang(lang === "ID" ? "EN" : "ID")}
+						onToggle={() => setLocale(lang === "ID" ? "en" : "id")}
 					/>
 					<button
 						type="button"
