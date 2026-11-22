@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import SiteLink from "#/components/sai/SiteLink";
+import * as m from "#/paraglide/messages";
 
 interface CustomButtonProps {
 	text?: string;
@@ -11,7 +12,7 @@ interface CustomButtonProps {
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
-	text = "Selengkapnya",
+	text,
 	color = "#0ea5e9",
 	onClick,
 	className = "",
@@ -30,7 +31,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 				data-layer="Selengkapnya"
 				className="Selengkapnya text-center justify-start text-white text-md font-bold font-formata leading-tight"
 			>
-				{children ?? text}
+				{children ?? text ?? m.selengkapnya()}
 			</div>
 		</SiteLink>
 	);

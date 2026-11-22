@@ -3,6 +3,7 @@ import { memo } from "react";
 import { ParallaxProvider } from "react-scroll-parallax";
 import CustomButton from "#/components/sai/CustomButton";
 import StableParallax from "#/components/sai/StableParallax";
+import * as m from "#/paraglide/messages";
 
 const PARALLAX_SPEEDS = [10, 15, 20, 15, 10];
 
@@ -269,7 +270,7 @@ export default function HomeCardsSection({ posts }: { posts: FeaturedPost[] }) {
   
    				<StableParallax speed={middleSpeed}>
    					<CustomButton
-  						text="Selengkapnya"
+  						text={m.selengkapnya()}
   						className=""
   						color="var(--color-custom-hijau-SAI-500)"
   						href="/insight-&-solution/inspirasi"

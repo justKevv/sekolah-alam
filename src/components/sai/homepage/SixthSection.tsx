@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import { useRef } from "react";
 import CustomButton from "#/components/sai/CustomButton";
 import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
+import * as m from "#/paraglide/messages";
 
 const DESIGN_WIDTH = 1440;
 const px = (n: number) => () => (window.innerWidth * n) / DESIGN_WIDTH;
@@ -64,7 +65,7 @@ export function SixthSection({ communityImages }: { communityImages: string[] })
           </h1>
           <p className="font-formata text-[1.319cqw] max-w-[71.11cqw]">Ruang tumbuh bersama bagi anak, orang tua, guru, dan alam. Setiap langkah adalah kolaborasi, setiap kegiatan adalah pengalaman, dan setiap interaksi menumbuhkan kepedulian. Kami percaya pendidikan sejati lahir dari kebersamaan, dari tangan-tangan yang saling menguatkan, hingga terwujud generasi yang berkarakter, peduli, dan siap memberi arti.</p>
           <CustomButton
-            text="Selengkapnya"
+            text={m.selengkapnya()}
             className="z-4"
             color="var(--color-custom-purple)"
             href="/collaborations/lokus-sai"

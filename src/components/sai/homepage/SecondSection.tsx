@@ -5,6 +5,7 @@ import { ParallaxProvider } from "react-scroll-parallax";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import StableParallax from "#/components/sai/StableParallax";
 import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
+import * as m from "#/paraglide/messages";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -337,14 +338,10 @@ export function SecondSection() {
               </h1>
               <p className="font-formata text-[1.77cqw] font-bold">“It takes a village to raise a child”</p>
               <p className="font-formata text-[1.33cqw] max-w-[85.7%]">
-                Kami percaya bahwa tumbuh kembang anak secara optimal hanya mungkin terjadi{" "}
-                <span className="font-bold">
-                  ketika ada ekosistem kebaikan yang dibangun dan dijaga bersama—oleh sekolah, rumah, dan komunitas.
-                </span>
+                {m.home_second_body()}{" "}
+                <span className="font-bold">{m.home_second_highlight()}</span>
               </p>
-              <CustomButton href="/about" className="w-fit" color="var(--color-custom-jingga-SAI-500)">
-                Selengkapnya
-              </CustomButton>
+              <CustomButton href="/about" className="w-fit" color="var(--color-custom-jingga-SAI-500)" />
             </div>
           </StableParallax>
 

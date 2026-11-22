@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ParallaxProvider } from "react-scroll-parallax";
 import { scheduleScrollTriggerRefresh } from "#/hooks/useScrollTriggerRefresh";
 import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
+import * as m from "#/paraglide/messages";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -275,12 +276,10 @@ export function ThirdSection() {
           <div className="flex flex-col font-formata gap-[0.71cqw]">
             <p className="font-bold text-[1.77cqw]">“Real Life Experience”</p>
             <p className="text-[1.33cqw] max-w-[39.67cqw]">
-              Kami tidak sekadar mengenalkan angka dan huruf, tapi juga nilai dan makna. Di Sekolah Alam Indonesia, kami menyiapkan anak-anak menjadi{" "}
-              <span className="font-bold">pemimpin masa depan yang peduli, tangguh, dan siap menghadapi dunia.</span>
+              {m.home_third_body()}{" "}
+              <span className="font-bold">{m.home_third_highlight()}</span>
             </p>
-            <CustomButton href="/belief-&-thinking/school-curriculum" className="w-fit" color="var(--color-custom-biru-SAI-500)">
-              Selengkapnya
-            </CustomButton>
+            <CustomButton href="/belief-&-thinking/school-curriculum" className="w-fit" color="var(--color-custom-biru-SAI-500)" />
           </div>
         </div>
       </div>
