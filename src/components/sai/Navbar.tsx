@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import SiteLink from "#/components/sai/SiteLink";
 import { type NavItem, navItems } from "#/data/navigation";
 import { dispatchNavSubitemSelection } from "#/lib/navigationSubitem";
+import * as m from "#/paraglide/messages";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const hasDropdown = (item?: NavItem) => Boolean(item?.dropdownItems?.length);
@@ -302,7 +303,7 @@ export default function Navbar({
 						type="button"
 						className={`ml-3 inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current xl:hidden ${mobileMenuOpen || hasActiveDropdown ? "text-neutral-800 hover:bg-neutral-100" : "text-white hover:bg-white/10"}`}
 						aria-label={
-							mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+							mobileMenuOpen ? m.close_navigation_menu() : m.open_navigation_menu()
 						}
 						aria-expanded={mobileMenuOpen}
 						aria-controls="mobile-navigation"
