@@ -57,7 +57,7 @@ export default function LanguageSwitcher({
 					/>
 				</svg>
 				<span
-					className={`font-formata text-base font-normal leading-normal transition-colors duration-300 xl:text-[1.11cqw] ${active ? textColor : activeTextColor}`}
+					className={`inline-block w-[2.5ch] text-center font-formata text-base font-normal leading-normal transition-colors duration-300 xl:text-[1.11cqw] ${active ? textColor : activeTextColor}`}
 				>
 					{language}
 				</span>
