@@ -1,4 +1,5 @@
 import SiteLink from "#/components/sai/SiteLink";
+import * as m from "#/paraglide/messages";
 
 export default function Footer() {
 	return (
@@ -13,7 +14,7 @@ export default function Footer() {
 							<ul className="flex flex-col gap-3 font-normal opacity-80">
 								<li>
 									<SiteLink href="/about" className="hover:underline">
-										Visi Misi
+										{m.footer_visi_misi()}
 									</SiteLink>
 								</li>
 								<li>
@@ -41,7 +42,7 @@ export default function Footer() {
 										href="/insight-&-solution/inspirasi"
 										className="hover:underline"
 									>
-										Berita
+										{m.nav_berita()}
 									</SiteLink>
 								</li>
 								<li>
@@ -49,7 +50,7 @@ export default function Footer() {
 										href="/insight-&-solution/inspirasi"
 										className="hover:underline"
 									>
-										Artikel
+										{m.nav_artikel()}
 									</SiteLink>
 								</li>
 								<li>
@@ -57,7 +58,7 @@ export default function Footer() {
 										href="/insight-&-solution/inspirasi"
 										className="hover:underline"
 									>
-										Opini
+										{m.nav_opini()}
 									</SiteLink>
 								</li>
 								<li>
@@ -84,7 +85,7 @@ export default function Footer() {
 										href="/impactful-actions/program"
 										className="hover:underline"
 									>
-										Program Pembelajaran
+										{m.footer_program_pembelajaran()}
 									</SiteLink>
 								</li>
 								<li>
@@ -92,7 +93,7 @@ export default function Footer() {
 										href="/impactful-actions/kegiatan"
 										className="hover:underline"
 									>
-										Kegiatan Komunitas
+										{m.footer_kegiatan_komunitas()}
 									</SiteLink>
 								</li>
 								<li>
@@ -100,7 +101,7 @@ export default function Footer() {
 										href="/impactful-actions/karya"
 										className="hover:underline"
 									>
-										Karya-Karya SAI
+										{m.footer_karya()}
 									</SiteLink>
 								</li>
 								<li>
@@ -109,7 +110,7 @@ export default function Footer() {
 										target="_blank"
 										className="hover:underline"
 									>
-										Wakaf, ZIS
+										{m.footer_wakaf()}
 									</SiteLink>
 								</li>
 							</ul>
@@ -124,7 +125,7 @@ export default function Footer() {
 										href="/belief-&-thinking/fundamental-concept"
 										className="hover:underline"
 									>
-										Konsep Pendidikan
+										{m.footer_konsep_pendidikan()}
 									</SiteLink>
 								</li>
 								<li>
@@ -132,7 +133,7 @@ export default function Footer() {
 										href="/belief-&-thinking/school-curriculum"
 										className="hover:underline"
 									>
-										Kurikulum Sekolah
+										{m.footer_kurikulum_sekolah()}
 									</SiteLink>
 								</li>
 								<li>
@@ -140,7 +141,7 @@ export default function Footer() {
 										href="/belief-&-thinking/fundamental-concept"
 										className="hover:underline"
 									>
-										Manajemen Sekolah
+										{m.footer_manajemen_sekolah()}
 									</SiteLink>
 								</li>
 								<li>
@@ -148,7 +149,7 @@ export default function Footer() {
 										href="/belief-&-thinking/quality-standard"
 										className="hover:underline"
 									>
-										Standar Kualitas
+										{m.footer_standar_kualitas()}
 									</SiteLink>
 								</li>
 							</ul>
@@ -164,7 +165,7 @@ export default function Footer() {
 									href="/school-of-life/psb"
 									className="hover:underline"
 								>
-									Penerimaan Siswa Baru
+									{m.footer_penerimaan_siswa_baru()}
 								</SiteLink>
 							</li>
 							<li>
@@ -323,7 +324,7 @@ export default function Footer() {
 					{/* Column 5 */}
 					<div className="flex flex-col gap-8">
 						<div className="flex flex-col gap-4">
-							<h3 className="text-base font-bold text-white">Unit Usaha</h3>
+							<h3 className="text-base font-bold text-white">{m.nav_unit_usaha()}</h3>
 							<ul className="flex flex-col gap-3 font-normal opacity-80">
 								<li>
 									<SiteLink
@@ -369,7 +370,7 @@ export default function Footer() {
 										href="/lets-jump/guru-yang-menginspirasi"
 										className="hover:underline"
 									>
-										Guru Inspirator
+										{m.footer_guru_inspirator()}
 									</SiteLink>
 								</li>
 								{/*<li><SiteLink href="/lets-jump/orang-tua-peduli" className="hover:underline">Orang Tua Peduli</SiteLink></li>
@@ -404,7 +405,7 @@ export default function Footer() {
 						</div>
 
 						<div className="flex items-center gap-4">
-							<span className="opacity-80">Follow:</span>
+							<span className="opacity-80">{m.footer_follow()}</span>
 							<div className="flex gap-4">
 								<a
 									href="#"
