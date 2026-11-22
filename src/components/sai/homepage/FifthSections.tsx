@@ -3,6 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { FifthCarousel } from "#/components/sai/homepage/FifthCarousel";
 import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
+import * as m from "#/paraglide/messages";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,10 +44,7 @@ export function FifthSections() {
         </div>
       
         <p className="font-formata text-white text-[1.5cqw] max-w-[31cqw]">
-          Sekolah Alam Indonesia dalam angka adalah jejak nyata generasi yang
-          menuliskan kepeduliannya lewat aksi menjaga alam hari ini demi masa depan,
-          menumbuhkan kesadaran, dan merawat semesta sebagai warisan berharga bagi
-          peradaban yang mulia.
+          {m.home_numbers_body()}
         </p>
       </div>
       <FifthCarousel

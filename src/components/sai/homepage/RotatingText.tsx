@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "#/hooks/usePrefersReducedMotion";
-
-const groups = [
-  { id: "dream", title: ["Sekolah", "Impian"], subtitle: "Kebaikan Bagi Seluruh Alam" },
-  { id: "experience", title: ["Real life", "Experience"], subtitle: "Within Community" },
-];
-
+import * as m from "#/paraglide/messages";
 
 const HEADER_COLORS = ["text-custom-jingga-SAI-500", "text-custom-hijau-SAI-500"];
 
 export function RotatingGroups() {
+  const groups = [
+    { id: "dream", title: [m.home_rotating_dream_1(), m.home_rotating_dream_2()], subtitle: m.home_rotating_dream_subtitle() },
+    { id: "experience", title: ["Real life", "Experience"], subtitle: "Within Community" },
+  ];
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();

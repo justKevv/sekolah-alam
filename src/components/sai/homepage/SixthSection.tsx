@@ -63,7 +63,7 @@ export function SixthSection({ communityImages }: { communityImages: string[] })
           <h1 className="max-w-[53.33cqw] leading-[6.94cqw] font-triplex text-[4.79cqw] font-bold">
             THE <span className="text-[9.93cqw]">COMMUNITY</span>
           </h1>
-          <p className="font-formata text-[1.319cqw] max-w-[71.11cqw]">Ruang tumbuh bersama bagi anak, orang tua, guru, dan alam. Setiap langkah adalah kolaborasi, setiap kegiatan adalah pengalaman, dan setiap interaksi menumbuhkan kepedulian. Kami percaya pendidikan sejati lahir dari kebersamaan, dari tangan-tangan yang saling menguatkan, hingga terwujud generasi yang berkarakter, peduli, dan siap memberi arti.</p>
+          <p className="font-formata text-[1.319cqw] max-w-[71.11cqw]">{m.home_community_body()}</p>
           <CustomButton
             text={m.selengkapnya()}
             className="z-4"

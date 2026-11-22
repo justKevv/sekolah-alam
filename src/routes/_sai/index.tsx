@@ -18,6 +18,7 @@ import FourthSections from "#/components/sai/homepage/FourthSections";
 import { FifthSections } from "#/components/sai/homepage/FifthSections";
 import { SixthSection } from "#/components/sai/homepage/SixthSection";
 import { useScrollTriggerRefresh } from "#/hooks/useScrollTriggerRefresh";
+import * as m from "#/paraglide/messages";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +63,7 @@ const getFeaturedPosts = createServerFn({ method: "GET" }).handler(async () => {
 
   while (posts.length < SLOT_COUNT) {
     posts.push({
-      title: "Coming Soon",
+      title: m.home_coming_soon(),
       image: PLACEHOLDER_IMAGE,
       type: "default",
       slug: "#",

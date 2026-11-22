@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { useMotionSafeGSAP } from "#/hooks/useMotionSafeGSAP";
+import * as m from "#/paraglide/messages";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,11 +96,7 @@ export default function FourthSections() {
       {/* Box was max-w-5xl (1024px) centred = 71.11% wide, starting at 14.44%. */}
       <div className="absolute left-[14.44%] top-1/2 z-5 flex h-fit w-[71.11%] -translate-y-1/2 flex-col items-center justify-center gap-[1.11cqw] text-white">
         <h1 className="text-center font-formata text-[1.32cqw]">
-          Perjalanan pendidikan dirangkai secara utuh dan bermakna. Setiap
-          jenjang pendidikan Sekolah Alam Indonesia adalah proses
-          menumbuhkan generasi berkarakter, berdaya, dan siap menorehkan
-          jejak bagi dunia. Mempersiapkan anak bukan hanya untuk hari ini,
-          melainkan untuk masa depan yang penuh tantangan.
+          {m.home_fourth_body()}
         </h1>
         <DeferredJourneyCards />
       </div>

@@ -3,6 +3,7 @@ import { ParallaxProvider } from "react-scroll-parallax";
 import { RotatingGroups } from "#/components/sai/homepage/RotatingText";
 import StableParallax from "#/components/sai/StableParallax";
 import { usePrefersReducedMotion } from "#/hooks/usePrefersReducedMotion";
+import * as m from "#/paraglide/messages";
 
 export function MainVideo() {
   const [isMuted, setIsMuted] = useState(true);
@@ -51,7 +52,7 @@ export function MainVideo() {
       </div>
       <button
         type="button"
-        aria-label={isMuted ? "Turn video sound on" : "Turn video sound off"}
+        aria-label={isMuted ? m.home_sound_on() : m.home_sound_off()}
         className="absolute bottom-[25%] right-[1.94%] z-34 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-[0.83cqw] transition-all duration-200 group"
         onClick={() => setIsMuted(!isMuted)}
       >

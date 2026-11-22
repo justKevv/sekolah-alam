@@ -109,7 +109,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					<div className="absolute bottom-[5.5%] w-full transition-all duration-500 group-hover:bottom-[45%] flex flex-col items-center">
 						<ArrowIcon />
 						<p className="font-formata font-medium leading-[1.16] text-[1.39cqw] line-clamp-2 text-center text-white w-[80%] mx-auto">{post.title}</p>
-						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : "Lihat Selengkapnya"}</p>
+						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : m.home_lihat_selengkapnya()}</p>
 					</div>
 				</div>
 			)}
@@ -143,7 +143,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					<div className="absolute bottom-[5.5%] w-full transition-all duration-500 group-hover:bottom-[45%] flex flex-col items-center">
 						<ArrowIcon />
 						<p className="font-formata font-medium leading-[1.16] text-[1.39cqw] line-clamp-2 text-center text-white w-[80%] mx-auto">{post.title}</p>
-						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : "Lihat Selengkapnya"}</p>
+						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : m.home_lihat_selengkapnya()}</p>
 					</div>
 				</div>
 			)}
@@ -165,7 +165,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					<div className="absolute bottom-[5.5%] w-full transition-all duration-500 group-hover:bottom-[45%] flex flex-col items-center">
 						<ArrowIcon />
 						<p className="font-formata font-medium leading-[1.16] text-[1.39cqw] line-clamp-2 text-center text-white w-[80%] mx-auto">{post.title}</p>
-						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : "Lihat Selengkapnya"}</p>
+						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : m.home_lihat_selengkapnya()}</p>
 					</div>
 				</div>
 			)}
@@ -196,7 +196,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					<div className="absolute bottom-[5.5%] w-full transition-all duration-500 group-hover:bottom-[45%] flex flex-col items-center">
 						<ArrowIcon color="#07294A" />
 						<p className="font-formata font-medium leading-[1.16] text-[1.39cqw] line-clamp-2 text-center text-white transition-colors duration-500 group-hover:text-[#07294a] w-[85%] mx-auto">{post.title}</p>
-						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-[#07294a] opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : "Lihat Selengkapnya"}</p>
+						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-[#07294a] opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : m.home_lihat_selengkapnya()}</p>
 					</div>
 				</div>
 			)}
@@ -227,7 +227,7 @@ const CardItem = memo(({ post, index }: { post: FeaturedPost; index: number }) =
 					<div className="absolute bottom-[5.5%] w-full transition-all duration-500 group-hover:bottom-[45%] flex flex-col items-center">
 						<ArrowIcon />
 						<p className="font-formata font-medium leading-[1.16] text-[1.39cqw] line-clamp-2 text-center text-white w-[85%] mx-auto">{post.title}</p>
-						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : "Lihat Selengkapnya"}</p>
+						<p className="font-formata mt-[0.56cqw] text-[0.97cqw] text-center text-nowrap text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">{post.isPlaceholder ? "\u00a0" : m.home_lihat_selengkapnya()}</p>
 					</div>
 				</div>
 			)}
