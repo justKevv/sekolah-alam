@@ -9,6 +9,7 @@ import { sanityClient, urlFor } from "#/lib/sanity/client";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from '@gsap/react';
+import * as m from "#/paraglide/messages";
 import { useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -428,41 +429,41 @@ function RouteComponent() {
             <div ref={orangeValuesRef} className="absolute inset-0">
               <div className="absolute top-[23.44%] right-[33.33%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-jingga-SAI-600">Integrity</h2>
-                <p className="text-[1.59cqw]">Konsisten terhadap nilai-nilai kebenaran</p>
+                <p className="text-[1.59cqw]">{m.about_integrity()}</p>
               </div>
               <div className="absolute top-[35.16%] right-[43.06%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-jingga-SAI-600">Maturity</h2>
-                <p className="max-w-[31.11cqw] text-[1.59cqw]">Menunjukan kematangan secara mental, emosional, sosial dan spiritual</p>
+                <p className="max-w-[31.11cqw] text-[1.59cqw]">{m.about_maturity()}</p>
               </div>
               <div className="absolute top-[54.69%] right-[52.78%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-jingga-SAI-600">Accountability</h2>
-                <p className="max-w-[35.56cqw] text-[1.59cqw]">Bertanggung jawab dan profesional dalam setiap aktivitas</p>
+                <p className="max-w-[35.56cqw] text-[1.59cqw]">{m.about_accountability()}</p>
               </div>
               <div className="absolute top-[75.13%] right-[54.33%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-jingga-SAI-600">Nature-Savvy</h2>
-                <p className="max-w-[35.56cqw] text-[1.59cqw]">Peka dan peduli terhadap alam semesta</p>
+                <p className="max-w-[35.56cqw] text-[1.59cqw]">{m.about_nature_savvy()}</p>
               </div>
             </div>
             <div ref={greenValuesRef} className="absolute inset-0">
               <div className="absolute top-[16.44%] right-[29.33%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-hijau-SAI-600">Influential</h2>
-                <p className="max-w-[35.55cqw] text-[1.59cqw]">Memiliki kekuatan untuk mempengaruhi orang lain</p>
+                <p className="max-w-[35.55cqw] text-[1.59cqw]">{m.about_influential()}</p>
               </div>
               <div className="absolute top-[30.16%] right-[33.06%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-hijau-SAI-600">Humble</h2>
-                <p className="max-w-[31.11cqw] text-[1.59cqw]">Rendah hati dan memuliakan orang lain</p>
+                <p className="max-w-[31.11cqw] text-[1.59cqw]">{m.about_humble()}</p>
               </div>
               <div className="absolute top-[42.16%] right-[44.06%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-hijau-SAI-600">Sociopreneurial</h2>
-                <p className="text-[1.59cqw]">Berjiwa kewirausahaan yang berdampak sosial</p>
+                <p className="text-[1.59cqw]">{m.about_sociopreneurial()}</p>
               </div>
               <div className="absolute top-[54.69%] right-[50.78%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-hijau-SAI-600">Agile</h2>
-                <p className="max-w-[35.56cqw] text-[1.59cqw]">Tangkas menyesuaikan diri dalam menghadapi tantangan kehidupan nyata</p>
+                <p className="max-w-[35.56cqw] text-[1.59cqw]">{m.about_agile()}</p>
               </div>
               <div className="absolute top-[73.13%] right-[54.33%] text-right font-formata">
                 <h2 className="text-[2.29cqw] font-medium text-custom-hijau-SAI-600">Novelty</h2>
-                <p className="max-w-[35.56cqw] text-[1.59cqw]">Kreatif dan inovatif dalam berpikir dan bertindak</p>
+                <p className="max-w-[35.56cqw] text-[1.59cqw]">{m.about_novelty()}</p>
               </div>
             </div>
           </div>
