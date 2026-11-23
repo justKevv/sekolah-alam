@@ -15,7 +15,7 @@ const config = defineConfig({
     paraglideVitePlugin({
       project: './project.inlang',
       outdir: './src/paraglide',
-      strategy: ['cookie', 'baseLocale'],
+      strategy: ['url', 'cookie', 'preferredLanguage', 'baseLocale'],
     }),
     cloudflare({ viteEnvironment: { name: 'ssr' } }),
     tailwindcss(),
