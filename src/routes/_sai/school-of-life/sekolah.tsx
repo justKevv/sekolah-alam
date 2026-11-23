@@ -2,10 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useRef } from "react";
 import Navbar from "#/components/sai/Navbar";
 import SiteLink from "#/components/sai/SiteLink";
+import * as m from "#/paraglide/messages";
 
 export const Route = createFileRoute("/_sai/school-of-life/sekolah")({
 	head: () => ({
-		meta: [{ title: "Sekolah | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.nav_sekolah()} | Sekolah Alam Indonesia` }],
 	}),
 	component: SekolahPage,
 });
@@ -35,6 +36,7 @@ function SekolahPage() {
 		<div className="w-full min-h-screen flex flex-col">
 			<Navbar
 				color="bg-white"
+				svgStrokeColor = "black"
 				opacity={100}
 				activeTextColor="text-neutral-900"
 			/>
@@ -42,7 +44,7 @@ function SekolahPage() {
 			<div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 lg:pt-32 flex flex-col justify-center items-center gap-10">
 				<div className="w-full flex flex-col justify-start items-start gap-4">
 					<div className="w-full text-neutral-600 text-2xl sm:text-3xl font-medium font-formata leading-8">
-						Sekolah
+						{m.nav_sekolah()}
 					</div>
 					<div className="w-full inline-flex justify-start items-start gap-2">
 						<div data-svg-wrapper className="relative shrink-0">
@@ -83,7 +85,7 @@ function SekolahPage() {
 							</svg>
 						</div>
 						<div className="text-neutral-700 text-sm sm:text-base font-normal font-formata leading-6">
-							24 Januari 2026, 13:02
+							{m.sekolah_date()}
 						</div>
 					</div>
 				</div>
@@ -92,42 +94,33 @@ function SekolahPage() {
 			<div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 				<div className="flex flex-col justify-start items-start gap-6 p-6">
 					<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
-						In-Situ
+						{m.sekolah_in_situ_title()}
 					</div>
 					<div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
-						Pendekatan in-situ berarti setiap Sekolah Alam berkembang sesuai
-						dengan konteks dan kebutuhan lingkungannya. Kami percaya, setiap
-						daerah memiliki karakter unik yang menjadi sumber belajar — dari
-						budaya lokal, alam sekitar, hingga potensi komunitasnya.
+						{m.sekolah_in_situ_body()}
 					</div>
 				</div>
 				<div className="flex flex-col justify-start items-start gap-6 p-6">
 					<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
-						Otonomi
+						{m.sekolah_autonomy_title()}
 					</div>
 					<div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
-						Setiap unit Sekolah Alam memiliki kewenangan untuk mengembangkan
-						kurikulum, program, dan budaya belajar sesuai nilai dasar Sekolah
-						Alam Indonesia. Kemandirian ini memungkinkan setiap unit tumbuh
-						secara organik, berakar pada lingkungan dan komunitasnya sendiri.
+						{m.sekolah_autonomy_body()}
 					</div>
 				</div>
 				<div className="flex flex-col justify-start items-start gap-6 p-6 md:col-span-2 lg:col-span-1">
 					<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
-						Otoritas Tertinggi: Dewan Sekolah
+						{m.sekolah_authority_title()}
 					</div>
 					<div className="w-full text-neutral-600 text-base sm:text-lg font-normal font-formata leading-7">
-						Kebijakan dan arah pengembangan Sekolah Alam Indonesia berada di
-						bawah Dewan Sekolah, sebuah lembaga kolektif yang memastikan seluruh
-						unit berjalan selaras dengan filosofi, visi, dan prinsip pendidikan
-						Sekolah Alam.
+						{m.sekolah_authority_body()}
 					</div>
 				</div>
 			</div>
 
 			<div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-10 flex flex-col justify-start items-start gap-6">
 				<div className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
-					Unit Sekolah Alam Indonesia
+					{m.sekolah_units_title()}
 				</div>
 				<div className="w-full relative aspect-[1200/457] max-h-[457px]">
 					<div className="self-stretch h-[457.30px] relative">
