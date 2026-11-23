@@ -1,4 +1,5 @@
 import PageHeaderCurriculum from "#/components/sai/PageHeaderCurriculum";
+import * as m from "#/paraglide/messages";
 
 export default function KbtkCurriculum() {
 	return (
@@ -27,63 +28,59 @@ export default function KbtkCurriculum() {
 				}
 			>
 				<div className="w-[670px] inline-flex flex-col justify-start items-start z-10 ml-20 gap-10">
- 					<div className="self-stretch flex flex-col justify-start items-start gap-2">
+					<div className="self-stretch flex flex-col justify-start items-start gap-2">
 						<div className="self-stretch justify-start whitespace-nowrap text-white text-7xl font-bold font-triplex leading-[114.84px]">
- 							Kurikulum SAI KB TK
+							{m.cur_kbtk_title()}
 						</div>
 						<div className="self-stretch justify-start whitespace-nowrap text-white text-3xl font-normal font-formata leading-10">
- 							Tuntas Motorik dan Siap Belajar
+							{m.cur_kbtk_subtitle()}
 						</div>
- 					</div>
- 					<div className="w-[588px] p-6 bg-white rounded-2xl outline-2 -outline-offset-2 inline-flex justify-center items-center gap-2.5">
+					</div>
+					<div className="w-[588px] p-6 bg-white rounded-2xl outline-2 -outline-offset-2 inline-flex justify-center items-center gap-2.5">
 						<div className="flex-1 justify-start">
- 							<span className="text-neutral-700 text-base font-normal font-formata leading-6">
-								Di Sekolah Alam Indonesia (SAI), masa usia dini dipandang
-								sebagai fase emas yang penuh potensi dan rasa ingin tahu. Karena
-								itu, pembelajaran di Kelompok Bermain dan Taman Kanak-Kanak
-								(KBTK) dirancang untuk merangsang seluruh aspek perkembangan
-								anak—fisik, emosi, sosial, dan kognitif—melalui{" "}
- 							</span>
- 							<span className="text-neutral-700 text-base font-medium font-formata leading-5">
-								dunia bermain yang bermakna
- 							</span>
- 							<span className="text-neutral-700 text-base font-normal font-formata leading-6">
+							<span className="text-neutral-700 text-base font-normal font-formata leading-6">
+								{m.cur_kbtk_header_p1()}
+							</span>
+							<span className="text-neutral-700 text-base font-medium font-formata leading-5">
+								{" "}
+								{m.cur_kbtk_header_bold()}
+							</span>
+							<span className="text-neutral-700 text-base font-normal font-formata leading-6">
 								.<br />
 								<br />
- 							</span>
- 							<span className="text-neutral-700 text-base font-medium font-formata leading-5">
-								&quot;Mainku bukan main-main&quot;`
- 							</span>
- 							<span className="text-neutral-700 text-base font-normal font-formata leading-6">
-								: setiap kegiatan bermain adalah ruang belajar, dan setiap
-								pengalaman adalah peluang tumbuh.
- 							</span>
+							</span>
+							<span className="text-neutral-700 text-base font-medium font-formata leading-5">
+								{m.cur_kbtk_header_quote()}
+							</span>
+							<span className="text-neutral-700 text-base font-normal font-formata leading-6">
+								{m.cur_kbtk_header_p2()}
+							</span>
 						</div>
- 					</div>
+					</div>
 				</div>
 				<div className="w-[668.31px] h-[654.86px] right-0 relative mt-100 mr-0">
- 					<img
+					<img
 						width={80}
 						height={96}
 						alt="ki"
 						className="size-96 left-[365.14px] object-cover top-[5px] absolute origin-top-left rotate-[9.88deg] rounded-2xl border-[12px] border-white"
 						src="/kurikulum/header-saitk-2.jpg"
- 					/>
- 					<div className="size-64 left-[159px] top-0 absolute bg-custom-jingga-SAI-100 rounded-full" />
- 					<img
+					/>
+					<div className="size-64 left-[159px] top-0 absolute bg-custom-jingga-SAI-100 rounded-full" />
+					<img
 						width={80}
 						height={96}
 						alt="8f=dfkjsh"
 						className="w-86 h-auto left-0 top-[231px] absolute origin-top-left rotate-[-14.59deg] rounded-2xl border-[12px] border-white"
 						src="/kurikulum/header-saitk-1.jpg"
- 					/>
- 					<img
+					/>
+					<img
 						width={187}
 						height={182}
 						alt=""
 						className="left-[196px] top-[26px] absolute"
 						src="/kbtk.svg"
- 					/>
+					/>
 				</div>
 			</PageHeaderCurriculum>
 
@@ -100,29 +97,19 @@ export default function KbtkCurriculum() {
 						/>
 						<div className="flex-1 py-10 inline-flex flex-col justify-center items-start gap-6">
 							<div className="self-stretch justify-start text-white text-3xl font-medium font-formata leading-8">
-								Filosofi Kurikulum SAI KBTK
+								{m.cur_kbtk_filosofi_title()}
 							</div>
 							<div className="self-stretch justify-start">
 								<span className="text-white text-base font-normal font-formata leading-6">
-									Kurikulum KB SAI TK disusun untuk memfasilitasi perkembangan
-									anak secara holistik dan personal, dengan prinsip:
+									{m.cur_kbtk_filosofi_intro()}
 									<br />
 									<br />
 								</span>
 								<ul className="text-white text-base font-normal font-formata leading-6 list-disc pl-6 space-y-2">
-									<li>
-										Anak adalah individu unik yang belajar melalui interaksi
-										langsung dengan lingkungan.
-									</li>
-									<li>Bermain adalah cara alami anak untuk memahami dunia.</li>
-									<li>
-										Guru berperan sebagai pengamat aktif dan fasilitator
-										pembelajaran, bukan pengisi pengetahuan semata.
-									</li>
-									<li>
-										Lingkungan belajar didesain sebagai ruang yang kaya
-										stimulasi dan mendorong eksplorasi bebas namun terarah.
-									</li>
+									<li>{m.cur_kbtk_filosofi_li1()}</li>
+									<li>{m.cur_kbtk_filosofi_li2()}</li>
+									<li>{m.cur_kbtk_filosofi_li3()}</li>
+									<li>{m.cur_kbtk_filosofi_li4()}</li>
 								</ul>
 							</div>
 						</div>
@@ -135,40 +122,35 @@ export default function KbtkCurriculum() {
 					<div className="w-full inline-flex flex-col justify-start items-start gap-10">
 						<div className="self-stretch h-24 flex flex-col justify-start items-start gap-6">
 							<div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-								Tujuan Kurikulum SAI KBTK
+								{m.cur_kbtk_goal_title()}
 							</div>
 							<div className="self-stretch flex-1 justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-								Kurikulum SAI KB TK bertujuan menumbuhkan kesiapan belajar dan
-								karakter positif anak sejak dini melalui:
+								{m.cur_kbtk_goal_intro()}
 							</div>
 						</div>
 						<div className="self-stretch inline-flex justify-start items-start gap-6">
 							<div className="flex-1 self-stretch p-4 bg-custom-jingga-SAI-200 rounded-2xl inline-flex flex-col justify-center items-start gap-6">
 								<div className="self-stretch justify-start text-custom-jingga-SAI-900 text-base font-medium font-formata leading-5">
-									Ranah Karakter
+									{m.cur_domain_character()}
 								</div>
 								<div className="self-stretch justify-start text-custom-jingga-SAI-900 text-xs font-normal font-formata leading-4">
-									Membentuk nilai dasar seperti empati, disiplin, kejujuran, dan
-									tanggung jawab dalam situasi keseharian yang konkret.
+									{m.cur_kbtk_char_desc()}
 								</div>
 							</div>
 							<div className="flex-1 self-stretch p-4 bg-custom-jingga-SAI-200 rounded-2xl inline-flex flex-col justify-center items-start gap-6">
 								<div className="self-stretch justify-start text-custom-jingga-SAI-900 text-base font-medium font-formata leading-5">
-									Ranah Kepemimpinan
+									{m.cur_domain_leadership()}
 								</div>
 								<div className="self-stretch justify-start text-custom-jingga-SAI-900 text-xs font-normal font-formata leading-4">
-									Menumbuhkan keberanian berinisiatif, percaya diri, kemampuan
-									berinteraksi sosial, dan mengenal peran dalam kelompok.
+									{m.cur_kbtk_lead_desc()}
 								</div>
 							</div>
 							<div className="flex-1 self-stretch p-4 bg-custom-jingga-SAI-200 rounded-2xl inline-flex flex-col justify-center items-start gap-6">
 								<div className="self-stretch justify-start text-custom-jingga-SAI-900 text-base font-medium font-formata leading-5">
-									Ranah Keterampilan Berpikir
+									{m.cur_domain_thinking()}
 								</div>
 								<div className="self-stretch justify-start text-custom-jingga-SAI-900 text-xs font-normal font-formata leading-4">
-									Merangsang rasa ingin tahu, kemampuan observasi, berpikir
-									sebab-akibat, dan pemecahan masalah sederhana melalui
-									permainan eksploratif dan aktivitas tematik.
+									{m.cur_kbtk_think_desc()}
 								</div>
 							</div>
 						</div>
@@ -189,22 +171,19 @@ export default function KbtkCurriculum() {
 					/>
 					<div className="w-[486px] h-24 flex flex-col justify-start items-center gap-6">
 						<div className="self-stretch text-center justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-							Strategi Pembelajaran
+							{m.cur_kbtk_strategy_title()}
 						</div>
 						<div className="self-stretch flex-1 text-center justify-start text-custom-jingga-SAI-950 text-base font-normal font-formata leading-6">
-							Kegiatan belajar dilakukan secara tematik, integratif, dan
-							berbasis pengalaman nyata, dengan pendekatan:
+							{m.cur_kbtk_strategy_intro()}
 						</div>
 					</div>
 					<div className="w-[1200px] inline-flex justify-start items-start gap-4">
 						<div className="flex-1 px-4 pt-14 pb-4 relative bg-white rounded-2xl outline-1 -outline-offset-1 outline-neutral-300 inline-flex flex-col justify-start items-start gap-4">
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-lg font-medium font-formata leading-6">
-								Play-Based Learning
+								{m.cur_kbtk_strategy_1_title()}
 							</div>
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-xs font-normal font-formata leading-4">
-								Anak belajar melalui permainan terstruktur maupun bebas. Guru
-								melakukan observasi dan intervensi edukatif untuk mengarahkan
-								aktivitas bermain menjadi pembelajaran yang bermakna.
+								{m.cur_kbtk_strategy_1_desc()}
 							</div>
 							<div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
 							<img
@@ -217,12 +196,10 @@ export default function KbtkCurriculum() {
 						</div>
 						<div className="flex-1 px-4 pt-14 pb-4 relative bg-white rounded-2xl outline-1 -outline-offset-1 outline-neutral-300 inline-flex flex-col justify-start items-start gap-4">
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-lg font-medium font-formata leading-6">
-								Outing dan Observasi Alam
+								{m.cur_kbtk_strategy_2_title()}
 							</div>
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-xs font-normal font-formata leading-4">
-								Aktivitas luar ruang seperti menyentuh tanah, melihat kupu-kupu,
-								menyiram tanaman, atau menjelajah taman, menjadi sarana utama
-								mengenalkan konsep dasar kehidupan dan alam.
+								{m.cur_kbtk_strategy_2_desc()}
 							</div>
 							<div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
 							<img
@@ -235,12 +212,10 @@ export default function KbtkCurriculum() {
 						</div>
 						<div className="flex-1 px-4 pt-14 pb-4 relative bg-white rounded-2xl outline-1 -outline-offset-1 outline-neutral-300 inline-flex flex-col justify-start items-start gap-4">
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-lg font-medium font-formata leading-6">
-								Proyek Mini (Mini Project)
+								{m.cur_kbtk_strategy_3_title()}
 							</div>
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-xs font-normal font-formata leading-4">
-								Anak-anak dilibatkan dalam proyek sederhana yang menggabungkan
-								seni, sains, bahasa, dan sosial. Misalnya membuat pasar mini,
-								membuat makanan sehat, atau mendekorasi ruang kelas.
+								{m.cur_kbtk_strategy_3_desc()}
 							</div>
 							<div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
 							<img
@@ -253,12 +228,10 @@ export default function KbtkCurriculum() {
 						</div>
 						<div className="flex-1 px-4 pt-14 pb-4 relative bg-white rounded-2xl outline-1 -outline-offset-1 outline-neutral-300 inline-flex flex-col justify-start items-start gap-4">
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-lg font-medium font-formata leading-6">
-								Refleksi dan Cerita
+								{m.cur_kbtk_strategy_4_title()}
 							</div>
 							<div className="self-stretch text-center justify-start text-custom-jingga-SAI-900 text-xs font-normal font-formata leading-4">
-								Anak diajak menyampaikan pengalaman dan perasaannya melalui
-								cerita, gambar, atau ekspresi verbal. Ini menjadi dasar untuk
-								melatih kemampuan metakognitif sejak dini.
+								{m.cur_kbtk_strategy_4_desc()}
 							</div>
 							<div className="size-28 left-[87px] top-[-67px] absolute bg-custom-jingga-SAI-200 rounded-full" />
 							<img
@@ -276,19 +249,13 @@ export default function KbtkCurriculum() {
 			<div className="max-w-[1600px] mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
 				<div className="self-stretch flex flex-col justify-start items-start gap-6">
 					<div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-						Lingkungan Belajar di SAI KBTK
+						{m.cur_kbtk_env_title()}
 					</div>
 					<div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-						Lingkungan belajar di SAI KB TK dirancang sebagai "laboratorium
-						kehidupan": ruang kelas terbuka, kebun kecil, dapur anak, pojok
-						eksplorasi, serta tempat duduk dari alam yang memberi kebebasan
-						sekaligus arah dalam pembelajaran.
+						{m.cur_kbtk_env_p1()}
 						<br />
 						<br />
-						Setiap sudut berfungsi sebagai rangsangan alami untuk bertanya,
-						mencoba, dan membangun makna. Kami mengutamakan keseimbangan antara
-						stimulasi otak kiri dan kanan, serta perkembangan motorik kasar dan
-						halus, dalam suasana yang hangat, aman, dan penuh cinta.
+						{m.cur_kbtk_env_p2()}
 					</div>
 				</div>
 				<div className="self-stretch inline-flex justify-center items-center gap-6">

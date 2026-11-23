@@ -1,4 +1,5 @@
 import PageHeaderCurriculum from "#/components/sai/PageHeaderCurriculum";
+import * as m from "#/paraglide/messages";
 
 export default function SaiBlessCurriculum() {
 	return (
@@ -10,21 +11,15 @@ export default function SaiBlessCurriculum() {
 				<div className="w-[812px] inline-flex flex-col justify-start items-start gap-6 z-10 ml-0">
 					<div className="self-stretch flex flex-col justify-start items-start gap-2">
 						<div className="self-stretch justify-start whitespace-nowrap text-white text-8xl font-bold font-triplex leading-[114.84px]">
-							Kurikulum SAI BLESS
+							{m.cur_bless_title()}
 						</div>
 						<div className="self-stretch justify-start text-white text-3xl font-normal font-formata leading-10">
-							Guidance to Discover Your Best
+							{m.cur_bless_subtitle()}
 						</div>
 					</div>
 					<div className="self-stretch p-6 bg-white rounded-2xl shadow-[10px_11px_0px_0px_rgba(208,75,77,0.40)] outline-2 outline-offset-[-2px] inline-flex justify-center items-center gap-2.5">
 						<div className="flex-1 justify-start text-custom-biru-SAI-950 text-base font-normal font-formata leading-6">
-							SAI Bless adalah jenjang akhir dari perjalanan belajar di Sekolah
-							Alam Indonesia, fase penting di mana remaja dipandu untuk
-							menemukan jati dirinya dan menyiapkan langkah nyata menuju masa
-							depan. Kurikulum SAI Bless dibangun dari pengalaman lebih dari 11
-							tahun dalam membentuk generasi muda yang berkarakter mulia,
-							berjiwa kepemimpinan, dan memiliki wawasan bisnis yang relevan
-							dengan tantangan abad ke-21.
+							{m.cur_bless_header()}
 						</div>
 					</div>
 				</div>
@@ -57,16 +52,10 @@ export default function SaiBlessCurriculum() {
 				<div className="flex rounded-2xl overflow-hidden">
 					<div className="flex-1 px-6 py-10 bg-[#E04D6C] flex flex-col justify-center items-start gap-6">
 						<div className="self-stretch justify-start text-white text-3xl font-bold font-formata leading-9">
-							Filosofi Kurikulum SAI Bless
+							{m.cur_bless_filosofi_title()}
 						</div>
 						<div className="self-stretch justify-start text-white text-base font-normal font-formata leading-6">
-							Kami percaya bahwa proses menuju kedewasaan adalah perjalanan dari
-							dependent (bergantung), menuju independent (mandiri), hingga
-							mencapai interdependent (saling bergantung dan memberi manfaat).
-							Karena itu, pembelajaran di SAI Bless menumbuhkan iman, ilmu, dan
-							amal secara seimbang: iman sebagai dasar nilai, ilmu sebagai bekal
-							berpikir, dan amal sebagai kontribusi nyata bagi masyarakat dan
-							lingkungan.
+							{m.cur_bless_filosofi_body()}
 						</div>
 					</div>
 					<div className="relative flex-1 min-w-0">
@@ -93,24 +82,13 @@ export default function SaiBlessCurriculum() {
 							className="self-stretch h-90 object-cover rounded-2xl"
 						/>
 						<div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-							Pendekatan Belajar
+							{m.cur_approach_title()}
 						</div>
 						<div className="self-stretch text-justify justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-							Belajar di SAI Bless bukan sekadar aktivitas akademik, tetapi
-							sebuah perjalanan personal untuk menemukan potensi terbaik dan
-							meraih impian. Setiap siswa—disebut coachee—didampingi oleh
-							seorang coach melalui pendekatan individual curriculum dan
-							experience-designed learning. Mereka diajak merancang jalur
-							belajar sesuai cita-cita, baik untuk melanjutkan pendidikan tinggi
-							di universitas terbaik, membangun bisnis, maupun menekuni karya
-							sosial.
+							{m.cur_bless_approach_p1()}
 							<br />
 							<br />
-							Berbagai sarana mendukung perjalanan ini, seperti Personal
-							Branding Canvas, Business Model Canvas, Social Impact Canvas,
-							Discovering Me, MBTI dan Talent Mapping, serta personal assessment
-							tools lainnya yang membantu siswa memahami diri, merancang
-							portofolio, dan menapaki jalur impiannya.
+							{m.cur_bless_approach_p2()}
 						</div>
 					</div>
 					<div className="w-96 inline-flex flex-col justify-start items-start gap-6">
@@ -122,15 +100,10 @@ export default function SaiBlessCurriculum() {
 							className="self-stretch h-90 object-cover rounded-2xl"
 						/>
 						<div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-							Kebijakan Mutu
+							{m.cur_quality_title()}
 						</div>
 						<div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-							Kebijakan mutu SAI Bless berfokus pada pengembangan siswa sebagai
-							individu unik dan berkarakter mulia. Kami menerapkan sistem
-							pembelajaran yang fleksibel dan berbasis pengalaman nyata, dengan
-							pendampingan holistik, asesmen yang transparan, serta keterlibatan
-							komunitas. Dengan cara ini, setiap siswa memiliki kesempatan untuk
-							tumbuh, berkembang, dan mewujudkan mimpinya.
+							{m.cur_bless_quality_body()}
 						</div>
 					</div>
 				</div>
@@ -139,15 +112,10 @@ export default function SaiBlessCurriculum() {
 			<div className="max-w-360 mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
 				<div className="self-stretch flex flex-col justify-start items-start gap-6">
 					<div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-						Puncak Perjalanan: I-Journey
+						{m.cur_bless_journey_title()}
 					</div>
 					<div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-						Puncak dari seluruh proses ini adalah Individual Journey
-						(I-Journey)—perjalanan belajar personal yang dirancang sesuai minat,
-						cita-cita, dan tujuan hidup siswa. I-Journey menjadi ruang refleksi
-						sekaligus lompatan, agar setiap anak benar-benar mampu menemukan
-						versi terbaik dirinya (discover your best) sekaligus berani
-						mewujudkan impian besarnya (reach your dream).
+						{m.cur_bless_journey_body()}
 					</div>
 				</div>
 				<div className="self-stretch inline-flex justify-start items-center gap-6">

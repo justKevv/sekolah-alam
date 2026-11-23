@@ -1,4 +1,5 @@
 import PageHeaderCurriculum from "#/components/sai/PageHeaderCurriculum";
+import * as m from "#/paraglide/messages";
 
 export default function InclusiveCurriculum() {
 	return (
@@ -9,10 +10,10 @@ export default function InclusiveCurriculum() {
 			>
 				<div className="w-[812px] inline-flex flex-col justify-start items-start gap-2 z-10">
 					<div className="self-stretch justify-start text-[#343142] text-8xl font-bold font-triplex leading-[114.84px]">
-						Kurikulum Inclusive
+						{m.cur_ist_title()}
 					</div>
 					<div className="self-stretch justify-start text-custom-hijau-SAI-950 text-3xl font-normal font-formata leading-10">
-						Berdaya dengan yang Dimiliki
+						{m.cur_ist_subtitle()}
 					</div>
 				</div>
 				<img
@@ -37,17 +38,11 @@ export default function InclusiveCurriculum() {
 					</div>
 					<div className="w-[372px] shrink-0 px-7 py-10 bg-[#C72BE3] flex flex-col justify-center items-start gap-6">
 						<div className="self-stretch justify-start text-white text-3xl font-bold font-formata leading-9">
-							Filosofi Dasar
+							{m.cur_ist_filosofi_title()}
 						</div>
 						<ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
-							<li>
-								Setiap anak unik dan berhak tumbuh dengan martabat; fokus pada
-								potensi, bukan keterbatasan.
-							</li>
-							<li>
-								Perjalanan belajar: Dependent → Independent → Interdependent,
-								sejalan dengan tumbuh menuju kedewasaan.
-							</li>
+							<li>{m.cur_ist_filosofi_li1()}</li>
+							<li>{m.cur_ist_filosofi_li2()}</li>
 						</ul>
 					</div>
 				</div>
@@ -59,36 +54,31 @@ export default function InclusiveCurriculum() {
 					<div className="w-full inline-flex justify-center items-center gap-14">
 						<div className="w-[574px] inline-flex flex-col justify-start items-center gap-10">
 							<div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-								Tujuan Kurikulum (3 Ranah SAI)
+								{m.cur_ist_goal_title()}
 							</div>
 							<div className="self-stretch inline-flex justify-start items-start gap-6">
 								<div className="flex-1 self-stretch p-4 bg-[#EECAF7] rounded-2xl inline-flex flex-col justify-center items-start gap-6">
 									<div className="self-stretch justify-start text-[#4B1C44] text-base font-medium font-formata leading-5">
-										Ranah Karakter
+										{m.cur_domain_character()}
 									</div>
 									<div className="self-stretch justify-start text-[#4B1C44] text-xs font-normal font-formata leading-4">
-										Menguatkan nilai-nilai seperti jujur, tangguh, peduli, dan
-										bertanggung jawab melalui praktik keseharian dan komunitas.
+										{m.cur_domain_character_desc()}
 									</div>
 								</div>
 								<div className="flex-1 self-stretch p-4 bg-[#EECAF7] rounded-2xl inline-flex flex-col justify-center items-start gap-6">
 									<div className="self-stretch justify-start text-[#4B1C44] text-base font-medium font-formata leading-5">
-										Ranah Kepemimpinan
+										{m.cur_domain_leadership()}
 									</div>
 									<div className="self-stretch justify-start text-[#4B1C44] text-xs font-normal font-formata leading-4">
-										Memberi kesempatan anak untuk memimpin kelompok,
-										menyelesaikan konflik, membuat keputusan, dan tampil sebagai
-										kontributor aktif.
+										{m.cur_domain_leadership_desc()}
 									</div>
 								</div>
 								<div className="flex-1 p-4 bg-[#EECAF7] rounded-2xl inline-flex flex-col justify-center items-start gap-6">
 									<div className="self-stretch justify-start text-[#4B1C44] text-base font-medium font-formata leading-5">
-										Ranah Keterampilan Berpikir
+										{m.cur_domain_thinking()}
 									</div>
 									<div className="self-stretch justify-start text-[#4B1C44] text-xs font-normal font-formata leading-4">
-										Melatih keterampilan berpikir kritis, kreatif, reflektif,
-										dan sistematis melalui eksplorasi dan penyelesaian masalah
-										nyata.
+										{m.cur_domain_thinking_desc()}
 									</div>
 								</div>
 							</div>
@@ -116,44 +106,23 @@ export default function InclusiveCurriculum() {
 					<div className="flex-1 py-10 inline-flex flex-col justify-start items-start gap-8">
 						<div className="self-stretch flex flex-col justify-start items-start gap-6">
 							<h2 className="self-stretch justify-start text-neutral-600 text-3xl font-bold font-formata leading-8">
-								Prinsip Inklusif & Akses
+								{m.cur_ist_principles_title()}
 							</h2>
 							<ul className="self-stretch list-disc pl-5 flex flex-col justify-start items-start gap-1 text-neutral-700 text-base font-semibold font-serif leading-6">
-								<li>
-									Zero-reject policy; lingkungan paling inklusif (Least
-									Restrictive Environment).
-								</li>
-								<li>
-									Universal Design for Learning (UDL) dan akomodasi wajar (waktu,
-									materi, alat bantu).
-								</li>
-								<li>
-									Anti-stigma, etika, dan keselamatan (safeguarding) sebagai
-									standar mutu.
-								</li>
+								<li>{m.cur_ist_principles_li1()}</li>
+								<li>{m.cur_ist_principles_li2()}</li>
+								<li>{m.cur_ist_principles_li3()}</li>
 							</ul>
 						</div>
 						<div className="self-stretch flex flex-col justify-start items-start gap-6">
 							<h2 className="self-stretch justify-start text-neutral-600 text-3xl font-bold font-formata leading-8">
-								Pendekatan Belajar
+								{m.cur_approach_title()}
 							</h2>
 							<ul className="self-stretch list-disc pl-5 flex flex-col justify-start items-start gap-1 text-neutral-700 text-base font-semibold font-serif leading-6">
-								<li>
-									Kurikulum reguler yang disesuaikan menjadi Individual
-									Educational Plan (IEP).
-								</li>
-								<li>
-									Strategi aktif & berbasis pengalaman (projek, alam, komunitas)
-									dengan penyesuaian kebutuhan.
-								</li>
-								<li>
-									Guru, terapis, dan orang tua bekerja bersama sebagai tim
-									pendamping holistik.
-								</li>
-								<li>
-									Play-/Nature-based untuk dasar; project-based yang diadaptasi
-									untuk level lanjut (tujuan kecil, tugas terstruktur).
-								</li>
+								<li>{m.cur_ist_approach_li1()}</li>
+								<li>{m.cur_ist_approach_li2()}</li>
+								<li>{m.cur_ist_approach_li3()}</li>
+								<li>{m.cur_ist_approach_li4()}</li>
 							</ul>
 						</div>
 					</div>
@@ -163,13 +132,10 @@ export default function InclusiveCurriculum() {
 			<div className="max-w-360 mx-auto px-28 py-16 flex flex-col justify-start items-start gap-16">
 				<div className="self-stretch flex flex-col justify-start items-start gap-6">
 					<div className="self-stretch justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-						Kebijakan Mutu
+						{m.cur_quality_title()}
 					</div>
 					<div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-						Pembelajaran inklusif di SAI berfokus pada pengalaman nyata, asesmen
-						transparan, dan keterlibatan komunitas. Tujuannya sederhana:
-						memastikan setiap anak benar-benar berdaya dengan yang dimiliki dan
-						memiliki kesempatan untuk tumbuh sesuai fitrahnya.
+						{m.cur_ist_quality_body()}
 					</div>
 				</div>
 				<div className="self-stretch inline-flex justify-start items-center gap-6">

@@ -1,12 +1,21 @@
-export const curriculumTabs = [
-	{ id: "kbtk", label: "SAI KB TK" },
-	{ id: "elementary", label: "SAI Sekolah Dasar" },
-	{ id: "secondary", label: "SAI Sekolah Lanjutan" },
-	{ id: "saibless", label: "SAI Bless" },
-	{ id: "inclusive", label: "SAI Inclusive Special Treatment" },
-] as const;
+import * as m from "#/paraglide/messages";
 
-export type CurriculumTabId = (typeof curriculumTabs)[number]["id"];
+export type CurriculumTabId =
+	| "kbtk"
+	| "elementary"
+	| "secondary"
+	| "saibless"
+	| "inclusive";
+
+function getCurriculumTabs(): { id: CurriculumTabId; label: string }[] {
+	return [
+		{ id: "kbtk", label: m.cur_tab_kbtk() },
+		{ id: "elementary", label: m.cur_tab_elementary() },
+		{ id: "secondary", label: m.cur_tab_secondary() },
+		{ id: "saibless", label: m.cur_tab_saibless() },
+		{ id: "inclusive", label: m.cur_tab_inclusive() },
+	];
+}
 
 interface CurriculumTabsProps {
 	activeTab: CurriculumTabId;
@@ -17,6 +26,8 @@ export default function CurriculumTabs({
 	activeTab,
 	onChange,
 }: CurriculumTabsProps) {
+	const curriculumTabs = getCurriculumTabs();
+
 	return (
 		<div className="fixed bottom-10 left-1/2 right-0 w-fit px-10 py-2 bg-white -translate-x-1/2 shadow-md shadow-[#52A441] rounded-2xl outline-1 -outline-offset-1 outline-zinc-400 flex justify-center items-center gap-20 overflow-hidden z-50">
 			<div className="flex justify-center items-center gap-6">

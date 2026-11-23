@@ -1,5 +1,6 @@
 import PageHeaderCurriculum from "#/components/sai/PageHeaderCurriculum";
 import SlCarousel from "#/components/sai/SlCarousel";
+import * as m from "#/paraglide/messages";
 
 export default function SecondaryCurriculum() {
 	return (
@@ -11,28 +12,22 @@ export default function SecondaryCurriculum() {
 				<div className="w-[814px] inline-flex flex-col left-0 justify-start items-start gap-6 z-10">
 					<div className="self-stretch flex flex-col justify-start items-start gap-2">
 						<div className="self-stretch justify-start text-white text-8xl font-bold font-triplex leading-[114.84px]">
-							Kurikulum SL
+							{m.cur_sl_title()}
 						</div>
 						<div className="self-stretch justify-start text-white text-3xl font-normal font-formata leading-10">
-							Mengantarkan Anak Menuju Kedewasaan
+							{m.cur_sl_subtitle()}
 						</div>
 					</div>
 					<div className="self-stretch p-6 bg-white rounded-2xl outline-2 outline-offset-[-2px] inline-flex justify-center items-center gap-2.5">
 						<div className="flex-1 justify-start">
 							<span className="text-custom-biru-SAI-950 text-base font-normal font-formata leading-6">
-								Jenjang Sekolah Lanjutan Sekolah Alam Indonesia (SL SAI) setara
-								dengan SMP adalah fase transisi penting, di mana anak-anak
-								memasuki masa remaja dengan dinamika fisik, emosi, sosial, dan
-								spiritual yang semakin kompleks. Kurikulum SAI SMP dirancang
-								untuk{" "}
+								{m.cur_sl_header_p1()}{" "}
 							</span>
 							<span className="text-custom-biru-SAI-950 text-base font-medium font-formata leading-5">
-								mengantarkan anak menuju kedewasaan
+								{m.cur_sl_header_bold()}
 							</span>
 							<span className="text-custom-biru-SAI-950 text-base font-normal font-formata leading-6">
-								, agar mereka tidak hanya cakap secara akademis, tetapi juga
-								matang dalam karakter, tangguh dalam menghadapi tantangan, dan
-								mampu mengambil peran nyata di lingkungannya.
+								{m.cur_sl_header_p2()}
 							</span>
 						</div>
 					</div>
@@ -67,22 +62,12 @@ export default function SecondaryCurriculum() {
 				<div className="flex rounded-2xl overflow-hidden">
 					<div className="w-[388px] shrink-0 p-10 bg-custom-biru-SAI-500 flex flex-col justify-center items-start gap-6">
 						<div className="self-stretch justify-start text-white text-3xl font-bold font-formata leading-9">
-							Filosofi Kurikulum SMP SAI
+							{m.cur_sl_filosofi_title()}
 						</div>
 						<ul className="self-stretch justify-start text-white text-base font-normal font-formata leading-6 list-disc pl-5">
-							<li>
-								Remaja dipandang sebagai pribadi yang sedang mencari jati diri,
-								sehingga pendidikan diarahkan untuk memberi ruang eksplorasi,
-								refleksi, dan kontribusi nyata.
-							</li>
-							<li>
-								Belajar tidak sekadar menguasai pengetahuan, melainkan melatih
-								kemandirian, kepemimpinan, dan tanggung jawab sosial.
-							</li>
-							<li>
-								Guru berperan sebagai mentor dan sahabat belajar yang
-								mendampingi proses pencarian arah hidup anak.
-							</li>
+							<li>{m.cur_sl_filosofi_li1()}</li>
+							<li>{m.cur_sl_filosofi_li2()}</li>
+							<li>{m.cur_sl_filosofi_li3()}</li>
 						</ul>
 					</div>
 					<img
@@ -100,7 +85,7 @@ export default function SecondaryCurriculum() {
 				<div className="max-w-360 mx-auto px-28 py-16 flex justify-center items-center">
 					<div className="w-full inline-flex flex-col justify-start items-start gap-10">
 						<div className="w-[690px] justify-start text-neutral-600 text-3xl font-medium font-formata leading-8">
-							Struktur Perkembangan Pembelajaran SL
+							{m.cur_sl_structure_title()}
 						</div>
 						<SlCarousel />
 					</div>
@@ -110,10 +95,7 @@ export default function SecondaryCurriculum() {
 			<div className="max-w-360 mx-auto px-28 py-16 flex flex-col justify-center items-center gap-16">
 				<div className="self-stretch flex flex-col justify-start items-start gap-6">
 					<div className="self-stretch justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-						Melalui perjalanan ini, anak tidak hanya tumbuh cerdas secara
-						akademik, tetapi juga matang dalam karakter, tangguh menghadapi
-						tantangan, dan siap menapaki fase berikutnya sebagai generasi
-						pemimpin berkarakter mulia.
+						{m.cur_sl_closing()}
 					</div>
 				</div>
 				<div className="self-stretch inline-flex justify-start items-center gap-6">

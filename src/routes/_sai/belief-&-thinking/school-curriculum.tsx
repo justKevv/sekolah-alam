@@ -13,12 +13,13 @@ import {
 	getNavSubitemSelection,
 	NAV_SUBITEM_EVENT,
 } from "#/lib/navigationSubitem";
+import * as m from "#/paraglide/messages";
 
 export const Route = createFileRoute(
 	"/_sai/belief-&-thinking/school-curriculum",
 )({
 	head: () => ({
-		meta: [{ title: "School Curriculum | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.cur_page_title()} | Sekolah Alam Indonesia` }],
 	}),
 	component: SchoolCurriculumPage,
 });

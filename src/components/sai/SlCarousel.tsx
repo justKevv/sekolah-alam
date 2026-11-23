@@ -1,4 +1,5 @@
 import { useState } from "react";
+import * as m from "#/paraglide/messages";
 
 interface SlideData {
 	title: string;
@@ -9,38 +10,38 @@ interface SlideData {
 	imageClass: string;
 }
 
-const slides: SlideData[] = [
-	{
-		title: "Manage One Self",
-		description:
-			"Anak dilatih membangun mimpi, mengenal potensi, mengelola emosi, dan membangun kemandirian.",
-		projectName: "Young Explorer (YE)",
-		icon: "/sl-hand.png",
-		image: "/kurikulum/body-saismp-2-1.jpg",
-		imageClass: "w-[573px] h-96 object-cover rounded-2xl",
-	},
-	{
-		title: "Manage Others",
-		description:
-			"Anak belajar memimpin, berkolaborasi, serta mengembangkan keterampilan komunikasi dan riset.",
-		projectName: "Presiden Siswa & Young Researcher (YR)",
-		icon: "/sl-hand.png",
-		image: "/kurikulum/body-saismp-2-2.jpg",
-		imageClass: "w-[573px] h-96 object-cover object-[center_77%] rounded-2xl",
-	},
-	{
-		title: "Beneficial Others",
-		description:
-			"Anak diarahkan untuk membangun empati, memberi manfaat kepada masyarakat dan lingkungan, serta menemukan makna kedewasaan.",
-		projectName: "Live In",
-		icon: "/sl-hand.png",
-		image: "/kurikulum/body-saismp-2-3.jpg",
-		imageClass: "w-[573px] h-96 object-cover rounded-2xl",
-	},
-];
+function getSlides(): SlideData[] {
+	return [
+		{
+			title: "Manage One Self",
+			description: m.cur_sl_slide1_desc(),
+			projectName: "Young Explorer (YE)",
+			icon: "/sl-hand.png",
+			image: "/kurikulum/body-saismp-2-1.jpg",
+			imageClass: "w-[573px] h-96 object-cover rounded-2xl",
+		},
+		{
+			title: "Manage Others",
+			description: m.cur_sl_slide2_desc(),
+			projectName: "Presiden Siswa & Young Researcher (YR)",
+			icon: "/sl-hand.png",
+			image: "/kurikulum/body-saismp-2-2.jpg",
+			imageClass: "w-[573px] h-96 object-cover object-[center_77%] rounded-2xl",
+		},
+		{
+			title: "Beneficial Others",
+			description: m.cur_sl_slide3_desc(),
+			projectName: "Live In",
+			icon: "/sl-hand.png",
+			image: "/kurikulum/body-saismp-2-3.jpg",
+			imageClass: "w-[573px] h-96 object-cover rounded-2xl",
+		},
+	];
+}
 
 export default function SlCarousel() {
 	const [currentSlide, setCurrentSlide] = useState(0);
+	const slides = getSlides();
 
 	const handleDotClick = (index: number) => {
 		setCurrentSlide(index);
@@ -78,7 +79,7 @@ export default function SlCarousel() {
 						<div className="size- p-2 bg-white rounded-sm shadow-[0px_2px_2px_0px_rgba(0,0,0,0.25)] outline-1 outline-offset-[-1px] outline-neutral-200 inline-flex justify-start items-start gap-4">
 							<div className="justify-start text-neutral-600 text-lg font-normal font-formata leading-7">
 								{" "}
-								👉 Signature Project:
+								{m.cur_sl_signature_project()}
 							</div>
 							<div className="self-stretch justify-center text-neutral-600 text-lg font-medium font-formata leading-6">
 								{slide.projectName}
@@ -92,7 +93,7 @@ export default function SlCarousel() {
 							key={index}
 							onClick={() => handleDotClick(index)}
 							className="flex items-center justify-center transition-all cursor-pointer hover:opacity-80"
-							aria-label={`Go to slide ${index + 1}`}
+							aria-label={m.cur_sl_go_to_slide({ number: index + 1 })}
 						>
 							<svg
 								width={currentSlide === index ? "28" : "14"}
