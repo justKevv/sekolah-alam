@@ -2,6 +2,8 @@ import SiteLink from "#/components/sai/SiteLink";
 import * as m from "#/paraglide/messages";
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+  
 	return (
 		<footer className="w-full bg-[#04262A] mx-auto text-white px-6 py-12 sm:px-8 sm:py-16 lg:px-20 lg:py-24 font-formata relative z-20">
 			<div className="max-w-360 p-10 mx-auto">
@@ -389,7 +391,7 @@ export default function Footer() {
 							Komplek Ruko Mutiara Gandul. Cinere, Depok City 16512
 						</div>
 						<div className="opacity-60 text-xs">
-							© 2025 Sekolah Alam Indonesia. All Right Reserved
+							© {currentYear} Sekolah Alam Indonesia. All Right Reserved
 						</div>
 					</div>
 
