@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import SiteLink from "#/components/sai/SiteLink";
-import { getNavItems, type NavItem } from "#/data/navigation";
+import {
+	getNavItems,
+	type NavItem,
+	type SchoolNavItem,
+} from "#/data/navigation";
 import { dispatchNavSubitemSelection } from "#/lib/navigationSubitem";
+import { sanityClient } from "#/lib/sanity/client";
 import * as m from "#/paraglide/messages";
 import { getLocale, setLocale } from "#/paraglide/runtime";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -126,13 +131,13 @@ const DropdownMenu = ({
 									<span className="ml-1">&rarr;</span>
 								</SiteLink>
 								{dropdownItem.subItems && (
-										<SubItemsRenderer
-											subItems={dropdownItem.subItems}
-											parentHref={dropdownItem.href || href}
-											subItemHrefs={dropdownItem.subItemHrefs}
-											selection={dropdownItem.subItemSelection}
-										/>
-									)}
+									<SubItemsRenderer
+										subItems={dropdownItem.subItems}
+										parentHref={dropdownItem.href || href}
+										subItemHrefs={dropdownItem.subItemHrefs}
+										selection={dropdownItem.subItemSelection}
+									/>
+								)}
 							</div>
 						))}
 					</div>
@@ -160,7 +165,34 @@ export default function Navbar({
 	svgStrokeColorActive = "#404040",
 }: NavbarProps) {
 	const lang = getLocale() === "en" ? "EN" : "ID";
-	const navItems = getNavItems();
+	const [schools, setSchools] = useState<SchoolNavItem[]>([]);
+	useEffect(() => {
+		let active = true;
+		sanityClient
+			.fetch<{ name?: string; website?: string | null }[] | null>(
+				`*[_type == "sekolah" && _id == "sekolahContent"][0].schools[]{name, "website": website}`,
+			)
+			.then((result) => {
+				if (!active) return;
+				const items = (result ?? [])
+					.filter(
+						(school): school is { name: string; website?: string | null } =>
+							Boolean(school?.name),
+					)
+					.map((school) => ({
+						name: school.name,
+						website: school.website ?? null,
+					}));
+				setSchools(items);
+			})
+			.catch(() => {
+				// Keep the fallback list from navigation.ts.
+			});
+		return () => {
+			active = false;
+		};
+	}, []);
+	const navItems = useMemo(() => getNavItems(schools), [schools]);
 	const [hoveredItem, setHoveredItem] = useState<number | null>(null);
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 	const [expandedMobileItem, setExpandedMobileItem] = useState<number | null>(
@@ -305,7 +337,9 @@ export default function Navbar({
 						type="button"
 						className={`ml-3 inline-flex size-10 items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current xl:hidden ${mobileMenuOpen || hasActiveDropdown ? "text-neutral-800 hover:bg-neutral-100" : "text-white hover:bg-white/10"}`}
 						aria-label={
-							mobileMenuOpen ? m.close_navigation_menu() : m.open_navigation_menu()
+							mobileMenuOpen
+								? m.close_navigation_menu()
+								: m.open_navigation_menu()
 						}
 						aria-expanded={mobileMenuOpen}
 						aria-controls="mobile-navigation"
@@ -400,13 +434,13 @@ export default function Navbar({
 													>
 														{dropdownItem.label}
 													</SiteLink>
-									{dropdownItem.subItems && (
-										<SubItemsRenderer
-											subItems={dropdownItem.subItems}
-											parentHref={dropdownItem.href || item.href}
-											subItemHrefs={dropdownItem.subItemHrefs}
-											selection={dropdownItem.subItemSelection}
-										/>
+													{dropdownItem.subItems && (
+														<SubItemsRenderer
+															subItems={dropdownItem.subItems}
+															parentHref={dropdownItem.href || item.href}
+															subItemHrefs={dropdownItem.subItemHrefs}
+															selection={dropdownItem.subItemSelection}
+														/>
 													)}
 												</div>
 											))}

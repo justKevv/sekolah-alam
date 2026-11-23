@@ -1,5 +1,10 @@
 import * as m from "#/paraglide/messages";
 
+export type SchoolNavItem = {
+	name: string;
+	website?: string | null;
+};
+
 export type DropdownItem = {
 	label: string;
 	href: string;
@@ -20,7 +25,7 @@ export type NavItem = {
 	description?: string;
 };
 
-export function getNavItems(): NavItem[] {
+export function getNavItems(schools?: SchoolNavItem[]): NavItem[] {
 	const konsepDasar = m.nav_konsep_dasar();
 	const prinsip = m.nav_prinsip();
 	const pendekatan = m.nav_pendekatan();
@@ -88,21 +93,8 @@ export function getNavItems(): NavItem[] {
 			description: m.nav_desc_school_of_life(),
 			dropdownItems: [
 				{ label: "PSB", href: "/school-of-life/psb" },
-				{
-					label: sekolah,
-					href: "/school-of-life/sekolah",
-					subItemHrefs: {
-						"SAI Cipedak": "https://www.sai-cipedak.sch.id/",
-						"SAI Cibinong": "https://saicibinong.org/",
-						"SAI Studio Alam": "https://www.saistudioalam.sch.id/",
-						"SAI Meruyung": "https://www.saimeruyung.sch.id/en",
-						"SAI Sukabumi": "https://saisukabumi.sch.id/",
-						"SAI Palembang": null,
-						"SAI Bengkulu": null,
-						"SAI Pekanbaru": "https://saipekanbaru.id/",
-						"SAI Edusport Rangkasbitung": "https://saiedusport.org/",
-					},
-					subItems: [
+				(() => {
+					const fallbackNames = [
 						"SAI Cipedak",
 						"SAI Cibinong",
 						"SAI Studio Alam",
@@ -112,8 +104,37 @@ export function getNavItems(): NavItem[] {
 						"SAI Bengkulu",
 						"SAI Pekanbaru",
 						"SAI Edusport Rangkasbitung",
-					],
-				},
+					];
+					const fallbackHrefs = {
+						"SAI Cipedak": "https://www.sai-cipedak.sch.id/",
+						"SAI Cibinong": "https://saicibinong.org/",
+						"SAI Studio Alam": "https://www.saistudioalam.sch.id/",
+						"SAI Meruyung": "https://www.saimeruyung.sch.id/en",
+						"SAI Sukabumi": "https://saisukabumi.sch.id/",
+						"SAI Palembang": null,
+						"SAI Bengkulu": null,
+						"SAI Pekanbaru": "https://saipekanbaru.id/",
+						"SAI Edusport Rangkasbitung": "https://saiedusport.org/",
+					};
+					const useSchools = Boolean(schools && schools.length);
+					const names = useSchools
+						? (schools ?? []).map((school) => school.name)
+						: fallbackNames;
+					const hrefs = useSchools
+						? Object.fromEntries(
+								(schools ?? []).map((school) => [
+									school.name,
+									school.website ?? null,
+								]),
+							)
+						: fallbackHrefs;
+					return {
+						label: sekolah,
+						href: "/school-of-life/sekolah",
+						subItemHrefs: hrefs,
+						subItems: names,
+					};
+				})(),
 			],
 		},
 		{

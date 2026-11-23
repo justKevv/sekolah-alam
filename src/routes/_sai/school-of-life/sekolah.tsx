@@ -1,18 +1,172 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { useRef } from "react";
 import Navbar from "#/components/sai/Navbar";
 import SiteLink from "#/components/sai/SiteLink";
+import { formatDateTime } from "#/lib/format";
+import { sanityClient } from "#/lib/sanity/client";
 import * as m from "#/paraglide/messages";
+
+type School = {
+	_key: string;
+	name?: string;
+	address?: string;
+	curriculum?: string[];
+	website?: string;
+	location?: {
+		lat?: number;
+		lng?: number;
+		zoom?: number;
+	};
+};
+
+type SekolahContent = {
+	_updatedAt?: string;
+	schools?: School[];
+};
+
+const SEKOLAH_QUERY = `*[_type == "sekolah" && _id == "sekolahContent"][0]{
+  _updatedAt,
+  schools[]{
+    _key,
+    name,
+    address,
+    curriculum,
+    website,
+    location
+  }
+}`;
+
+const getSekolahContent = createServerFn({ method: "GET" }).handler(() =>
+	sanityClient.fetch<SekolahContent | null>(SEKOLAH_QUERY),
+);
+
+// /map.png is a 2400x915 equirectangular projection of Indonesia. Pins are laid
+// out in the 1200x457.5 CSS coordinate space and stored as percentages so they
+// follow the map when it rescales.
+const MAP_WIDTH = 1200;
+const MAP_HEIGHT = 457.5;
+const MAP_PADDING = 14; // 28px of empty border in the source image, halved
+const MAP_PX_PER_DEGREE = 25.37; // 50.74px per degree in the source image, halved
+const MAP_ORIGIN = { lng: 95, lat: 5.6 };
+const PIN_COLLISION_DISTANCE = 14;
+const PIN_COLLISION_RADIUS = 9;
+
+type MapPin = School & { x: number; y: number };
+
+function projectLocation(lng: number, lat: number) {
+	return {
+		x: MAP_PADDING + (lng - MAP_ORIGIN.lng) * MAP_PX_PER_DEGREE,
+		y: MAP_PADDING + (MAP_ORIGIN.lat - lat) * MAP_PX_PER_DEGREE,
+	};
+}
+
+function layoutMapPins(schools: School[]) {
+	const pins: MapPin[] = schools.flatMap((school) => {
+		const { lat, lng } = school.location ?? {};
+		if (typeof lat !== "number" || typeof lng !== "number") return [];
+		return [{ ...school, ...projectLocation(lng, lat) }];
+	});
+
+	// Schools in the same area (e.g. Greater Jakarta) would otherwise stack on
+	// the same spot, so fan them out slightly to keep every pin visible.
+	const groups: MapPin[][] = [];
+	for (const pin of pins) {
+		const group = groups.find((candidate) =>
+			candidate.some(
+				(existing) =>
+					Math.hypot(existing.x - pin.x, existing.y - pin.y) <
+					PIN_COLLISION_DISTANCE,
+			),
+		);
+
+		if (group) {
+			group.push(pin);
+		} else {
+			groups.push([pin]);
+		}
+	}
+
+	return groups.flatMap((group) => {
+		if (group.length === 1) return group;
+
+		return group.map((pin, index) => {
+			const angle = (index / group.length) * Math.PI * 2 - Math.PI / 2;
+			return {
+				...pin,
+				x: pin.x + Math.cos(angle) * PIN_COLLISION_RADIUS,
+				y: pin.y + Math.sin(angle) * PIN_COLLISION_RADIUS,
+			};
+		});
+	});
+}
+
+const SCHOOL_CARD_CLASS =
+	"w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline";
+
+function SchoolCard({ school }: { school: School }) {
+	const content = (
+		<div className="size- inline-flex flex-col justify-start items-start gap-4">
+			<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
+				<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
+					{school.name}
+				</div>
+			</div>
+			<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
+				<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
+					{school.address}
+				</div>
+			</div>
+			{school.curriculum && school.curriculum.length > 0 && (
+				<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
+					<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
+						{school.curriculum.map((item) => (
+							<li key={item}>{item}</li>
+						))}
+					</ul>
+				</div>
+			)}
+		</div>
+	);
+
+	const cardClassName = school.website
+		? `${SCHOOL_CARD_CLASS} hover:opacity-90 transition-opacity cursor-pointer`
+		: SCHOOL_CARD_CLASS;
+
+	if (!school.website) {
+		return (
+			<div className={cardClassName} data-property-1="Frame 6573">
+				{content}
+			</div>
+		);
+	}
+
+	return (
+		<SiteLink
+			href={school.website}
+			target="_blank"
+			rel="noreferrer"
+			className={cardClassName}
+			data-property-1="Frame 6573"
+		>
+			{content}
+		</SiteLink>
+	);
+}
 
 export const Route = createFileRoute("/_sai/school-of-life/sekolah")({
 	head: () => ({
 		meta: [{ title: `${m.nav_sekolah()} | Sekolah Alam Indonesia` }],
 	}),
+	loader: () => getSekolahContent(),
 	component: SekolahPage,
 });
 
 function SekolahPage() {
 	const scrollContainerRef = useRef<HTMLDivElement>(null);
+	const content = Route.useLoaderData();
+	const schools = content?.schools ?? [];
+	const mapPins = layoutMapPins(schools);
 
 	const scrollLeft = () => {
 		if (scrollContainerRef.current) {
@@ -36,7 +190,7 @@ function SekolahPage() {
 		<div className="w-full min-h-screen flex flex-col">
 			<Navbar
 				color="bg-white"
-				svgStrokeColor = "black"
+				svgStrokeColor="black"
 				opacity={100}
 				activeTextColor="text-neutral-900"
 			/>
@@ -85,7 +239,7 @@ function SekolahPage() {
 							</svg>
 						</div>
 						<div className="text-neutral-700 text-sm sm:text-base font-normal font-formata leading-6">
-							{m.sekolah_date()}
+							{formatDateTime(content?._updatedAt)}
 						</div>
 					</div>
 				</div>
@@ -131,83 +285,20 @@ function SekolahPage() {
 							alt="map"
 							src="/map.png"
 						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[312px] top-[317px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 1"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[152px] top-[140px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 2"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[239px] top-[223px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 3"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[162px] top-[220px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 4"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[324px] top-[315px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 5"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[330px] top-[322px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 6"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[326px] top-[338px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 7"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[311px] top-[330px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 8"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[281px] top-[309px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 9"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[266px] top-[319px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 10"
-						/>
-						<img
-							width={29}
-							height={25}
-							className="w-7 h-6 left-[280px] top-[326px] absolute"
-							src="/Pin Point.svg"
-							alt="Pin Point 11"
-						/>
+						{mapPins.map((pin) => (
+							<img
+								key={pin._key}
+								width={29}
+								height={25}
+								className="w-7 h-6 absolute"
+								style={{
+									left: `${(pin.x / MAP_WIDTH) * 100}%`,
+									top: `${(pin.y / MAP_HEIGHT) * 100}%`,
+								}}
+								src="/Pin Point.svg"
+								alt={pin.name ?? "Lokasi sekolah"}
+							/>
+						))}
 					</div>
 				</div>
 				<div className="w-full relative flex items-center">
@@ -247,250 +338,9 @@ function SekolahPage() {
 						ref={scrollContainerRef}
 						className="w-full px-14 sm:px-20 p-4 bg-neutral-50 rounded-2xl outline outline-1 outline-offset-[-1px] outline-zinc-300 flex justify-start items-start gap-4 overflow-x-auto scroll-smooth"
 					>
-		<SiteLink
-			href="https://www.sai-cipedak.sch.id/"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Cipedak
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jl. Pembangunan No. 51 Cipedak - Jagakarsa - Jakarta Selatan
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI SL</li>
-										<li>SAI Bless</li>
-										<li>SAI IST</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="https://saicibinong.org/"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Cibinong
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jl. Cikaret, Kel. Harapan Jaya, Kec. Cibinong, Kab. Bogor,
-										Jawa Barat
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI IST</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="https://www.saistudioalam.sch.id/"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Studio Alam
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jl.Raden saleh No.78x. RT 01/09. Kec. Sukmajaya Kel.
-										Sukmajaya Kode pos 16412
-										<br />
-										Depok - Jawa barat
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI IST</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="https://www.saimeruyung.sch.id/en"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Meruyung
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jl. Meruyung Raya No.72, Rangkapan Jaya Baru, Kec. Pancoran
-										Mas, Kota Depok, Jawa Barat 16434
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI IST</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="https://saisukabumi.sch.id/"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Sukabumi
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jl. Suryakencana rt 18 rw 03 desa nagrak kec. Cisaat kab.
-										Sukabumi
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI SL</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="#"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Palembang
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jl. Sukabangun 2 Lorong Masjid Kelurahan Sukajaya Kecamatan
-										Sukarami Kota Palembang{" "}
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI IST</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="#"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Bengkulu
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jl. Timur Indah 5 RT 35 RW 02 Kel Sidomulyo kecamatan Gading
-										Cempaka kota Bengkulu{" "}
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI IST</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="https://saipekanbaru.id/"
-			target="_blank"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Pekanbaru
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Jalan Teuku Umar No.23, Kampus Rintis, Jalan Matoa No.23,
-										Kampus Tenayan, Sekolah Alam Indonesia Pekanbaru.
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>SAI SL</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
-		<SiteLink
-			href="https://saiedusport.org/"
-							className="w-56 flex-shrink-0 self-stretch bg-custom-jingga-SAI-600 rounded-2xl outline outline-1 outline-offset-[-1px] backdrop-blur-[2px] flex justify-start items-start gap-4 no-underline hover:opacity-90 transition-opacity cursor-pointer"
-							data-property-1="Frame 6573"
-						>
-							<div className="size- inline-flex flex-col justify-start items-start gap-4">
-								<div className="h-20 p-4 bg-custom-biru-SAI-900 rounded-t-2xl inline-flex justify-center items-center gap-2.5">
-									<div className="w-48 justify-start text-custom-hijau-SAI-400 text-lg font-medium font-formata leading-6">
-										SAI Edusport Rangkasbitung
-									</div>
-								</div>
-								<div className="self-stretch px-4 inline-flex justify-center items-center gap-2.5">
-									<div className="flex-1 justify-start text-white text-base font-normal font-formata leading-6">
-										Kp. Ojar Desa Cilangkap Kec. Kalanganyar Kab. Lebak Banten
-									</div>
-								</div>
-								<div className="self-stretch px-4 pb-4 inline-flex justify-center items-center gap-2.5">
-									<ul className="flex-1 text-white text-base font-medium font-formata leading-5 list-disc list-inside space-y-1">
-										<li>SAI KBTK</li>
-										<li>SAI SD</li>
-										<li>Kelas Jauh KBTK</li>
-									</ul>
-								</div>
-							</div>
-						</SiteLink>
+						{schools.map((school) => (
+							<SchoolCard key={school._key} school={school} />
+						))}
 					</div>
 
 					<button
