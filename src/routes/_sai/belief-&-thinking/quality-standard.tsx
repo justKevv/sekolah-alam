@@ -2,15 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import SiteLink from "#/components/sai/SiteLink";
+import * as m from "#/paraglide/messages";
 
 export const Route = createFileRoute(
 	"/_sai/belief-&-thinking/quality-standard",
 )({
 	head: () => ({
-		meta: [{ title: "Quality Standard | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.qs_page_title()} | Sekolah Alam Indonesia` }],
 	}),
 	component: QualityStandardPage,
 });
+
+const PAGE_TITLE = m.qs_page_title();
 
 function QualityStandardPage() {
 	return (
@@ -23,7 +26,7 @@ function QualityStandardPage() {
 			/>
 
 			<PageHeader
-				title="Quality Standard"
+				title={PAGE_TITLE}
 				textColor="text-custom-hijau-SAI-800"
 				backgroundColor="bg-custom-hijau-SAI-200"
 				decorationColor="custom-hijau-SAI-400"
@@ -33,59 +36,34 @@ function QualityStandardPage() {
 				<div className="max-w-360 px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20">
 					<div className="flex-1 flex flex-col justify-start items-start gap-4 sm:gap-5 md:gap-6">
 						<div className="self-stretch text-neutral-400 text-base sm:text-lg font-medium font-formata leading-6">
-							Konsep Dasar
+							{m.nav_konsep_dasar()}
 						</div>
 						<div className="self-stretch text-neutral-600 text-xl sm:text-2xl md:text-3xl font-medium font-formata leading-7 sm:leading-8">
-							Standar Kualitas Sekolah (SKS)
+							{m.qs_heading()}
 						</div>
 						<div className="self-stretch text-neutral-600 text-sm sm:text-base md:text-lg font-formata leading-6 sm:leading-7">
 							<span className="font-medium">What</span>
 							<br />
-							Standar kualitas sekolah adalah sebuah peta jalan untuk menjadikan
-							unit-unit Sekolah Alam Indonesia menjadi Center of Excellence in
-							Education System yang terdiri dari 6 standar, yaitu:
+							{m.qs_what_p1()}
 							<br />
 							<br />
-							1. Standar pendidikan;
-							<br />
-							2. Standar pengembangan manusia;
-							<br />
-							3. Standar keuangan;
-							<br />
-							4. Standar komunitas;
-							<br />
-							5. Standar aset;
-							<br />
-							6. Standar keselamatan, kesehatan dan lingkungan.
+							<span className="whitespace-pre-line">{m.qs_what_list()}</span>
 							<br />
 							<br />
-							Setiap standar kualitas sekolah dinilai berdasarkan 4 level of
-							excellence, yaitu:
+							{m.qs_levels_intro()}
 							<br />
 							<br />
-							1. Underdeveloped;
-							<br />
-							2. Survive & sporadic;
-							<br />
-							3. Effective & documented;
-							<br />
-							4. Continuous improvement & extended impact.
+							<span className="whitespace-pre-line">{m.qs_levels_list()}</span>
 							<br />
 							<br />
 							<span className="font-medium">Why</span>
 							<br />
-							Dengan adanya standar kualitas sekolah, harapannya setiap unit
-							Sekolah Alam Indonesia dapat menentukan posisinya saat ini dan
-							tahu dengan pasti kemana arah menuju Global Center of Excellence
-							in Education System.
+							{m.qs_why()}
 							<br />
 							<br />
-							<span className="font-medium">Where & Who</span>
+							<span className="font-medium">Where &amp; Who</span>
 							<br />
-							Standar kualitas sekolah adalah dokumen yang dikembangkan oleh
-							fungsi strategis untuk diterapkan oleh unit Sekolah Alam Indonesia
-							dan akan dikontrol oleh fungsi strategis melalui dashboard (google
-							drive):{" "}
+							{m.qs_where_who()}{" "}
 							<SiteLink
 								href={"mailto:sekolahalamindonesia.globaledu@gmail.com"}
 								className="underline"
@@ -96,20 +74,12 @@ function QualityStandardPage() {
 							<br />
 							<span className="font-medium">When</span>
 							<br />
-							Standar kualitas sekolah ini akan mulai diterapkan di seluruh unit
-							sekolah alam indonesia dengan secara bertahap mulai 1 Agustus 2023
-							dengan melakukan studi baseline di setiap unit Sekolah Alam
-							Indonesia.
+							{m.qs_when()}
 							<br />
 							<br />
 							<span className="font-medium">How</span>
 							<br />
-							Setiap unit Sekolah Alam Indonesia perlu terus melakukan asesmen
-							capaian sekolahnya dan disertai dengan bukti yang otentik. Sebagai
-							awalan, setiap unit Sekolah Alam Indonesia akan melakukan studi
-							baseline untuk menentukan posisi awal setiap unit sekolah saat
-							ini. Hasil penilaian ini yang kemudian akan jadi dasar Rencana
-							Komprehensif Sekolah (RKS) ke depan.
+							{m.qs_how()}
 						</div>
 					</div>
 				</div>
