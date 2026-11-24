@@ -41,6 +41,8 @@ export function getNavItems(schools?: SchoolNavItem[]): NavItem[] {
 	const opini = m.nav_opini();
 	const unitUsaha = m.nav_unit_usaha();
 	const guruMenginspirasi = m.nav_guru_menginspirasi();
+	const lokusSai = m.lokus_sai_title();
+	const sahabatSai = m.sahabat_sai_title();
 
 	return [
 		{ name: "About", href: "/about" },
@@ -161,10 +163,10 @@ export function getNavItems(schools?: SchoolNavItem[]): NavItem[] {
 					subItemSelection: {
 						storageKey: "activeTab",
 						values: {
-							[berita]: "Berita",
-							[artikel]: "Artikel",
-							[opini]: "Opini",
-							Blog: "Blog",
+							[berita]: "berita",
+							[artikel]: "artikel",
+							[opini]: "opini",
+							Blog: "blog",
 						},
 					},
 					subItems: [berita, artikel, opini, "Blog"],
@@ -194,8 +196,8 @@ export function getNavItems(schools?: SchoolNavItem[]): NavItem[] {
 			title: "Collaboration",
 			description: m.nav_desc_collaborations(),
 			dropdownItems: [
-				{ label: "Lokus SAI", href: "/collaborations/lokus-sai" },
-				{ label: "Sahabat SAI", href: "/collaborations/sahabat-sai" },
+				{ label: lokusSai, href: "/collaborations/lokus-sai" },
+				{ label: sahabatSai, href: "/collaborations/sahabat-sai" },
 				{ label: "Alumni", href: "/collaborations/alumni" },
 				{ label: unitUsaha, href: "/collaborations/unit-usaha" },
 			],
