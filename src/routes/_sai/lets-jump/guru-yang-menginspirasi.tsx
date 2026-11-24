@@ -8,11 +8,19 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import { type Locale, localeParams } from "#/lib/sanity/localization";
+import { guruYangMenginspirasiQuery } from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
-const getGuruContent = createServerFn({ method: "GET" }).handler(() =>
-	sanityClient.fetch<GuruContent | null>(GURU_QUERY),
-);
+const getGuruContent = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(({ data }) =>
+		sanityClient.fetch<GuruContent | null>(
+			guruYangMenginspirasiQuery,
+			localeParams(data.locale),
+		),
+	);
 
 export const Route = createFileRoute("/_sai/lets-jump/guru-yang-menginspirasi")(
 	{
@@ -23,7 +31,7 @@ export const Route = createFileRoute("/_sai/lets-jump/guru-yang-menginspirasi")(
 				},
 			],
 		}),
-		loader: () => getGuruContent(),
+		loader: () => getGuruContent({ data: { locale: getLocale() } }),
 		component: GuruYangMenginspirasiPage,
 	},
 );
@@ -36,14 +44,6 @@ type GuruContent = {
 	description?: PortableTextValue;
 	gallery?: GalleryImage[];
 };
-
-const GURU_QUERY = `*[_type == "guruYangMenginspirasi" && _id == "guruContent"][0]{
-  description,
-  "gallery": gallery[]{
-    "url": image.asset->url,
-    alt
-  }
-}`;
 
 function GuruYangMenginspirasiPage() {
 	const content = Route.useLoaderData();
