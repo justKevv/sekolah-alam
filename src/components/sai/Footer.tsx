@@ -1,9 +1,14 @@
 import SiteLink from "#/components/sai/SiteLink";
+import type { SocialSettings } from "#/lib/sanity/socialSettings";
 import * as m from "#/paraglide/messages";
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
-  
+type FooterProps = {
+	settings: SocialSettings;
+};
+
+export default function Footer({ settings }: FooterProps) {
+	const currentYear = new Date().getFullYear();
+
 	return (
 		<footer className="w-full bg-[#04262A] mx-auto text-white px-6 py-12 sm:px-8 sm:py-16 lg:px-20 lg:py-24 font-formata relative z-20">
 			<div className="max-w-360 p-10 mx-auto">
@@ -326,7 +331,9 @@ export default function Footer() {
 					{/* Column 5 */}
 					<div className="flex flex-col gap-8">
 						<div className="flex flex-col gap-4">
-							<h3 className="text-base font-bold text-white">{m.nav_unit_usaha()}</h3>
+							<h3 className="text-base font-bold text-white">
+								{m.nav_unit_usaha()}
+							</h3>
 							<ul className="flex flex-col gap-3 font-normal opacity-80">
 								<li>
 									<SiteLink
@@ -387,8 +394,8 @@ export default function Footer() {
 				<div className="mt-16 pt-8 border-t border-white/10 text-sm leading-6 flex flex-col md:flex-row md:justify-between items-start md:items-center gap-8 md:gap-4">
 					{/* Address & Copyright */}
 					<div className="flex flex-col gap-2 max-w-sm">
-						<div className="opacity-80">
-							Komplek Ruko Mutiara Gandul. Cinere, Depok City 16512
+						<div className="opacity-80 whitespace-pre-line">
+							{settings.address}
 						</div>
 						<div className="opacity-60 text-xs">
 							© {currentYear} Sekolah Alam Indonesia. All Right Reserved
@@ -398,22 +405,30 @@ export default function Footer() {
 					{/* Contact & Socials */}
 					<div className="flex flex-col md:items-end gap-4">
 						<div className="flex flex-col md:flex-row gap-2 md:gap-6 opacity-80">
-							<span className="hover:text-white cursor-pointer hover:underline">
-								E: info@sekolahalam.id
-							</span>
-							<span className="hover:text-white cursor-pointer hover:underline">
-								W: +62 856 48 55 22 11
-							</span>
+							<a
+								href={settings.emailUrl}
+								className="hover:text-white cursor-pointer hover:underline"
+							>
+								E: {settings.email}
+							</a>
+							<a
+								href={settings.phoneUrl}
+								className="hover:text-white cursor-pointer hover:underline"
+							>
+								W: +{settings.phone}
+							</a>
 						</div>
 
 						<div className="flex items-center gap-4">
 							<span className="opacity-80">{m.footer_follow()}</span>
 							<div className="flex gap-4">
 								<a
-									href="#"
+									href={settings.facebookUrl}
 									className="w-6 h-6 relative hover:opacity-80 hover:scale-110 transition-all"
 								>
+									<span className="sr-only">Facebook</span>
 									<svg
+										aria-hidden="true"
 										id="Facebook_F_24"
 										width="100%"
 										height="100%"
@@ -450,10 +465,12 @@ export default function Footer() {
 									</svg>
 								</a>
 								<a
-									href="#"
+									href={settings.youtubeUrl}
 									className="w-6 h-6 relative hover:opacity-80 hover:scale-110 transition-all"
 								>
+									<span className="sr-only">YouTube</span>
 									<svg
+										aria-hidden="true"
 										width="100%"
 										height="100%"
 										viewBox="0 0 24 24"
@@ -466,10 +483,12 @@ export default function Footer() {
 									</svg>
 								</a>
 								<a
-									href="#"
+									href={settings.instagramUrl}
 									className="w-6 h-6 relative hover:opacity-80 hover:scale-110 transition-all"
 								>
+									<span className="sr-only">Instagram</span>
 									<svg
+										aria-hidden="true"
 										width="100%"
 										height="100%"
 										viewBox="0 0 24 24"

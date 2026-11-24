@@ -1,8 +1,14 @@
-export default function WhatsAppButton() {
+import type { SocialSettings } from "#/lib/sanity/socialSettings";
+
+type WhatsAppButtonProps = {
+	settings: SocialSettings;
+};
+
+export default function WhatsAppButton({ settings }: WhatsAppButtonProps) {
 	return (
 		<div className="fixed bottom-6 right-6 z-50">
 			<a
-				href="https://wa.me/XXXXXXXXXXX"
+				href={settings.whatsAppUrl}
 				target="_blank"
 				rel="noopener noreferrer"
 				aria-label="Chat on WhatsApp"
