@@ -62,7 +62,7 @@ function InspirationPage() {
 	const { articlesByCategory } = Route.useLoaderData();
 
 	return (
-		<div className="w-full min-h-screen flex flex-col">
+		<div className="w-full min-h-fit flex flex-col">
 			<Navbar />
 
 			<PageHeader
