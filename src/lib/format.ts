@@ -1,10 +1,12 @@
+import { getLocale } from "#/paraglide/runtime";
+
 export function formatDateTime(value?: string | null) {
 	if (!value) return undefined;
 
 	const date = new Date(value);
 	if (Number.isNaN(date.getTime())) return value;
 
-	const datePart = new Intl.DateTimeFormat("id-ID", {
+	const datePart = new Intl.DateTimeFormat(getLocale(), {
 		day: "numeric",
 		month: "long",
 		year: "numeric",
