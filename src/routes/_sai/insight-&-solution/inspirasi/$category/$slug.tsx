@@ -1,6 +1,6 @@
 import type { PortableTextComponents } from "@portabletext/react";
 import { PortableText } from "@portabletext/react";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import type { ComponentProps, ReactNode } from "react";
 import ContentDetailLayout from "#/components/sai/ContentDetailLayout";
@@ -9,26 +9,28 @@ import NotFoundMessage from "#/components/sai/NotFoundMessage";
 import { isArticleCategory } from "#/lib/articleCategories";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
-import { articleSlug } from "#/lib/slugify";
+import type { Locale } from "#/lib/sanity/localization";
+import {
+	translatedDocumentByIdParams,
+	translatedDocumentByIdQuery,
+	translatedDocumentBySlugParams,
+	translatedDocumentBySlugQuery,
+} from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
 type PortableTextValue = NonNullable<
 	ComponentProps<typeof PortableText>["value"]
 >;
 
 type ArticleDocument = {
+	_id?: string;
+	slug?: string;
 	title: string;
 	publishedAt: string;
 	body: PortableTextValue;
 	imageUrl?: string;
 };
-
-const ARTICLE_DETAIL_QUERY = `*[_type == $category] | order(publishedAt desc){
-  title,
-  publishedAt,
-  body,
-  "imageUrl": image.asset->url
-}`;
 
 const portableTextComponents: PortableTextComponents = {
 	block: {
@@ -54,33 +56,49 @@ const portableTextComponents: PortableTextComponents = {
 };
 
 const getArticle = createServerFn({ method: "GET" })
-	.validator((data: { category: string; slug: string }) => data)
+	.validator((data: { category: string; slug: string; locale: Locale }) => data)
 	.handler(async ({ data }) => {
 		if (!isArticleCategory(data.category)) {
-			return null;
+			return { post: null, isLegacy: false };
 		}
 
-		const articles = await sanityClient.fetch<ArticleDocument[]>(
-			ARTICLE_DETAIL_QUERY,
-			{ category: data.category },
+		const locale = data.locale;
+		const post = await sanityClient.fetch<ArticleDocument | null>(
+			translatedDocumentBySlugQuery(data.category),
+			translatedDocumentBySlugParams(data.category, locale, data.slug),
 		);
 
-		return (
-			articles.find((item) => articleSlug(item.title) === data.slug) ?? null
+		if (post) return { post, isLegacy: false };
+
+		const legacyPost = await sanityClient.fetch<ArticleDocument | null>(
+			translatedDocumentByIdQuery(data.category),
+			translatedDocumentByIdParams(data.category, locale, data.slug),
 		);
+
+		return { post: legacyPost, isLegacy: Boolean(legacyPost) };
 	});
 
 export const Route = createFileRoute(
 	"/_sai/insight-&-solution/inspirasi/$category/$slug",
 )({
 	loader: async ({ params }) => {
-		const article = await getArticle({ data: params });
+		const result = await getArticle({
+			data: { ...params, locale: getLocale() },
+		});
 
-		if (!article) {
+		if (!result.post) {
 			throw notFound();
 		}
 
-		return article;
+		if (result.isLegacy && result.post.slug) {
+			throw redirect({
+				to: "/insight-&-solution/inspirasi/$category/$slug",
+				params: { category: params.category, slug: result.post.slug },
+				replace: true,
+			});
+		}
+
+		return result.post;
 	},
 	head: ({ loaderData }) => ({
 		meta: [
