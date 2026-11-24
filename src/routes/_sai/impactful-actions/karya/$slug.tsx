@@ -1,5 +1,5 @@
 import { PortableText } from "@portabletext/react";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import type { ComponentProps } from "react";
 import ContentDetailLayout from "#/components/sai/ContentDetailLayout";
@@ -8,62 +8,75 @@ import Navbar from "#/components/sai/Navbar";
 import NotFoundMessage from "#/components/sai/NotFoundMessage";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
-import { slugify } from "#/lib/slugify";
+import type { Locale } from "#/lib/sanity/localization";
+import {
+	translatedDocumentByIdParams,
+	translatedDocumentByIdQuery,
+	translatedDocumentBySlugParams,
+	translatedDocumentBySlugQuery,
+} from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
 type PortableTextValue = NonNullable<
 	ComponentProps<typeof PortableText>["value"]
 >;
 
 type KaryaPost = {
+	_id?: string;
+	slug?: string;
 	title?: string;
 	dateAdded?: string;
 	description?: PortableTextValue;
 	imageUrl?: string;
-	imageAlt?: string;
+	image?: { alt?: string };
 	karyas?: Array<{
+		_key: string;
 		title?: string;
 		link?: string;
 	}>;
 };
 
-const KARYA_DETAIL_QUERY = `*[_type == "karya"]{
-  title,
-  dateAdded,
-  description,
-  "imageUrl": image.asset->url,
-  "imageAlt": image.alt,
-  karyas[]{
-    title,
-    link
-  }
-}`;
-
 const FALLBACK_IMAGE = "/empty-image.png";
 
 const getKaryaDetail = createServerFn({ method: "GET" })
-	.validator((data: { slug: string }) => data)
+	.validator((data: { slug: string; locale: Locale }) => data)
 	.handler(async ({ data }) => {
-		const posts = await sanityClient.fetch<KaryaPost[]>(KARYA_DETAIL_QUERY);
-
-		return (
-			posts.find(
-				(item) =>
-					slugify(item.title || "untitled-karya", { lower: true }) ===
-					data.slug,
-			) ?? null
+		const locale = data.locale;
+		const post = await sanityClient.fetch<KaryaPost | null>(
+			translatedDocumentBySlugQuery("karya"),
+			translatedDocumentBySlugParams("karya", locale, data.slug),
 		);
+
+		if (post) return { post, isLegacy: false };
+
+		const legacyPost = await sanityClient.fetch<KaryaPost | null>(
+			translatedDocumentByIdQuery("karya"),
+			translatedDocumentByIdParams("karya", locale, data.slug),
+		);
+
+		return { post: legacyPost, isLegacy: Boolean(legacyPost) };
 	});
 
 export const Route = createFileRoute("/_sai/impactful-actions/karya/$slug")({
 	loader: async ({ params }) => {
-		const post = await getKaryaDetail({ data: params });
+		const result = await getKaryaDetail({
+			data: { slug: params.slug, locale: getLocale() },
+		});
 
-		if (!post) {
+		if (!result.post) {
 			throw notFound();
 		}
 
-		return post;
+		if (result.isLegacy && result.post.slug) {
+			throw redirect({
+				to: "/impactful-actions/karya/$slug",
+				params: { slug: result.post.slug },
+				replace: true,
+			});
+		}
+
+		return result.post;
 	},
 	head: ({ loaderData }) => ({
 		meta: [
@@ -102,7 +115,7 @@ function KaryaDetailPage() {
 							width={1600}
 							height={1200}
 							src={post.imageUrl || FALLBACK_IMAGE}
-							alt={post.imageAlt || title}
+							alt={post.image?.alt || title}
 							className="w-auto max-w-full h-auto max-h-[456px] object-contain rounded-lg"
 						/>
 						{description && (
@@ -124,10 +137,7 @@ function KaryaDetailPage() {
 					{post.karyas && post.karyas.length > 0 && (
 						<div className="w-full flex flex-col gap-4 text-neutral-700 font-formata">
 							{post.karyas.map((karya, index) => (
-								<div
-									key={`${karya.title || "karya"}-${index}`}
-									className="flex flex-col gap-2"
-								>
+								<div key={karya._key} className="flex flex-col gap-2">
 									{karya.title && (
 										<p className="text-base sm:text-lg font-medium">
 											{index + 1}. {karya.title}
