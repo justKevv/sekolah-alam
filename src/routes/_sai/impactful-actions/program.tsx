@@ -6,29 +6,29 @@ import ProgramContent, {
 	type ProgramPost,
 } from "#/components/sai/ProgramContent";
 import { sanityClient } from "#/lib/sanity/client";
+import type { Locale } from "#/lib/sanity/localization";
+import {
+	translatedDocumentListParams,
+	translatedDocumentListQuery,
+} from "#/lib/sanity/queries";
+import { getLocale } from "#/paraglide/runtime";
 
-const getPrograms = createServerFn({ method: "GET" }).handler(() =>
-	sanityClient.fetch<ProgramPost[]>(PROGRAMS_QUERY),
-);
+const getPrograms = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(({ data }) =>
+		sanityClient.fetch<ProgramPost[]>(
+			translatedDocumentListQuery("program"),
+			translatedDocumentListParams("program", data.locale),
+		),
+	);
 
 export const Route = createFileRoute("/_sai/impactful-actions/program")({
 	head: () => ({
 		meta: [{ title: "Program | Sekolah Alam Indonesia" }],
 	}),
-	loader: () => getPrograms(),
+	loader: () => getPrograms({ data: { locale: getLocale() } }),
 	component: ProgramPage,
 });
-
-const PROGRAMS_QUERY = `*[_type == "program"] | order(_createdAt asc){
-  _id,
-  name,
-  title,
-  description,
-  "gallery": gallery[]{
-    "url": image.asset->url,
-    alt
-  }
-}`;
 
 function ProgramPage() {
 	const posts = Route.useLoaderData();
