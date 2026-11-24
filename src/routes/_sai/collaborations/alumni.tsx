@@ -8,17 +8,25 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import { type Locale, localeParams } from "#/lib/sanity/localization";
+import { alumniQuery } from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
-const getAlumni = createServerFn({ method: "GET" }).handler(() =>
-	sanityClient.fetch<AlumniContent | null>(ALUMNI_QUERY),
-);
+const getAlumni = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(({ data }) =>
+		sanityClient.fetch<AlumniContent | null>(
+			alumniQuery,
+			localeParams(data.locale),
+		),
+	);
 
 export const Route = createFileRoute("/_sai/collaborations/alumni")({
 	head: () => ({
 		meta: [{ title: "Alumni | Sekolah Alam Indonesia" }],
 	}),
-	loader: () => getAlumni(),
+	loader: () => getAlumni({ data: { locale: getLocale() } }),
 	component: AlumniPage,
 });
 
@@ -27,6 +35,7 @@ type PortableTextValue = NonNullable<
 >;
 
 type AlumniPerson = {
+	_key: string;
 	name: string;
 	journey: string;
 	image?: {
@@ -40,22 +49,6 @@ type AlumniContent = {
 	gallery?: GalleryImage[];
 	alumni?: AlumniPerson[];
 };
-
-const ALUMNI_QUERY = `*[_type == "alumni"][0]{
-  description,
-  "gallery": gallery[]{
-    "url": image.asset->url,
-    alt
-  },
-  alumni[]{
-    name,
-    journey,
-    image {
-      "url": asset->url,
-      alt
-    }
-  }
-}`;
 
 function EmptyUserImage() {
 	return (
@@ -153,9 +146,9 @@ function AlumniPage() {
 							</div>
 
 							{/* Data Rows */}
-							{alumni.map((person, index) => (
+							{alumni.map((person) => (
 								<div
-									key={index}
+									key={person._key}
 									className="w-full inline-flex justify-start items-start"
 								>
 									<div className="w-32 p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
@@ -190,9 +183,9 @@ function AlumniPage() {
 
 						{/* Mobile/Tablet Card View */}
 						<div className="md:hidden w-full flex flex-col gap-3 sm:gap-4">
-							{alumni.map((person, index) => (
+							{alumni.map((person) => (
 								<div
-									key={index}
+									key={person._key}
 									className="w-full p-4 bg-white rounded-xl sm:rounded-2xl border border-stone-300 flex flex-col gap-3"
 								>
 									<div className="flex gap-3 sm:gap-4">
