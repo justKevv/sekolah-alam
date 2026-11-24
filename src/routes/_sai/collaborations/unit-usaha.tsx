@@ -5,17 +5,25 @@ import type { ComponentProps } from "react";
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import { type Locale, localeParams } from "#/lib/sanity/localization";
+import { unitUsahaQuery } from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
-const getUnitUsaha = createServerFn({ method: "GET" }).handler(() =>
-	sanityClient.fetch<UnitUsahaContent | null>(UNIT_USAHA_QUERY),
-);
+const getUnitUsaha = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(({ data }) =>
+		sanityClient.fetch<UnitUsahaContent | null>(
+			unitUsahaQuery,
+			localeParams(data.locale),
+		),
+	);
 
 export const Route = createFileRoute("/_sai/collaborations/unit-usaha")({
 	head: () => ({
 		meta: [{ title: `${m.nav_unit_usaha()} | Sekolah Alam Indonesia` }],
 	}),
-	loader: () => getUnitUsaha(),
+	loader: () => getUnitUsaha({ data: { locale: getLocale() } }),
 	component: UnitUsahaPage,
 });
 
@@ -36,18 +44,6 @@ type UnitUsahaContent = {
 	description?: PortableTextValue;
 	units?: UnitUsaha[];
 };
-
-const UNIT_USAHA_QUERY = `*[_type == "unitUsaha"][0]{
-  description,
-  units[]{
-    _key,
-    name,
-    image {
-      "url": asset->url,
-      alt
-    }
-  }
-}`;
 
 const FALLBACK_IMAGE = "/empty-image.png";
 
