@@ -3,18 +3,11 @@ import { createServerFn } from "@tanstack/react-start";
 import InspirationContent from "#/components/sai/InspirationContent";
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
+import { ARTICLE_CATEGORIES } from "#/lib/articleCategories";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
 import { articleSlug } from "#/lib/slugify";
-
-const CATEGORIES = ["berita", "artikel", "opini", "blog"] as const;
-
-const CATEGORY_LABELS: Record<(typeof CATEGORIES)[number], string> = {
-	berita: "Berita",
-	artikel: "Artikel",
-	opini: "Opini",
-	blog: "Blog",
-};
+import * as m from "#/paraglide/messages";
 
 type ArticleDocument = {
 	title: string;
@@ -30,14 +23,14 @@ const ARTICLES_QUERY = `*[_type == $category] | order(publishedAt desc){
 
 const getArticleList = createServerFn({ method: "GET" }).handler(async () => {
 	const lists = await Promise.all(
-		CATEGORIES.map((category) =>
+		ARTICLE_CATEGORIES.map((category) =>
 			sanityClient.fetch<ArticleDocument[]>(ARTICLES_QUERY, { category }),
 		),
 	);
 
 	const articlesByCategory = Object.fromEntries(
-		CATEGORIES.map((category, index) => [
-			CATEGORY_LABELS[category],
+		ARTICLE_CATEGORIES.map((category, index) => [
+			category,
 			lists[index].map((item) => ({
 				title: item.title,
 				slug: articleSlug(item.title),
@@ -53,7 +46,7 @@ const getArticleList = createServerFn({ method: "GET" }).handler(async () => {
 export const Route = createFileRoute("/_sai/insight-&-solution/inspirasi/")({
 	loader: () => getArticleList(),
 	head: () => ({
-		meta: [{ title: "Inspirasi | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.nav_inspirasi()} | Sekolah Alam Indonesia` }],
 	}),
 	component: InspirationPage,
 });
@@ -66,7 +59,7 @@ function InspirationPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Inspirasi"
+				title={m.nav_inspirasi()}
 				backgroundColor="bg-custom-jingga-SAI-500"
 				decorationColor="custom-jingga-SAI-400"
 			/>

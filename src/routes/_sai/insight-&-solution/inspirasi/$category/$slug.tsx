@@ -6,13 +6,11 @@ import type { ComponentProps, ReactNode } from "react";
 import ContentDetailLayout from "#/components/sai/ContentDetailLayout";
 import Navbar from "#/components/sai/Navbar";
 import NotFoundMessage from "#/components/sai/NotFoundMessage";
+import { isArticleCategory } from "#/lib/articleCategories";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
 import { articleSlug } from "#/lib/slugify";
-
-const CATEGORIES = ["berita", "artikel", "opini", "blog"] as const;
-
-type Category = (typeof CATEGORIES)[number];
+import * as m from "#/paraglide/messages";
 
 type PortableTextValue = NonNullable<
 	ComponentProps<typeof PortableText>["value"]
@@ -31,10 +29,6 @@ const ARTICLE_DETAIL_QUERY = `*[_type == $category] | order(publishedAt desc){
   body,
   "imageUrl": image.asset->url
 }`;
-
-function isCategory(value: string): value is Category {
-	return (CATEGORIES as readonly string[]).includes(value);
-}
 
 const portableTextComponents: PortableTextComponents = {
 	block: {
@@ -62,7 +56,7 @@ const portableTextComponents: PortableTextComponents = {
 const getArticle = createServerFn({ method: "GET" })
 	.validator((data: { category: string; slug: string }) => data)
 	.handler(async ({ data }) => {
-		if (!isCategory(data.category)) {
+		if (!isArticleCategory(data.category)) {
 			return null;
 		}
 
@@ -91,15 +85,15 @@ export const Route = createFileRoute(
 	head: ({ loaderData }) => ({
 		meta: [
 			{
-				title: `${loaderData?.title ?? "Artikel"} | Sekolah Alam Indonesia`,
+				title: `${loaderData?.title ?? m.nav_artikel()} | Sekolah Alam Indonesia`,
 			},
 		],
 	}),
 	notFoundComponent: () => (
 		<NotFoundMessage
-			message="Artikel tidak ditemukan."
+			message={m.inspiration_article_not_found()}
 			backHref="/insight-&-solution/inspirasi"
-			backLabel="Kembali ke daftar inspirasi"
+			backLabel={m.inspiration_back_to_list()}
 		/>
 	),
 	component: InspirationDetailPage,
@@ -120,7 +114,7 @@ function InspirationDetailPage() {
 			<ContentDetailLayout
 				title={article.title}
 				date={formatDateTime(article.publishedAt)}
-				backLabel="Kembali ke daftar artikel"
+				backLabel={m.inspiration_article_back_to_list()}
 			>
 				<div className="w-full h-auto sm:h-64 md:h-80 lg:h-[456px] py-2 sm:py-4 md:py-6 lg:py-10 bg-Primary-Jingga-SAI-Jingga-SAI-500 rounded-lg sm:rounded-2xl inline-flex justify-center items-center gap-6 sm:gap-10 overflow-hidden mb-6">
 					{article.imageUrl ? (

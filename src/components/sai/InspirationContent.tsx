@@ -1,9 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
+	ARTICLE_CATEGORIES,
+	type ArticleCategory,
+	isArticleCategory,
+} from "#/lib/articleCategories";
+import {
 	getNavSubitemSelection,
 	NAV_SUBITEM_EVENT,
 } from "#/lib/navigationSubitem";
+import * as m from "#/paraglide/messages";
 
 export interface Article {
 	title: string;
@@ -23,11 +29,17 @@ interface InspirationContentProps {
 export default function InspirationContent({
 	articlesByCategory,
 }: InspirationContentProps) {
-	const [activeTab, setActiveTab] = useState("Berita");
+	const [activeTab, setActiveTab] = useState<ArticleCategory>("berita");
 
 	useEffect(() => {
 		const selectTab = (tab: string) => {
-			if (Object.hasOwn(articlesByCategory, tab)) setActiveTab(tab);
+			const category = tab.toLowerCase();
+			if (
+				isArticleCategory(category) &&
+				Object.hasOwn(articlesByCategory, category)
+			) {
+				setActiveTab(category);
+			}
 		};
 		const savedTab = localStorage.getItem("activeTab");
 		if (savedTab && Object.hasOwn(articlesByCategory, savedTab)) {
@@ -41,20 +53,25 @@ export default function InspirationContent({
 			localStorage.removeItem(storageKey);
 		};
 		window.addEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
-		return () => window.removeEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
+		return () =>
+			window.removeEventListener(NAV_SUBITEM_EVENT, handleNavSubitem);
 	}, [articlesByCategory]);
 
-	const handleTabChange = (tabName: string) => {
-		setActiveTab(tabName);
-		localStorage.setItem("activeTab", tabName);
+	const handleTabChange = (tab: ArticleCategory) => {
+		setActiveTab(tab);
+		localStorage.setItem("activeTab", tab);
 	};
 
-	const tabs = [
-		{ name: "Berita" },
-		{ name: "Artikel" },
-		{ name: "Opini" },
-		{ name: "Blog" },
-	];
+	const categoryLabels: Record<ArticleCategory, string> = {
+		berita: m.nav_berita(),
+		artikel: m.nav_artikel(),
+		opini: m.nav_opini(),
+		blog: "Blog",
+	};
+	const tabs = ARTICLE_CATEGORIES.map((id) => ({
+		id,
+		label: categoryLabels[id],
+	}));
 
 	const ArticleCard = ({
 		title,
@@ -136,22 +153,22 @@ export default function InspirationContent({
 				<div className="size- inline-flex justify-start items-start gap-2 overflow-x-auto pb-2">
 					{tabs.map((tab) => (
 						<button
-							key={tab.name}
-							onClick={() => handleTabChange(tab.name)}
+							key={tab.id}
+							onClick={() => handleTabChange(tab.id)}
 							className={`${
-								activeTab === tab.name
+								activeTab === tab.id
 									? "self-stretch px-4 sm:px-5 md:px-8 lg:px-10 py-1.5 sm:py-2 md:py-2.5 bg-custom-hijau-SAI-400 rounded-3xl outline-1 -outline-offset-1 outline-custom-hijau-SAI-900 whitespace-nowrap"
 									: "size- px-4 sm:px-5 md:px-8 lg:px-10 py-1.5 sm:py-2 md:py-2.5 bg-white rounded-3xl outline-1 -outline-offset-1 outline-neutral-500 whitespace-nowrap"
 							} flex justify-center items-center gap-2.5 cursor-pointer transition-all duration-200 text-xs sm:text-sm md:text-base`}
 						>
 							<div
 								className={`justify-center ${
-									activeTab === tab.name
+									activeTab === tab.id
 										? "text-custom-hijau-SAI-950 text-xs sm:text-sm md:text-base font-medium font-formata leading-5"
 										: "text-neutral-500 text-xs sm:text-sm md:text-base font-normal font-formata leading-6"
 								}`}
 							>
-								{tab.name}
+								{tab.label}
 							</div>
 						</button>
 					))}
@@ -165,7 +182,7 @@ export default function InspirationContent({
 									title={article.title}
 									date={article.date}
 									image={article.image}
-									category={activeTab.toLowerCase()}
+									category={activeTab}
 									slug={article.slug}
 								/>
 							))}
@@ -175,7 +192,7 @@ export default function InspirationContent({
 							<div className="self-stretch flex flex-col justify-start items-center gap-2.5">
 								<button className="px-5 sm:px-6 md:px-7 lg:px-8 py-2 sm:py-2.5 md:py-3 lg:py-3.5 bg-orange-500 rounded-3xl shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] inline-flex justify-center items-center gap-2.5 overflow-hidden hover:bg-orange-600 transition-colors">
 									<span className="text-center text-white text-xs sm:text-sm md:text-base font-medium font-formata leading-4">
-										Lebih Banyak
+										{m.load_more()}
 									</span>
 								</button>
 							</div>
@@ -184,10 +201,10 @@ export default function InspirationContent({
 				) : (
 					<div className="self-stretch flex flex-col justify-center items-center gap-3 sm:gap-4 py-12 sm:py-16 md:py-20 px-4">
 						<div className="text-neutral-500 text-base sm:text-lg md:text-lg font-medium font-formata leading-6 text-center">
-							Tidak ada konten tersedia
+							{m.inspiration_no_content()}
 						</div>
 						<div className="text-neutral-400 text-xs sm:text-sm md:text-sm font-formata leading-5 text-center">
-							Silakan pilih kategori lain atau kembali lagi nanti
+							{m.inspiration_no_content_hint()}
 						</div>
 					</div>
 				)}
