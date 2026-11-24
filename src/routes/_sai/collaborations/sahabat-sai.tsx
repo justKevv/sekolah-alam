@@ -1,4 +1,5 @@
 import { PortableText } from "@portabletext/react";
+import type { SanityImageObject } from "@sanity/image-url";
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import type { ComponentProps } from "react";
@@ -8,17 +9,25 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient, urlFor } from "#/lib/sanity/client";
+import { type Locale, localeParams } from "#/lib/sanity/localization";
+import { sahabatSaiQuery } from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
-const getSahabatSai = createServerFn({ method: "GET" }).handler(() =>
-	sanityClient.fetch<SahabatSaiContent | null>(SAHABAT_SAI_QUERY),
-);
+const getSahabatSai = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(({ data }) =>
+		sanityClient.fetch<SahabatSaiContent | null>(
+			sahabatSaiQuery,
+			localeParams(data.locale),
+		),
+	);
 
 export const Route = createFileRoute("/_sai/collaborations/sahabat-sai")({
 	head: () => ({
 		meta: [{ title: `${m.sahabat_sai_title()} | Sekolah Alam Indonesia` }],
 	}),
-	loader: () => getSahabatSai(),
+	loader: () => getSahabatSai({ data: { locale: getLocale() } }),
 	component: SahabatSaiPage,
 });
 
@@ -27,47 +36,43 @@ type PortableTextValue = NonNullable<
 >;
 
 type Partner = {
+	_key: string;
 	image?: {
 		url?: string;
 		alt?: string;
 	};
 };
-type SanityImage = {
-	asset?: { _ref: string };
+type SahabatGalleryItem = {
+	_key: string;
 	alt?: string;
+	image?: SanityImageObject & { alt?: string };
 };
 
 type SahabatSaiContent = {
 	description?: PortableTextValue;
-	gallery?: { image?: SanityImage; alt?: string }[];
+	gallery?: SahabatGalleryItem[];
 	partners?: Partner[];
 };
-
-const SAHABAT_SAI_QUERY = `*[_type == "sahabatSai"][0]{
-  description,
-  gallery[]{
-    image,
-    alt
-  },
-  partners[]{
-    image {
-      "url": asset->url,
-      alt
-    }
-  }
-}`;
 
 function SahabatSaiPage() {
 	const content = Route.useLoaderData();
 
 	const description = content?.description;
-	const gallery: GalleryImage[] =
-		content?.gallery
-			?.filter((item) => item.image?.asset)
-			.map((item) => ({
-				url: urlFor(item.image!).url(),
-				alt: item.alt,
-			})) ?? [];
+	const gallery: GalleryImage[] = (content?.gallery ?? []).flatMap((item) => {
+		if (!item.image?.asset) return [];
+
+		return [
+			{
+				url: urlFor(item.image)
+					.width(972)
+					.height(644)
+					.fit("crop")
+					.auto("format")
+					.url(),
+				alt: item.alt || item.image.alt,
+			},
+		];
+	});
 	const partners =
 		content?.partners?.filter((partner) => partner.image?.url) ?? [];
 
@@ -108,12 +113,12 @@ function SahabatSaiPage() {
 							<div className="w-full flex flex-col sm:flex-row justify-center items-center flex-wrap gap-4 sm:gap-6 md:gap-8">
 								{partners.map((partner, index) => (
 									<img
-										key={`partner-${index}`}
+										key={partner._key}
 										width={400}
 										height={140}
 										className="w-40 sm:w-48 md:w-64 lg:w-80 h-auto object-contain"
-										src={partner.image!.url!}
-										alt={partner.image!.alt || `Partner ${index + 1}`}
+										src={partner.image?.url}
+										alt={partner.image?.alt || `Partner ${index + 1}`}
 									/>
 								))}
 							</div>
