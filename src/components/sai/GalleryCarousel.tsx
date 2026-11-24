@@ -53,7 +53,7 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
 								width={1920}
 								height={1440}
 								alt={image.alt || m.gallery_image_alt()}
-								className="w-full h-40 sm:h-44 rounded-2xl object-cover"
+								className="w-full h-40 sm:h-44 rounded-xl object-cover"
 								src={image.url}
 							/>
 						</button>
