@@ -258,7 +258,7 @@ const featuredPostFields = `
 `;
 
 export const featuredContentQuery = `
-*[_type == "featured"][0]{
+*[_type == "featured" && _id == "homepageSettings"][0]{
   _id,
   _type,
   title,
