@@ -8,17 +8,25 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import { type Locale, localeParams } from "#/lib/sanity/localization";
+import { lokusSaiQuery } from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
-const getLokusSai = createServerFn({ method: "GET" }).handler(() =>
-	sanityClient.fetch<LokusSaiContent | null>(LOKUS_SAI_QUERY),
-);
+const getLokusSai = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(({ data }) =>
+		sanityClient.fetch<LokusSaiContent | null>(
+			lokusSaiQuery,
+			localeParams(data.locale),
+		),
+	);
 
 export const Route = createFileRoute("/_sai/collaborations/lokus-sai")({
 	head: () => ({
 		meta: [{ title: `${m.lokus_sai_title()} | Sekolah Alam Indonesia` }],
 	}),
-	loader: () => getLokusSai(),
+	loader: () => getLokusSai({ data: { locale: getLocale() } }),
 	component: LokusSaiPage,
 });
 
@@ -30,14 +38,6 @@ type LokusSaiContent = {
 	description?: PortableTextValue;
 	gallery?: GalleryImage[];
 };
-
-const LOKUS_SAI_QUERY = `*[_type == "lokusSai"][0]{
-  description,
-  "gallery": gallery[]{
-    "url": image.asset->url,
-    alt
-  }
-}`;
 
 function LokusSaiPage() {
 	const content = Route.useLoaderData();
