@@ -11,7 +11,9 @@ import ScrollBackground, {
 } from "#/components/sai/ScrollBackground";
 import { MainVideo } from "#/components/sai/homepage/MainVideo";
 import { sanityClient } from "#/lib/sanity/client";
-import { articleSlug } from "#/lib/slugify";
+import { localeParams, type Locale } from "#/lib/sanity/localization";
+import { featuredContentQuery } from "#/lib/sanity/queries";
+import { getLocale } from "#/paraglide/runtime";
 import { SecondSection } from "#/components/sai/homepage/SecondSection";
 import { ThirdSection } from "#/components/sai/homepage/ThirdSection";
 import FourthSections from "#/components/sai/homepage/FourthSections";
@@ -22,29 +24,23 @@ import * as m from "#/paraglide/messages";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FEATURED_QUERY = `*[_type == "featured"] | order(_updatedAt desc)[0]{
-  "featuredPosts": featuredPosts[]->{
-    _type,
-    title,
-    "imageUrl": image.asset->url + "?w=800&auto=format"
-  },
-  "communityImages": communityImage[]{
-    "imageUrl": asset->url + "?w=800&auto=format"
-  }
-}`;
-
 const PLACEHOLDER_IMAGE = "/coming-soon-placeholder.svg";
 const SLOT_COUNT = 5;
 
-const getFeaturedPosts = createServerFn({ method: "GET" }).handler(async () => {
+const getFeaturedPosts = createServerFn({ method: "GET" })
+  .validator((data: { locale: Locale }) => data)
+  .handler(async ({ data }) => {
   const featured = await sanityClient.fetch<{
-    featuredPosts?: ({
-      _type: string;
-      title: string;
-      imageUrl?: string;
-    } | null)[];
-    communityImages?: ({ imageUrl?: string } | null)[];
-  } | null>(FEATURED_QUERY);
+    featuredPosts?: {
+      post: {
+        _type: string;
+        title: string;
+        imageUrl?: string;
+        slug: string;
+      } | null;
+    }[];
+    communityImages?: { imageUrl?: string }[];
+  } | null>(featuredContentQuery, localeParams(data.locale));
 
   const communityImages = (featured?.communityImages ?? [])
     .map((image) => image?.imageUrl)
@@ -52,30 +48,21 @@ const getFeaturedPosts = createServerFn({ method: "GET" }).handler(async () => {
     .slice(0, SLOT_COUNT);
 
   const posts: FeaturedPost[] = (featured?.featuredPosts ?? [])
+    .map((item) => item.post)
     .filter((post) => post !== null)
     .slice(0, SLOT_COUNT)
     .map((post) => ({
       title: post.title,
       image: post.imageUrl || PLACEHOLDER_IMAGE,
       type: post._type,
-      slug: articleSlug(post.title),
+      slug: post.slug,
     }));
-
-  while (posts.length < SLOT_COUNT) {
-    posts.push({
-      title: m.home_coming_soon(),
-      image: PLACEHOLDER_IMAGE,
-      type: "default",
-      slug: "#",
-      isPlaceholder: true,
-    });
-  }
 
   return { posts, communityImages };
 });
 
 export const Route = createFileRoute("/_sai/")({
-  loader: () => getFeaturedPosts(),
+  loader: () => getFeaturedPosts({ data: { locale: getLocale() } }),
   head: () => ({
     meta: [{ title: "Sekolah Alam Indonesia" }],
     links: [
@@ -130,7 +117,19 @@ const SCROLL_BACKGROUNDS: ScrollBackgroundSection[] = [
 ];
 
 function HomePage() {
-  const { posts: featuredPosts, communityImages } = Route.useLoaderData();
+  const { posts, communityImages } = Route.useLoaderData();
+  const featuredPosts = [...posts];
+
+  while (featuredPosts.length < SLOT_COUNT) {
+    featuredPosts.push({
+      title: m.home_coming_soon(),
+      image: PLACEHOLDER_IMAGE,
+      type: "default",
+      slug: "#",
+      isPlaceholder: true,
+    });
+  }
+
   useScrollTriggerRefresh();
 
   return (
