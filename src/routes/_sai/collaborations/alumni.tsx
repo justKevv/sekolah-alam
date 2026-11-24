@@ -8,6 +8,7 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import * as m from "#/paraglide/messages";
 
 const getAlumni = createServerFn({ method: "GET" }).handler(() =>
 	sanityClient.fetch<AlumniContent | null>(ALUMNI_QUERY),
@@ -136,12 +137,12 @@ function AlumniPage() {
 							<div className="w-full inline-flex justify-start items-center bg-zinc-300 border-b border-stone-300">
 								<div className="w-32 p-4 flex justify-start items-center gap-2.5">
 									<div className="justify-start text-neutral-600 text-base font-medium font-formata leading-6">
-										Foto
+										{m.alumni_photo()}
 									</div>
 								</div>
 								<div className="flex-1 p-4 flex justify-start items-center gap-2.5">
 									<div className="justify-start text-neutral-600 text-base font-medium font-formata leading-6">
-										Nama
+										{m.alumni_name()}
 									</div>
 								</div>
 								<div className="flex-1 p-4 flex justify-start items-center gap-2.5">
@@ -223,9 +224,12 @@ function AlumniPage() {
 						</div>
 
 						{/* More Button */}
-						<button className="mt-2 sm:mt-4 px-6 sm:px-8 py-3 sm:py-4 bg-custom-jingga-SAI-500 rounded-full flex justify-center items-center gap-2.5 overflow-hidden transition-all hover:bg-custom-jingga-SAI-600 active:scale-95">
+						<button
+							type="button"
+							className="mt-2 sm:mt-4 px-6 sm:px-8 py-3 sm:py-4 bg-custom-jingga-SAI-500 rounded-full flex justify-center items-center gap-2.5 overflow-hidden transition-all hover:bg-custom-jingga-SAI-600 active:scale-95"
+						>
 							<div className="text-center text-white text-sm sm:text-base font-medium font-formata leading-5">
-								Lebih Banyak
+								{m.load_more()}
 							</div>
 						</button>
 					</div>

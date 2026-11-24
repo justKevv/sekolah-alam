@@ -5,6 +5,7 @@ import type { ComponentProps } from "react";
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import * as m from "#/paraglide/messages";
 
 const getUnitUsaha = createServerFn({ method: "GET" }).handler(() =>
 	sanityClient.fetch<UnitUsahaContent | null>(UNIT_USAHA_QUERY),
@@ -12,7 +13,7 @@ const getUnitUsaha = createServerFn({ method: "GET" }).handler(() =>
 
 export const Route = createFileRoute("/_sai/collaborations/unit-usaha")({
 	head: () => ({
-		meta: [{ title: "Unit Usaha | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.nav_unit_usaha()} | Sekolah Alam Indonesia` }],
 	}),
 	loader: () => getUnitUsaha(),
 	component: UnitUsahaPage,
@@ -64,7 +65,7 @@ function UnitUsahaPage() {
 			/>
 
 			<PageHeader
-				title="Unit Usaha"
+				title={m.nav_unit_usaha()}
 				textColor="text-[#04262A]"
 				backgroundColor="bg-custom-pink-SAI-4"
 				decorationColor="custom-pink-SAI-5"
@@ -98,7 +99,11 @@ function UnitUsahaPage() {
 										width={262}
 										height={179}
 										src={unit.image?.url || FALLBACK_IMAGE}
-										alt={unit.image?.alt || unit.name || "Unit usaha"}
+										alt={
+											unit.image?.alt ||
+											unit.name ||
+											m.business_unit_image_alt()
+										}
 										className="self-stretch w-full h-32 sm:h-40 md:h-44 rounded-lg object-cover"
 									/>
 									{unit.name && (
@@ -113,7 +118,7 @@ function UnitUsahaPage() {
 						</div>
 					) : (
 						<div className="w-full rounded-2xl border border-stone-300 bg-stone-50 px-6 py-10 text-center text-neutral-500 font-formata">
-							Belum ada unit usaha.
+							{m.business_units_empty()}
 						</div>
 					)}
 				</div>

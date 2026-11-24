@@ -8,6 +8,7 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import * as m from "#/paraglide/messages";
 
 const getLokusSai = createServerFn({ method: "GET" }).handler(() =>
 	sanityClient.fetch<LokusSaiContent | null>(LOKUS_SAI_QUERY),
@@ -15,7 +16,7 @@ const getLokusSai = createServerFn({ method: "GET" }).handler(() =>
 
 export const Route = createFileRoute("/_sai/collaborations/lokus-sai")({
 	head: () => ({
-		meta: [{ title: "Lokus SAI | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.lokus_sai_title()} | Sekolah Alam Indonesia` }],
 	}),
 	loader: () => getLokusSai(),
 	component: LokusSaiPage,
@@ -49,7 +50,7 @@ function LokusSaiPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Lokus SAI"
+				title={m.lokus_sai_title()}
 				backgroundColor="bg-custom-merah-SAI-3"
 				decorationColor="custom-merah-SAI-4"
 			/>

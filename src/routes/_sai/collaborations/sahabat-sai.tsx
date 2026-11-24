@@ -8,6 +8,7 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient, urlFor } from "#/lib/sanity/client";
+import * as m from "#/paraglide/messages";
 
 const getSahabatSai = createServerFn({ method: "GET" }).handler(() =>
 	sanityClient.fetch<SahabatSaiContent | null>(SAHABAT_SAI_QUERY),
@@ -15,7 +16,7 @@ const getSahabatSai = createServerFn({ method: "GET" }).handler(() =>
 
 export const Route = createFileRoute("/_sai/collaborations/sahabat-sai")({
 	head: () => ({
-		meta: [{ title: "Sahabat SAI | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.sahabat_sai_title()} | Sekolah Alam Indonesia` }],
 	}),
 	loader: () => getSahabatSai(),
 	component: SahabatSaiPage,
@@ -75,7 +76,7 @@ function SahabatSaiPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Sahabat SAI"
+				title={m.sahabat_sai_title()}
 				backgroundColor="bg-custom-merah-SAI-5"
 				decorationColor="custom-merah-SAI-4"
 			/>
@@ -102,7 +103,7 @@ function SahabatSaiPage() {
 					{partners.length > 0 && (
 						<div className="w-full pt-4 sm:pt-6 md:pt-8 pb-8 sm:pb-12 md:pb-16 flex flex-col justify-center items-center gap-4 sm:gap-6 md:gap-8 lg:gap-16">
 							<div className="w-full text-neutral-600 text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium font-formata leading-7 sm:leading-8 text-start">
-								Partner Kami
+								{m.collaboration_partners()}
 							</div>
 							<div className="w-full flex flex-col sm:flex-row justify-center items-center flex-wrap gap-4 sm:gap-6 md:gap-8">
 								{partners.map((partner, index) => (
