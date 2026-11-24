@@ -6,6 +6,9 @@ import ScrollBackground, {
 } from "#/components/sai/ScrollBackground";
 import type { SanityImageObject } from "@sanity/image-url";
 import { sanityClient, urlFor } from "#/lib/sanity/client";
+import { localeParams, type Locale } from "#/lib/sanity/localization";
+import { aboutPageQuery } from "#/lib/sanity/queries";
+import { getLocale } from "#/paraglide/runtime";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from '@gsap/react';
@@ -32,32 +35,18 @@ type AboutPageContent = {
   sections?: (AboutSection | null)[] | null;
 };
 
-const ABOUT_PAGE_QUERY = `*[_type == "aboutPage"][0]{
-  sections[]{
-    _key,
-    title,
-    people[]{
-      _key,
-      name,
-      jobTitle,
-      subtitle,
-      image {
-        asset,
-        crop,
-        hotspot,
-        alt
-      }
-    }
-  }
-}`;
-
-const getAboutPage = createServerFn({ method: "GET" }).handler(() =>
-  sanityClient.fetch<AboutPageContent | null>(ABOUT_PAGE_QUERY),
-);
+const getAboutPage = createServerFn({ method: "GET" })
+  .validator((data: { locale: Locale }) => data)
+  .handler(({ data }) =>
+    sanityClient.fetch<AboutPageContent | null>(
+      aboutPageQuery,
+      localeParams(data.locale),
+    ),
+  );
 
 export const Route = createFileRoute('/_sai/about')({
   staticData: { hideFooter: true },
-  loader: () => getAboutPage(),
+  loader: () => getAboutPage({ data: { locale: getLocale() } }),
   head: () => ({
     meta: [
       { title: "Tentang Kami | Sekolah Alam Indonesia" },
