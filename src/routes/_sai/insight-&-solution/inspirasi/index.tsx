@@ -6,45 +6,51 @@ import PageHeader from "#/components/sai/PageHeader";
 import { ARTICLE_CATEGORIES } from "#/lib/articleCategories";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
-import { articleSlug } from "#/lib/slugify";
+import type { Locale } from "#/lib/sanity/localization";
+import {
+	translatedDocumentListParams,
+	translatedDocumentListQuery,
+} from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
 type ArticleDocument = {
 	title: string;
 	publishedAt: string;
+	slug: string;
 	imageUrl?: string;
 };
 
-const ARTICLES_QUERY = `*[_type == $category] | order(publishedAt desc){
-  title,
-  publishedAt,
-  "imageUrl": image.asset->url
-}`;
+const getArticleList = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(async ({ data }) => {
+		const locale = data.locale;
+		const lists = await Promise.all(
+			ARTICLE_CATEGORIES.map((category) =>
+				sanityClient.fetch<ArticleDocument[]>(
+					translatedDocumentListQuery(category),
+					translatedDocumentListParams(category, locale),
+				),
+			),
+		);
 
-const getArticleList = createServerFn({ method: "GET" }).handler(async () => {
-	const lists = await Promise.all(
-		ARTICLE_CATEGORIES.map((category) =>
-			sanityClient.fetch<ArticleDocument[]>(ARTICLES_QUERY, { category }),
-		),
-	);
+		const articlesByCategory = Object.fromEntries(
+			ARTICLE_CATEGORIES.map((category, index) => [
+				category,
+				lists[index].map((item) => ({
+					title: item.title,
+					slug: item.slug,
+					date: formatDateTime(item.publishedAt, locale) ?? "",
+					image: item.imageUrl || "https://placehold.co/262x179",
+				})),
+			]),
+		);
 
-	const articlesByCategory = Object.fromEntries(
-		ARTICLE_CATEGORIES.map((category, index) => [
-			category,
-			lists[index].map((item) => ({
-				title: item.title,
-				slug: articleSlug(item.title),
-				date: formatDateTime(item.publishedAt) ?? "",
-				image: item.imageUrl || "https://placehold.co/262x179",
-			})),
-		]),
-	);
-
-	return { articlesByCategory };
-});
+		return { articlesByCategory };
+	});
 
 export const Route = createFileRoute("/_sai/insight-&-solution/inspirasi/")({
-	loader: () => getArticleList(),
+	loader: () => getArticleList({ data: { locale: getLocale() } }),
 	head: () => ({
 		meta: [{ title: `${m.nav_inspirasi()} | Sekolah Alam Indonesia` }],
 	}),
