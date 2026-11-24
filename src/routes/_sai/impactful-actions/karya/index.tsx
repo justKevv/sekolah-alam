@@ -5,44 +5,43 @@ import PageHeader from "#/components/sai/PageHeader";
 import SiteLink from "#/components/sai/SiteLink";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
-import { slugify } from "#/lib/slugify";
+import type { Locale } from "#/lib/sanity/localization";
+import {
+	translatedDocumentListParams,
+	translatedDocumentListQuery,
+} from "#/lib/sanity/queries";
 import * as m from "#/paraglide/messages";
+import { getLocale } from "#/paraglide/runtime";
 
-const getKarya = createServerFn({ method: "GET" }).handler(() =>
-	sanityClient.fetch<KaryaPost[]>(KARYA_QUERY),
-);
+const getKarya = createServerFn({ method: "GET" })
+	.validator((data: { locale: Locale }) => data)
+	.handler(({ data }) =>
+		sanityClient.fetch<KaryaPost[]>(
+			translatedDocumentListQuery("karya"),
+			translatedDocumentListParams("karya", data.locale),
+		),
+	);
 
 export const Route = createFileRoute("/_sai/impactful-actions/karya/")({
 	head: () => ({
 		meta: [{ title: `${m.nav_karya()} | Sekolah Alam Indonesia` }],
 	}),
-	loader: () => getKarya(),
+	loader: () => getKarya({ data: { locale: getLocale() } }),
 	component: KaryaPage,
 });
 
 type KaryaPost = {
 	_id: string;
+	slug?: string;
 	title?: string;
 	dateAdded?: string;
 	imageUrl?: string;
-	imageAlt?: string;
+	image?: { alt?: string };
 	karyas?: Array<{
 		title?: string;
 		link?: string;
 	}>;
 };
-
-const KARYA_QUERY = `*[_type == "karya"] | order(dateAdded desc, _createdAt desc){
-  _id,
-  title,
-  dateAdded,
-  "imageUrl": image.asset->url,
-  "imageAlt": image.alt,
-  karyas[]{
-    title,
-    link
-  }
-}`;
 
 const FALLBACK_IMAGE = "/empty-image.png";
 
@@ -66,10 +65,7 @@ function KaryaPage() {
 						<div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
 							{posts.map((post) => {
 								const title = post.title || m.karya_untitled();
-								const slug = slugify(post.title || "untitled-karya", {
-									lower: true,
-								});
-								const href = `/impactful-actions/karya/${slug}`;
+								const href = `/impactful-actions/karya/${post.slug || "untitled-karya"}`;
 
 								return (
 									<SiteLink
@@ -81,7 +77,7 @@ function KaryaPage() {
 											width={262}
 											height={179}
 											src={post.imageUrl || FALLBACK_IMAGE}
-											alt={post.imageAlt || title}
+											alt={post.image?.alt || title}
 											className="w-full h-44 rounded-lg object-cover"
 										/>
 										<div className="self-stretch p-2.5 flex flex-col justify-center items-start gap-2.5">
