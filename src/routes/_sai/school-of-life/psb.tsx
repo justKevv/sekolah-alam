@@ -1,15 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Navbar from "#/components/sai/Navbar";
+import * as m from "#/paraglide/messages";
 
 export const Route = createFileRoute("/_sai/school-of-life/psb")({
 	staticData: { hideFooter: true },
 	head: () => ({
-		meta: [{ title: "PSB | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.psb_page_title()} | Sekolah Alam Indonesia` }],
 	}),
 	component: PsbPage,
 });
 
 function PsbPage() {
+	const currentYear = new Date().getFullYear();
+
 	return (
 		<div className="w-full min-h-screen flex flex-col">
 			<Navbar />
@@ -25,7 +28,7 @@ function PsbPage() {
 						<img
 							width={1555}
 							height={532}
-							alt="sekolah-alam"
+							alt={m.psb_logo_alt()}
 							className="w-full h-24 md:h-32 object-cover"
 							src="/sekolah-alam.png"
 						/>
@@ -39,15 +42,18 @@ function PsbPage() {
 							</div>
 							<div className="flex flex-col justify-center items-center gap-1 md:gap-2 w-full">
 								<h3 className="text-center text-neutral-800 text-lg md:text-2xl font-normal font-formata">
-									Pendaftaran Siswa Baru
+									{m.psb_registration()}
 								</h3>
 								<h3 className="text-center text-neutral-800 text-lg md:text-2xl font-normal font-formata">
-									Tahun Ajaran 2025/2026
+									{m.psb_academic_year({
+										startYear: currentYear,
+										endYear: currentYear + 1,
+									})}
 								</h3>
 							</div>
 							<button className="w-full h-10 md:h-12 bg-[#4285F4] rounded-2xl md:rounded-3xl shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] flex items-center justify-center">
 								<span className="text-white text-xs md:text-sm font-medium font-formata">
-									Daftar Siswa Baru
+									{m.psb_register()}
 								</span>
 							</button>
 						</div>
@@ -65,15 +71,15 @@ function PsbPage() {
 							</div>
 							<div className="flex flex-col justify-center items-center gap-1 md:gap-2 w-full">
 								<h3 className="text-center text-neutral-800 text-lg md:text-2xl font-normal font-formata">
-									Konfirmasi Pembayaran
+									{m.psb_payment_confirmation()}
 								</h3>
 								<h3 className="text-center text-neutral-800 text-lg md:text-2xl font-normal font-formata">
-									Biaya Pendaftaran Siswa Baru
+									{m.psb_registration_fee()}
 								</h3>
 							</div>
 							<button className="w-full h-10 md:h-12 bg-[#F37021] rounded-2xl md:rounded-3xl shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] flex items-center justify-center">
 								<span className="text-white text-xs md:text-sm font-medium font-formata">
-									Konfirmasi Pembayaran
+									{m.psb_payment_confirmation()}
 								</span>
 							</button>
 						</div>
@@ -91,16 +97,14 @@ function PsbPage() {
 							</div>
 							<div className="flex flex-col justify-center items-center gap-1 md:gap-2 w-full">
 								<h3 className="text-center text-neutral-800 text-lg md:text-2xl font-normal font-formata">
-									Pengisian Form Kelengkapan
+									{m.psb_complete_form()}
 								</h3>
 								<h3 className="text-center text-neutral-800 text-lg md:text-2xl font-normal font-formata">
-									Pendaftaran Siswa Baru
+									{m.psb_registration()}
 								</h3>
 							</div>
 							<p className="text-center text-neutral-800 text-xs md:text-sm font-normal font-formata leading-4 md:leading-5">
-								Pastikan telah memiliki Kode Unik yang di dapatkan melalui
-								e-mail. Jika belum memiliki silahkan menghubungi bagian
-								Administrasi PSB Sekolah Alam Indonesia.
+								{m.psb_unique_code_help()}
 							</p>
 						</div>
 
@@ -112,7 +116,7 @@ function PsbPage() {
 									<span className="text-sm md:text-base font-black font-['Font_Awesome_5_Free']">
 										✉
 									</span>
-									Email
+									{m.psb_email()}
 								</label>
 								<input
 									type="email"
@@ -126,7 +130,7 @@ function PsbPage() {
 									<span className="text-sm md:text-base font-black font-['Font_Awesome_5_Free']">
 										🔐
 									</span>
-									Kode Unik
+									{m.psb_unique_code()}
 								</label>
 								<input
 									type="text"
@@ -137,20 +141,20 @@ function PsbPage() {
 							{/* Submit Button */}
 							<button className="w-full h-10 md:h-12 bg-[#00C851] rounded-sm shadow-[0px_2px_5px_0px_rgba(0,0,0,0.16)] flex items-center justify-center">
 								<span className="text-white text-xs md:text-sm font-medium font-formata">
-									Masuk
+									{m.psb_login()}
 								</span>
 							</button>
 
 							{/* Help Section */}
 							<div className="flex flex-col sm:flex-row items-center justify-center gap-1 md:gap-2 text-center">
 								<span className="text-neutral-800 text-sm md:text-base font-normal font-formata">
-									Butuh Bantuan?
+									{m.psb_need_help()}
 								</span>
 								<a
 									href="#"
 									className="text-blue-600 text-sm md:text-base font-normal font-formata hover:underline"
 								>
-									Hubungi Administrasi PSB
+									{m.psb_contact_admin()}
 								</a>
 							</div>
 						</div>
