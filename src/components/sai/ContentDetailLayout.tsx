@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import * as m from "#/paraglide/messages";
 
 type ContentDetailLayoutProps = {
 	title?: string | null;
@@ -11,7 +12,7 @@ export default function ContentDetailLayout({
 	title,
 	date,
 	children,
-	backLabel = "Kembali ke daftar",
+	backLabel = m.content_back_to_list(),
 }: ContentDetailLayoutProps) {
 	return (
 		<>
@@ -92,7 +93,7 @@ export default function ContentDetailLayout({
 
 			<div className="w-full max-w-360 mx-auto px-8 lg:px-30 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-3 sm:gap-4 md:gap-6">
 				<div className="justify-start text-neutral-600 text-sm sm:text-base md:text-lg font-normal font-formata leading-6 sm:leading-7">
-					Bagikan artikel ini:
+					{m.content_share_article()}
 				</div>
 				<div className="w-full inline-flex justify-start items-center gap-3 flex-wrap my-auto">
 					<div

@@ -9,6 +9,7 @@ import NotFoundMessage from "#/components/sai/NotFoundMessage";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
 import { slugify } from "#/lib/slugify";
+import * as m from "#/paraglide/messages";
 
 type PortableTextValue = NonNullable<
 	ComponentProps<typeof PortableText>["value"]
@@ -67,15 +68,15 @@ export const Route = createFileRoute("/_sai/impactful-actions/karya/$slug")({
 	head: ({ loaderData }) => ({
 		meta: [
 			{
-				title: `${loaderData?.title ?? "Karya"} | Sekolah Alam Indonesia`,
+				title: `${loaderData?.title ?? m.nav_karya()} | Sekolah Alam Indonesia`,
 			},
 		],
 	}),
 	notFoundComponent: () => (
 		<NotFoundMessage
-			message="Karya tidak ditemukan."
+			message={m.karya_not_found()}
 			backHref="/impactful-actions/karya"
-			backLabel="Kembali ke daftar karya"
+			backLabel={m.karya_back_to_list()}
 		/>
 	),
 	component: KaryaDetailPage,
@@ -83,7 +84,7 @@ export const Route = createFileRoute("/_sai/impactful-actions/karya/$slug")({
 
 function KaryaDetailPage() {
 	const post = Route.useLoaderData();
-	const title = post.title || "Untitled karya";
+	const title = post.title || m.karya_untitled();
 	const description = post.description;
 
 	return (
@@ -93,7 +94,7 @@ function KaryaDetailPage() {
 			<ContentDetailLayout
 				title={title}
 				date={formatDateTime(post.dateAdded)}
-				backLabel="Kembali ke daftar karya"
+				backLabel={m.karya_back_to_list()}
 			>
 				<div className="w-full flex flex-col gap-12">
 					<div className="flex flex-row gap-6">

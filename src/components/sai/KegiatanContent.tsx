@@ -2,6 +2,7 @@ import { useState } from "react";
 import ActivityModal from "#/components/sai/ActivityModal";
 import type { GalleryImage } from "#/components/sai/GalleryCarousel";
 import { formatDateTime } from "#/lib/format";
+import * as m from "#/paraglide/messages";
 
 export type KegiatanActivity = {
 	_key: string;
@@ -37,7 +38,7 @@ export default function KegiatanContent({ content }: KegiatanContentProps) {
 				<div className="w-full max-w-360 px-4 sm:px-6 md:px-10 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 md:pb-20 flex flex-col justify-start items-start gap-10 sm:gap-12 md:gap-16">
 					<section className="w-full flex flex-col justify-start items-start gap-6">
 						<h2 className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
-							Yang Akan Datang
+							{m.kegiatan_upcoming()}
 						</h2>
 
 						{upcomingImages.length > 0 ? (
@@ -86,14 +87,14 @@ export default function KegiatanContent({ content }: KegiatanContentProps) {
 							</div>
 						) : (
 							<div className="w-full rounded-2xl border border-stone-300 bg-stone-50 px-6 py-10 text-center text-neutral-500 font-formata">
-								Belum ada kegiatan yang akan datang.
+								{m.kegiatan_upcoming_empty()}
 							</div>
 						)}
 					</section>
 
 					<section className="w-full flex flex-col justify-start items-start gap-6">
 						<h2 className="w-full text-neutral-600 text-xl sm:text-2xl font-medium font-formata leading-7">
-							Kegiatan Terlaksana
+							{m.kegiatan_completed()}
 						</h2>
 
 						{activities.length > 0 ? (
@@ -108,7 +109,7 @@ export default function KegiatanContent({ content }: KegiatanContentProps) {
 							</div>
 						) : (
 							<div className="w-full rounded-2xl border border-stone-300 bg-stone-50 px-6 py-10 text-center text-neutral-500 font-formata">
-								Belum ada kegiatan yang terlaksana.
+								{m.kegiatan_completed_empty()}
 							</div>
 						)}
 					</section>

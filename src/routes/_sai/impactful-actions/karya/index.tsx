@@ -6,6 +6,7 @@ import SiteLink from "#/components/sai/SiteLink";
 import { formatDateTime } from "#/lib/format";
 import { sanityClient } from "#/lib/sanity/client";
 import { slugify } from "#/lib/slugify";
+import * as m from "#/paraglide/messages";
 
 const getKarya = createServerFn({ method: "GET" }).handler(() =>
 	sanityClient.fetch<KaryaPost[]>(KARYA_QUERY),
@@ -13,7 +14,7 @@ const getKarya = createServerFn({ method: "GET" }).handler(() =>
 
 export const Route = createFileRoute("/_sai/impactful-actions/karya/")({
 	head: () => ({
-		meta: [{ title: "Karya | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.nav_karya()} | Sekolah Alam Indonesia` }],
 	}),
 	loader: () => getKarya(),
 	component: KaryaPage,
@@ -53,7 +54,7 @@ function KaryaPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Karya"
+				title={m.nav_karya()}
 				textColor="text-custom-biru-SAI-950"
 				backgroundColor="bg-custom-biru-SAI-300"
 				decorationColor="custom-biru-SAI-400"
@@ -64,8 +65,11 @@ function KaryaPage() {
 					{posts.length > 0 ? (
 						<div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
 							{posts.map((post) => {
-								const title = post.title || "Untitled karya";
-								const href = `/impactful-actions/karya/${slugify(title, { lower: true })}`;
+								const title = post.title || m.karya_untitled();
+								const slug = slugify(post.title || "untitled-karya", {
+									lower: true,
+								});
+								const href = `/impactful-actions/karya/${slug}`;
 
 								return (
 									<SiteLink
@@ -96,7 +100,7 @@ function KaryaPage() {
 						</div>
 					) : (
 						<div className="w-full rounded-2xl border border-stone-300 bg-stone-50 px-6 py-10 text-center text-neutral-500 font-formata">
-							Belum ada karya.
+							{m.karya_empty()}
 						</div>
 					)}
 				</div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import * as m from "#/paraglide/messages";
 
 export type GalleryImage = {
 	url: string;
@@ -27,7 +28,7 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
 				<img
 					width={972}
 					height={484}
-					alt={activeImage.alt || "Guru yang menginspirasi"}
+					alt={activeImage.alt || m.gallery_image_alt()}
 					className="w-full h-[644px] rounded-2xl object-cover"
 					src={activeImage.url}
 				/>
@@ -51,7 +52,7 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
 							<img
 								width={1920}
 								height={1440}
-								alt={image.alt || "Guru yang menginspirasi"}
+								alt={image.alt || m.gallery_image_alt()}
 								className="w-full h-40 sm:h-44 rounded-2xl object-cover"
 								src={image.url}
 							/>
@@ -65,7 +66,21 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
 					aria-label="Previous image"
 					className="size-8 absolute left-2 shadow-md top-1/2 -translate-y-1/2 bg-black/30 text-white rounded-3xl inline-flex justify-center items-center hover:bg-black/60 transition-colors"
 				>
-					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left preview-icon"><path d="m15 18-6-6 6-6"/></svg>
+					<svg
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						className="lucide lucide-chevron-left preview-icon"
+					>
+						<path d="m15 18-6-6 6-6" />
+					</svg>
 				</button>
 
 				<button
@@ -74,7 +89,21 @@ export default function GalleryCarousel({ images }: GalleryCarouselProps) {
 					aria-label="Next image"
 					className="size-8 absolute right-2 shadow-md top-1/2 -translate-y-1/2 bg-black/30 text-white rounded-3xl inline-flex justify-center items-center hover:bg-black/60 transition-colors"
 				>
-					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right preview-icon"><path d="m9 18 6-6-6-6"/></svg>
+					<svg
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						className="lucide lucide-chevron-right preview-icon"
+					>
+						<path d="m9 18 6-6-6-6" />
+					</svg>
 				</button>
 			</div>
 		</div>

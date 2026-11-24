@@ -6,6 +6,7 @@ import KegiatanContent, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import * as m from "#/paraglide/messages";
 
 const getKegiatan = createServerFn({ method: "GET" }).handler(() =>
 	sanityClient.fetch<KegiatanContentData | null>(KEGIATAN_QUERY),
@@ -13,7 +14,7 @@ const getKegiatan = createServerFn({ method: "GET" }).handler(() =>
 
 export const Route = createFileRoute("/_sai/impactful-actions/kegiatan")({
 	head: () => ({
-		meta: [{ title: "Kegiatan | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.nav_kegiatan()} | Sekolah Alam Indonesia` }],
 	}),
 	loader: () => getKegiatan(),
 	component: KegiatanPage,
@@ -46,7 +47,7 @@ function KegiatanPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Kegiatan"
+				title={m.nav_kegiatan()}
 				backgroundColor="bg-custom-biru-SAI-700"
 				decorationColor="custom-biru-SAI-600"
 			/>
