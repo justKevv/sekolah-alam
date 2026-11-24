@@ -1,10 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
+import * as m from "#/paraglide/messages";
 
 export const Route = createFileRoute("/_sai/lets-jump/inklusi-pendidikan")({
 	head: () => ({
-		meta: [{ title: "Inklusi Pendidikan | Sekolah Alam Indonesia" }],
+		meta: [
+			{
+				title: `${m.inclusive_education_title()} | Sekolah Alam Indonesia`,
+			},
+		],
 	}),
 	component: InklusiPendidikanPage,
 });
@@ -15,7 +20,7 @@ function InklusiPendidikanPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Inklusi Pendidikan"
+				title={m.inclusive_education_title()}
 				backgroundColor="bg-custom-purple-2"
 				decorationColor="custom-purple-3"
 			/>

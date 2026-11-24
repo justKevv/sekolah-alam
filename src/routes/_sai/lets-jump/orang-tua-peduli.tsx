@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
+import * as m from "#/paraglide/messages";
 
 export const Route = createFileRoute("/_sai/lets-jump/orang-tua-peduli")({
 	head: () => ({
-		meta: [{ title: "Orang Tua Peduli | Sekolah Alam Indonesia" }],
+		meta: [{ title: `${m.caring_parents_title()} | Sekolah Alam Indonesia` }],
 	}),
 	component: OrangTuaPeduliPage,
 });
@@ -15,7 +16,7 @@ function OrangTuaPeduliPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Orang Tua Peduli"
+				title={m.caring_parents_title()}
 				backgroundColor="bg-custom-purple-2"
 				decorationColor="custom-purple-3"
 			/>

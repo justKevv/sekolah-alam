@@ -8,6 +8,7 @@ import GalleryCarousel, {
 import Navbar from "#/components/sai/Navbar";
 import PageHeader from "#/components/sai/PageHeader";
 import { sanityClient } from "#/lib/sanity/client";
+import * as m from "#/paraglide/messages";
 
 const getGuruContent = createServerFn({ method: "GET" }).handler(() =>
 	sanityClient.fetch<GuruContent | null>(GURU_QUERY),
@@ -16,7 +17,11 @@ const getGuruContent = createServerFn({ method: "GET" }).handler(() =>
 export const Route = createFileRoute("/_sai/lets-jump/guru-yang-menginspirasi")(
 	{
 		head: () => ({
-			meta: [{ title: "Guru yang Menginspirasi | Sekolah Alam Indonesia" }],
+			meta: [
+				{
+					title: `${m.nav_guru_menginspirasi()} | Sekolah Alam Indonesia`,
+				},
+			],
 		}),
 		loader: () => getGuruContent(),
 		component: GuruYangMenginspirasiPage,
@@ -50,7 +55,7 @@ function GuruYangMenginspirasiPage() {
 			<Navbar />
 
 			<PageHeader
-				title="Guru yang Menginspirasi"
+				title={m.nav_guru_menginspirasi()}
 				backgroundColor="bg-custom-purple-2"
 				decorationColor="custom-purple-3"
 			/>
