@@ -50,6 +50,8 @@ type AlumniContent = {
 	alumni?: AlumniPerson[];
 };
 
+const INITIAL_ALUMNI_COUNT = 5;
+
 function EmptyUserImage() {
 	return (
 		<svg
@@ -69,12 +71,85 @@ function EmptyUserImage() {
 	);
 }
 
+function AlumniTableRow({ person }: { person: AlumniPerson }) {
+	return (
+		<div className="w-full inline-flex justify-start items-start">
+			<div className="w-32 p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
+				<div className="size-16 relative bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
+					{person.image?.url ? (
+						<img
+							src={person.image.url}
+							alt={person.image.alt || `${person.name} profile photo`}
+							className="absolute inset-0 h-full w-full object-cover"
+							loading="lazy"
+						/>
+					) : (
+						<EmptyUserImage />
+					)}
+				</div>
+			</div>
+			<div className="flex-1 self-stretch p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
+				<div className="justify-start text-neutral-600 text-base font-medium font-formata leading-6">
+					{person.name}
+				</div>
+			</div>
+			<div className="flex-1 self-stretch p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
+				<div className="justify-start text-neutral-600 text-base font-normal font-formata leading-6">
+					{person.journey}
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function AlumniCard({ person }: { person: AlumniPerson }) {
+	return (
+		<div className="w-full p-4 bg-white rounded-xl sm:rounded-2xl border border-stone-300 flex flex-col gap-3">
+			<div className="flex gap-3 sm:gap-4">
+				<div className="size-16 sm:size-20 relative bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
+					{person.image?.url ? (
+						<img
+							src={person.image.url}
+							alt={person.image.alt || `${person.name} profile photo`}
+							className="absolute inset-0 h-full w-full object-cover"
+							loading="lazy"
+						/>
+					) : (
+						<EmptyUserImage />
+					)}
+				</div>
+				<div className="flex-1 flex flex-col justify-start gap-1">
+					<div className="text-neutral-600 text-base sm:text-lg font-medium font-formata leading-6">
+						{person.name}
+					</div>
+					<div className="text-neutral-600 text-sm sm:text-base font-normal font-formata leading-5 sm:leading-6">
+						{person.journey}
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function ShowMoreAlumniButton() {
+	return (
+		<summary className="mt-2 sm:mt-4 px-6 sm:px-8 py-3 sm:py-4 bg-custom-jingga-SAI-500 rounded-full flex justify-center items-center gap-2.5 overflow-hidden transition-all hover:bg-custom-jingga-SAI-600 active:scale-95 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+			<span className="text-center text-white text-sm sm:text-base font-medium font-formata leading-5">
+				{m.load_more()}
+			</span>
+		</summary>
+	);
+}
+
 function AlumniPage() {
 	const content = Route.useLoaderData();
 
 	const description = content?.description;
 	const gallery = content?.gallery ?? [];
 	const alumni = content?.alumni ?? [];
+	const visibleAlumni = alumni.slice(0, INITIAL_ALUMNI_COUNT);
+	const additionalAlumni = alumni.slice(INITIAL_ALUMNI_COUNT);
+	const hasMoreAlumni = additionalAlumni.length > 0;
 
 	return (
 		<div className="w-full min-h-screen flex flex-col">
@@ -146,85 +221,39 @@ function AlumniPage() {
 							</div>
 
 							{/* Data Rows */}
-							{alumni.map((person) => (
-								<div
-									key={person._key}
-									className="w-full inline-flex justify-start items-start"
-								>
-									<div className="w-32 p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
-										<div className="size-16 relative bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
-											{person.image?.url ? (
-												<img
-													src={person.image.url}
-													alt={
-														person.image.alt || `${person.name} profile photo`
-													}
-													className="absolute inset-0 h-full w-full object-cover"
-													loading="lazy"
-												/>
-											) : (
-												<EmptyUserImage />
-											)}
-										</div>
-									</div>
-									<div className="flex-1 self-stretch p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
-										<div className="justify-start text-neutral-600 text-base font-medium font-formata leading-6">
-											{person.name}
-										</div>
-									</div>
-									<div className="flex-1 self-stretch p-4 bg-white border-b border-zinc-300 flex justify-start items-center gap-2.5">
-										<div className="justify-start text-neutral-600 text-base font-normal font-formata leading-6">
-											{person.journey}
-										</div>
-									</div>
-								</div>
+							{visibleAlumni.map((person) => (
+								<AlumniTableRow key={person._key} person={person} />
 							))}
 						</div>
+
+						{hasMoreAlumni && (
+							<details className="hidden md:block w-full">
+								<ShowMoreAlumniButton />
+								<div className="mt-3 sm:mt-4 w-full rounded-2xl outline-1 outline-offset-[-1px] outline-stone-300 overflow-hidden border border-stone-300">
+									{additionalAlumni.map((person) => (
+										<AlumniTableRow key={person._key} person={person} />
+									))}
+								</div>
+							</details>
+						)}
 
 						{/* Mobile/Tablet Card View */}
 						<div className="md:hidden w-full flex flex-col gap-3 sm:gap-4">
-							{alumni.map((person) => (
-								<div
-									key={person._key}
-									className="w-full p-4 bg-white rounded-xl sm:rounded-2xl border border-stone-300 flex flex-col gap-3"
-								>
-									<div className="flex gap-3 sm:gap-4">
-										<div className="size-16 sm:size-20 relative bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
-											{person.image?.url ? (
-												<img
-													src={person.image.url}
-													alt={
-														person.image.alt || `${person.name} profile photo`
-													}
-													className="absolute inset-0 h-full w-full object-cover"
-													loading="lazy"
-												/>
-											) : (
-												<EmptyUserImage />
-											)}
-										</div>
-										<div className="flex-1 flex flex-col justify-start gap-1">
-											<div className="text-neutral-600 text-base sm:text-lg font-medium font-formata leading-6">
-												{person.name}
-											</div>
-											<div className="text-neutral-600 text-sm sm:text-base font-normal font-formata leading-5 sm:leading-6">
-												{person.journey}
-											</div>
-										</div>
-									</div>
-								</div>
+							{visibleAlumni.map((person) => (
+								<AlumniCard key={person._key} person={person} />
 							))}
 						</div>
 
-						{/* More Button */}
-						<button
-							type="button"
-							className="mt-2 sm:mt-4 px-6 sm:px-8 py-3 sm:py-4 bg-custom-jingga-SAI-500 rounded-full flex justify-center items-center gap-2.5 overflow-hidden transition-all hover:bg-custom-jingga-SAI-600 active:scale-95"
-						>
-							<div className="text-center text-white text-sm sm:text-base font-medium font-formata leading-5">
-								{m.load_more()}
-							</div>
-						</button>
+						{hasMoreAlumni && (
+							<details className="w-full md:hidden">
+								<ShowMoreAlumniButton />
+								<div className="mt-3 sm:mt-4 w-full flex flex-col gap-3 sm:gap-4">
+									{additionalAlumni.map((person) => (
+										<AlumniCard key={person._key} person={person} />
+									))}
+								</div>
+							</details>
+						)}
 					</div>
 				</div>
 			</div>
