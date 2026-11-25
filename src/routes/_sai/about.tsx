@@ -476,7 +476,7 @@ function RouteComponent() {
           />
         </section>
         <section ref={about4SectionRef} data-bg-section={ABOUT_4_SECTION} className="relative z-30 min-h-[71.11vw] w-full overflow-visible @container">
-          <div className="flex flex-col gap-[2.5cqw] px-[7.56%] pt-[5.56%] pb-[8.33cqw]">
+          <div className="flex flex-col gap-[7.5cqw] px-[7.56%] pt-[5.56%] pb-[8.33cqw]">
             {!aboutPage?.sections?.length && (
               <p className="font-formata text-[1.6cqw] text-custom-biru-SAI-300">
                 Team information is coming soon.
@@ -520,12 +520,12 @@ function RouteComponent() {
                           </h3>
                         )}
                         {person.jobTitle && (
-                          <p className="text-[1.11cqw] font-normal text-[#DEDEDE]">
+                          <p className="text-[1.3cqw] font-normal text-[#DEDEDE]">
                             {person.jobTitle}
                           </p>
                         )}
                         {person.subtitle && (
-                          <p className="text-[0.76cqw] font-light text-[#DEDEDE]">
+                          <p className="text-[0.85cqw] font-light text-[#DEDEDE]">
                             {person.subtitle}
                           </p>
                         )}
