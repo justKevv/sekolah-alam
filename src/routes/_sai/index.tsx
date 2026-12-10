@@ -40,6 +40,7 @@ const getFeaturedPosts = createServerFn({ method: "GET" })
       } | null;
     }[];
     communityImages?: { imageUrl?: string }[];
+    heroVideoUrl?: string;
   } | null>(featuredContentQuery, localeParams(data.locale));
 
   const communityImages = (featured?.communityImages ?? [])
@@ -58,21 +59,13 @@ const getFeaturedPosts = createServerFn({ method: "GET" })
       slug: post.slug,
     }));
 
-  return { posts, communityImages };
+  return { posts, communityImages, heroVideoUrl: featured?.heroVideoUrl ?? null };
 });
 
 export const Route = createFileRoute("/_sai/")({
   loader: () => getFeaturedPosts({ data: { locale: getLocale() } }),
   head: () => ({
     meta: [{ title: "Sekolah Alam Indonesia" }],
-    links: [
-      {
-        rel: "preload",
-        href: "https://res.cloudinary.com/dcj08h5jm/video/upload/so_0/v1793685102/Energy-Of-Sekolah-SnapYT.App_wsinzf.jpg",
-        as: "image",
-        fetchPriority: "high",
-      },
-    ],
   }),
   component: HomePage,
 });
@@ -117,7 +110,7 @@ const SCROLL_BACKGROUNDS: ScrollBackgroundSection[] = [
 ];
 
 function HomePage() {
-  const { posts, communityImages } = Route.useLoaderData();
+  const { posts, communityImages, heroVideoUrl } = Route.useLoaderData();
   const featuredPosts = [...posts];
 
   while (featuredPosts.length < SLOT_COUNT) {
@@ -139,7 +132,7 @@ function HomePage() {
 
       <main className="flex flex-col items-center justify-center">
         <div data-bg-section="hero" className="w-full">
-          <MainVideo />
+          <MainVideo src={heroVideoUrl} />
         </div>
         <div data-bg-section="cards" className="w-full">
           <HomeCardsSection posts={featuredPosts} />

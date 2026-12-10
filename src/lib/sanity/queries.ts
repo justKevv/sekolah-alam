@@ -262,6 +262,7 @@ export const featuredContentQuery = `
   _id,
   _type,
   title,
+  "heroVideoUrl": heroVideoUrl,
   featuredPosts[]{
     _key,
     _ref,

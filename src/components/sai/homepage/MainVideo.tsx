@@ -5,10 +5,32 @@ import StableParallax from "#/components/sai/StableParallax";
 import { usePrefersReducedMotion } from "#/hooks/usePrefersReducedMotion";
 import * as m from "#/paraglide/messages";
 
-export function MainVideo() {
+const DEFAULT_VIDEO_URL = "https://www.youtube.com/watch?v=3Xmpee2399A";
+
+function getYouTubeVideoId(url: string) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") return parsed.pathname.split("/").filter(Boolean)[0] ?? null;
+    if (host !== "youtube.com" && host !== "m.youtube.com" && host !== "youtube-nocookie.com") return null;
+    if (parsed.pathname === "/watch") return parsed.searchParams.get("v");
+
+    const pathParts = parsed.pathname.split("/").filter(Boolean);
+    if (["embed", "shorts", "live"].includes(pathParts[0] ?? "")) return pathParts[1] ?? null;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function MainVideo({ src }: { src?: string | null }) {
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const youTubeFrameRef = useRef<HTMLIFrameElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const videoUrl = src || DEFAULT_VIDEO_URL;
+  const youTubeVideoId = getYouTubeVideoId(videoUrl);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -24,21 +46,30 @@ export function MainVideo() {
   
   return (
     <div className="relative aspect-video w-full h-full @container">
-      <video
-        ref={videoRef}
-        src="https://res.cloudinary.com/dcj08h5jm/video/upload/q_auto:low,w_1280,br_800k/v1793685102/Energy-Of-Sekolah-SnapYT.App_wsinzf.mp4"
-        poster="https://res.cloudinary.com/dcj08h5jm/video/upload/so_0/v1793685102/Energy-Of-Sekolah-SnapYT.App_wsinzf.jpg"
-        loop
-        muted={isMuted}
-        playsInline
-        width={1280}
-        height={720}
-        className="w-full h-full object-cover object-center z-5"
-        style={{
-          clipPath: "ellipse(100% 92% at 50% 0%)",
-        }}
-      />
-      <div className="absolute inset-0 bg-black/40"
+      {youTubeVideoId ? (
+        <iframe
+          ref={youTubeFrameRef}
+          src={`https://www.youtube-nocookie.com/embed/${youTubeVideoId}?autoplay=${prefersReducedMotion ? 0 : 1}&mute=1&loop=1&playlist=${youTubeVideoId}&playsinline=1&controls=0&disablekb=1&fs=0&enablejsapi=1&rel=0`}
+          title="Sekolah Alam homepage video"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="w-full h-full border-0 z-5"
+          style={{ clipPath: "ellipse(100% 92% at 50% 0%)" }}
+        />
+      ) : (
+        <video
+          ref={videoRef}
+          src={videoUrl}
+          loop
+          muted={isMuted}
+          playsInline
+          width={1280}
+          height={720}
+          className="w-full h-full object-cover object-center z-5"
+          style={{ clipPath: "ellipse(100% 92% at 50% 0%)" }}
+        />
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-black/40"
         style={{
           clipPath: "ellipse(100% 92% at 50% 0%)",
         }}></div>
@@ -54,7 +85,16 @@ export function MainVideo() {
         type="button"
         aria-label={isMuted ? m.home_sound_on() : m.home_sound_off()}
         className="absolute bottom-[25%] right-[1.94%] z-34 backdrop-filter backdrop-blur-xs bg-custom-gray bg-opacity-60 border-white/13 border-1 hover:bg-opacity-80 rounded-full p-[0.83cqw] transition-all duration-200 group"
-        onClick={() => setIsMuted(!isMuted)}
+        onClick={() => {
+          if (youTubeVideoId) {
+            const command = isMuted ? "unMute" : "mute";
+            youTubeFrameRef.current?.contentWindow?.postMessage(
+              JSON.stringify({ event: "command", func: command, args: [] }),
+              "https://www.youtube-nocookie.com",
+            );
+          }
+          setIsMuted(!isMuted);
+        }}
       >
         {isMuted ? (
           // Muted icon (speaker with X)
